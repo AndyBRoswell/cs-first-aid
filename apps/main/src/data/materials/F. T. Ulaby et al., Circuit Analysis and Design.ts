@@ -19,6 +19,13 @@ export const entries = [
       URL: 'https://services.publishing.umich.edu/mps/Books/C/Circuit-Analysis-and-Design',
       accessed: { 'date-parts': [ [ 2026, 12, 3 ] ] },
       custom: {
+        variant: [
+          {
+            type: 'book',
+            medium: 'Hardcover',
+            ISBN: '9781607859222',
+          },
+        ],
         free_material: [
           { link: 'https://www.fulcrum.org/concern/monographs/5t34sp19h', display_text: 'Open access (Fulcrum)' },
           { link: 'https://cad3e.eecs.umich.edu/', display_text: 'Companion exercises and simulations' },
