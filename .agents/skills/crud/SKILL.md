@@ -26,3 +26,6 @@ description: The creation, read, update, and deletion of instances of Material, 
 填写 Link 条目：
 - 一般地，各字段能填则填。
 - `display_text` 目前尚未支持多语言，因而尽量不要写得过于语言特定（language-specific）。
+
+填写过滤条件：
+- 优选人类可读性高的，例如标题、作者、版次、出版社，而不是 URL、ISBN、DOI。
