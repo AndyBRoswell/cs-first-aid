@@ -21,6 +21,7 @@ export const entries = [
       custom: {
         edition: 'International Student Edition',
         URL: [
+          { link: 'https://www.mheducation.co.in/engineering-circuit-analysis-9789364441094-india' }, // Lists Chapter 18, State-Variable Analysis, as an online chapter.
           { link: 'https://ci.nii.ac.jp/ncid/BD06008995', display_text: 'CiNii Books' },
           { link: 'https://qcpl.quezoncity.gov.ph/catalog/26011', display_text: 'Quezon City Public Library' },
         ],
