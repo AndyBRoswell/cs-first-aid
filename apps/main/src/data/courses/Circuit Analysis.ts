@@ -15,6 +15,9 @@ export const info = {
           ...catalog.filter(item => item.type === 'book' && item.title === 'Engineering Circuit Analysis' && item.author?.some(author => author.family === 'Hayt'), { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Electric Circuits' && item.author?.some(author => author.family === 'Nilsson'), { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.ISBN === '9780137594115', { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'Circuit Analysis and Design' && item.author?.some(author => author.family === 'Ulaby'), { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'DC Electrical Circuit Analysis: A Practical Approach', { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'AC Electrical Circuit Analysis: A Practical Approach', { count: 1 }),
         ],
       },
       guide: {
@@ -33,6 +36,8 @@ export const info = {
         ],
         en: [
           ...catalog.filter(item => item.type === 'book' && item.ISBN === '9780137283644', { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'Laboratory Manual for DC Electrical Circuit Analysis', { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'Laboratory Manual for AC Electrical Circuit Analysis', { count: 1 }),
         ],
       },
     },
