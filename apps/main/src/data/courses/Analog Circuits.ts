@@ -24,17 +24,24 @@ export const info = {
         ],
       },
       guide: {
+        zh: [
+          ...catalog.filter(item => item.type === 'document' && item.title === '模拟电子技术课件（电类）', { count: 1 }),
+        ],
         en: [
           ...catalog.filter(item => item.type === 'book' && item.title === 'TI Precision Labs Lecture Manual', { count: 1 }),
         ],
       },
       lab: {
+        zh: [
+          ...catalog.filter(item => item.type === 'document' && item.title === '模拟电子技术实验指导书（电子信息类）', { count: 1 }),
+        ],
         en: [
           ...catalog.filter(item => item.type === 'book' && item.title === 'Laboratory Manual for Semiconductor Devices: Theory and Application', { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Laboratory Manual for Operational Amplifiers & Linear Integrated Circuits: Theory and Application', { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Analog System Lab Kit PRO Manual', { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'TI Precision Labs – Op Amps: Lab Manual', { count: 1 }),
           ...catalog.filter(item => item.type === 'webpage' && item.title === 'ADALM2000 Based Lab Activity Material, Electronics I and II', { count: 1 }),
+          ...catalog.filter(item => item.type === 'document' && item.title === '6.101: Introductory Analog Electronics Laboratory' && item.version === 'Spring 2020', { count: 1 }),
         ],
       },
     },

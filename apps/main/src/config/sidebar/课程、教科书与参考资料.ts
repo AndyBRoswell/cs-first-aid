@@ -308,6 +308,17 @@ export const Courses_Textbooks_and_References = {
       },
     },
     {
+      label: '有限元方法',
+      translations: {
+        en: 'Finite Element Method',
+      },
+      slug: '',
+      attrs: {
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', }),
+        'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'Math', 'Mech', 'Electrical', 'Electronics', 'Telecom', ], 'en'))
+      },
+    },
+    {
       label: '程序设计',
       translations: {
         en: 'Programming',
@@ -826,6 +837,17 @@ export const Courses_Textbooks_and_References = {
       attrs: {
         'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', }),
         'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'CS', 'Electrical', 'Electronics', 'Microelectronics', ], 'en'))
+      },
+    },
+    {
+      label: '数字验证',
+      translations: {
+        en: 'Digital Verification',
+      },
+      slug: '',
+      attrs: {
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', }),
+        'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'CS', 'Electronics', 'Microelectronics', ], 'en'))
       },
     },
     {
