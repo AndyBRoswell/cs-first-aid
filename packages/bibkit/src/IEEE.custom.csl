@@ -157,6 +157,11 @@
         <text term="volume" form="short"/>
         <number variable="volume" form="numeric"/>
       </group>
+      <choose>
+        <if type="book">
+          <text variable="volume-title" font-style="italic"/>
+        </if>
+      </choose>
       <group delimiter=" ">
         <number variable="number-of-volumes" form="numeric"/>
         <text term="volume" form="short" plural="true"/>
