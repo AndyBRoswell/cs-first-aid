@@ -16,7 +16,7 @@ export const entries = [
       issued: { "date-parts": [ [ 2009, 11, 28 ], ], },
       "number-of-pages": 752,
       ISBN: '9781400835782',
-      URL: 'https://press.princeton.edu/books/ebook/9781400835782/the-calculus-lifesaver-pdf?srsltid=AfmBOops83rJhcGuw-fa0Bu44xMu49g0lGUuYIANhrxpdDl-qjG2pwW-',
+      URL: 'https://press.princeton.edu/books/ebook/9781400835782/the-calculus-lifesaver-pdf',
       accessed: { "date-parts": [ [ 2026, 4, 3 ], ], },
     }
   },
