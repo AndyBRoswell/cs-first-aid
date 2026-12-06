@@ -25,6 +25,9 @@ export const info = {
       guide: { zh: [
         ...catalog.filter(item => item.type === 'book' && item.title === '计算机组成原理——学习指导与习题解答' && item.author?.some(author => author.family === '唐' && author.given === '朔飞'), { count: 1 }),
       ] },
+      lecture_notes_and_slides: { en: [
+        ...catalog.filter(item => item.type === 'document' && item.number === 'E85' && item.genre === 'Lecture slides' && item.section === 'Chapters 6–7, 9 and Appendix C', { count: 1 }),
+      ] },
       course: {
         XB_40009: { en: [
           ...catalog.filter(item => item.type === 'webpage' && item.title === 'Computer Organization' && item.number === 'XB_40009' && item.version === '2026–2027', { count: 1 }),
@@ -36,6 +39,10 @@ export const info = {
       },
       lab: { en: [
         ...catalog.filter(item => item.type === 'document' && item.title === 'CO Lab Manual' && item.number === 'XB_40009' && item.version === '2025–2026', { count: 1 }),
+        ...catalog.filter(item => item.type === 'document' && item.number === 'E85' && item.genre === 'Laboratory handouts' && item.section === 'Labs 6–11', { count: 1 }),
+      ] },
+      problem_set: { en: [
+        ...catalog.filter(item => item.type === 'document' && item.number === 'E85' && item.genre === 'Problem sets' && item.section === 'Problem Sets 7–10', { count: 1 }),
       ] },
       topic: {
         processors_and_microarchitectures: {

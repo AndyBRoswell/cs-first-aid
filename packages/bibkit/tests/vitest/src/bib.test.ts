@@ -35,6 +35,19 @@ function citation_entries(materials: Material[], numbers: number[]) { return num
 
 test('resolve_citations returns no results for an empty input', () => { expect(bib.resolve_citations([], [])).toEqual([]) })
 
+test('print_bibliography renders a book volume title after its volume number', () => {
+  const materials: Material[] = [
+    { type: 'book', title: 'Collected Studies', volume: 3, 'volume-title': 'Methods' },
+    { type: 'book', title: 'Collected Studies', volume: 4 },
+  ]
+  const root = node_html_parser.parse(bib.print_bibliography(materials, { language: 'en' }))
+  const entries = root.querySelectorAll('.csl-entry')
+  expect(entries.map(entry => entry.textContent.trim())).toEqual([
+    'Collected Studies, vol. 3, Methods.',
+    'Collected Studies, vol. 4.',
+  ])
+})
+
 test.each([
   { language: 'zh-CN', label: '最后修订日期：' },
   { language: 'en', label: 'Last modified: ' },
