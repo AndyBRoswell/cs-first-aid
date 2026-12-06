@@ -16,7 +16,7 @@ export const info = {
           ...catalog.filter(item => item.type === 'book' && item.title === 'Fundamentals of Microelectronics' && item.author?.some(author => author.family === 'Razavi'), { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Semiconductor Devices: Theory and Application', { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Operational Amplifiers & Linear Integrated Circuits: Theory and Application', { count: 1 }),
-          ...catalog.filter(item => item.type === 'book' && item.title === 'Lessons In Electric Circuits, Volume III: Semiconductors', { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'Lessons In Electric Circuits' && item.author?.some(author => author.family === 'Kuphaldt') && item.volume === 3, { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Structured Electronics Design: A Conceptual Approach to Amplifier Design', { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Basic Linear Design', { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Op Amps for Everyone' && item.edition === 5, { count: 1 }),
