@@ -31,6 +31,7 @@ export const entries = [
           { link: manual_directory + 'node8.html', display_text: 'Lab 7 · Antenna measurements', 'Content-Type': 'text/html' },
           { link: manual_directory + 'Electrostatics.html', display_text: 'Lab 8 · Electrostatics simulation', 'Content-Type': 'text/html' },
           { link: manual_directory + 'tline.html.htm', display_text: 'Lab 9 · Transmission line simulation', 'Content-Type': 'text/html' },
+          { link: manual_directory + 'antennalab.htm', display_text: 'Lab 10 · Antenna and waveguide', 'Content-Type': 'text/html', note: 'The instructions are available, but the original embedded figures do not load.' },
         ],
       } satisfies CSL.Custom,
     } satisfies types_data.Material,
