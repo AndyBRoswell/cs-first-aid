@@ -35,7 +35,7 @@ export const info = {
         ],
       },
       tutorial: {
-        systemverilog: {
+        SystemVerilog: {
           en: [
             ...catalog.filter(item => item.type === 'webpage' && item.title === 'SystemVerilog for RTL Modeling, Simulation, and Verification' && item.author?.some(author => author.family === 'Zhang'), { count: 1 }),
             ...catalog.filter(item => item.type === 'webpage' && item.title === 'SystemVerilog Tutorial' && item['container-title'] === 'Verification Guide', { count: 1 }),
