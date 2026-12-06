@@ -10,7 +10,8 @@ export const info = {
       text: {
         en: [
           ...catalog.filter(item => item.type === 'book' && item.title === 'Engineering Electromagnetics' && item.author?.some(author => author.family === 'Hayt'), { count: 1 }),
-          ...catalog.filter(item => item.type === 'book' && item.title === 'Fundamentals of Applied Electromagnetics' && item.author?.some(author => author.family === 'Ulaby'), { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'Electromagnetics for Engineers' && item.author?.some(author => author.family === 'Ulaby') && item.edition === 2, { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'Fundamentals of Applied Electromagnetics' && item.author?.some(author => author.family === 'Ulaby') && item.edition === 8, { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Field and Wave Electromagnetics' && item.author?.some(author => author.family === 'Cheng'), { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Electromagnetics' && item.author?.some(author => author.family === 'Ellingson') && item.volume === 1, { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Electromagnetics' && item.author?.some(author => author.family === 'Ellingson') && item.volume === 2, { count: 1 }),
