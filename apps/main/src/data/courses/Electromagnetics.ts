@@ -12,6 +12,19 @@ export const info = {
           ...catalog.filter(item => item.type === 'book' && item.title === 'Engineering Electromagnetics' && item.author?.some(author => author.family === 'Hayt'), { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Fundamentals of Applied Electromagnetics' && item.author?.some(author => author.family === 'Ulaby'), { count: 1 }),
           ...catalog.filter(item => item.type === 'book' && item.title === 'Field and Wave Electromagnetics' && item.author?.some(author => author.family === 'Cheng'), { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'Electromagnetics' && item.author?.some(author => author.family === 'Ellingson') && item.volume === 1, { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'Electromagnetics' && item.author?.some(author => author.family === 'Ellingson') && item.volume === 2, { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'Electromagnetics and Applications' && item.author?.some(author => author.family === 'Staelin'), { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'Electromagnetic Field Theory: A Problem Solving Approach' && item.author?.some(author => author.family === 'Zahn'), { count: 1 }),
+          ...catalog.filter(item => item.type === 'book' && item.title === 'Electromagnetic Fields and Energy' && item.author?.some(author => author.family === 'Haus'), { count: 1 }),
+        ],
+      },
+      lab: {
+        zh: [
+          ...catalog.filter(item => item.type === 'document' && item.title === '电磁场与电磁波实验指导书' && item.custom?.institution === '山东理工大学电气与电子工程学院', { count: 1 }),
+        ],
+        en: [
+          ...catalog.filter(item => item.type === 'document' && item.title === 'Electromagnetic Fields and Waves Laboratory Manual' && item.author?.some(author => author.family === 'Lieberman'), { count: 1 }),
         ],
       },
     },
