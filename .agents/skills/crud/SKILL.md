@@ -29,3 +29,7 @@ description: The creation, read, update, and deletion of instances of Material, 
 
 填写过滤条件：
 - 优选人类可读性高的，例如标题、作者、版次、出版社，而不是 URL、ISBN、DOI。
+
+访问 URL 的重试：
+- 有时一些 URL 可能暂时无法访问，但重试后又可以。故而首次访问失败后需要多重试若干次。
+- 但不要频繁重试，而需使用指数退避等方法。
