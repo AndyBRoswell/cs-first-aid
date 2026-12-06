@@ -1,6 +1,6 @@
 # Created by GPT-5.6 Thinking Extended [web]. Revised by AndyBRoswell.
 
-name: Full E2E tests
+name: E2E tests
 
 on:
   schedule:
