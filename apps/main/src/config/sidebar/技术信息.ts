@@ -71,7 +71,7 @@ export const Technical_Information = {
       translations: {
         en: 'The Usage of AI',
       },
-      slug: 'technical-information/ai-usage',
+      slug: 'technical-information/the-usage-of-ai',
       attrs: {
         'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
       },
