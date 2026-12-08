@@ -11,17 +11,14 @@ export const entries = [
       medium: 'TSV',
       language: 'en',
       URL: 'https://msnews.github.io/',
-      accessed: { 'date-parts': [ [ 2026, 11, 3 ] ] },
+      accessed: { 'date-parts': [ [ 2026, 12, 8 ] ] },
       custom: {
         URL: [
           { link: 'https://github.com/msnews/MIND', display_text: 'GitHub' },
-          { link: 'https://github.com/recommenders-team/recommenders/blob/main/recommenders/datasets/mind.py', display_text: 'Maintained downloader and current mirror locations' },
+          { link: 'https://github.com/msnews/MIND/blob/master/MSR%20License_Data.pdf', display_text: 'Dataset license terms' },
         ],
         free_material: [
-          { link: 'https://huggingface.co/datasets/Recommenders/MIND', display_text: 'MIND Large and Small: maintained download mirror', license: 'Microsoft Research License Terms' },
-          { link: 'https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDsmall_train.zip', display_text: 'MIND Small training set (ZIP)', 'Content-Type': 'application/zip', license: 'Microsoft Research License Terms' },
-          { link: 'https://huggingface.co/datasets/Recommenders/MIND/resolve/main/MINDsmall_dev.zip', display_text: 'MIND Small validation set (ZIP)', 'Content-Type': 'application/zip', license: 'Microsoft Research License Terms' },
-          { link: 'https://github.com/msnews/MIND/blob/master/MSR%20License_Data.pdf', display_text: 'Dataset license terms' },
+          { link: 'https://msnews.github.io/#getting-start', display_text: 'Official download page (MIND Large and Small)', license: 'Microsoft Research License Terms', accessed: { 'date-parts': [ [ 2026, 12, 8 ] ] } },
         ],
       } satisfies CSL.Custom,
     } satisfies types_data.Material,

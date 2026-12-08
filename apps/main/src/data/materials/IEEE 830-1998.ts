@@ -24,13 +24,6 @@ export const entries = [
         URL: [
           { link: 'https://ieeexplore.ieee.org/document/720574', display_text: 'IEEE Xplore' },
         ],
-        free_material: [
-          {
-            link: 'https://www.ecs.csun.edu/~rlingard/comp490/IEEEStd830-1998.pdf',
-            display_text: 'PDF',
-            'Content-Type': 'application/pdf',
-          },
-        ],
       } satisfies CSL.Custom,
     } satisfies types_data.Material,
   },

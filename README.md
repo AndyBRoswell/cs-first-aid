@@ -586,7 +586,8 @@
   - 本课程是面向清华大学物理系学生的基础必修课。
   - 建议倍速：≤ 1.5 x
   - 配套教材：[1]
-- [Introduction to Linear Algebra (Massachusetts Institute of Technology)](https://www.bilibili.com/video/BV1ix411f7Yp?from=search&seid=2805254012188999371)&emsp;主讲：Gilbert Strang
+- [Linear Algebra (MIT OpenCourseWare, 18.06)](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/)&emsp;主讲：Gilbert Strang
+  - [B 站双语字幕转载版](https://www.bilibili.com/video/BV1ix411f7Yp/)
   - 建议倍速：≤ 1.5 x
 - [（参考资料）线性代数的本质](https://www.bilibili.com/video/BV1ys411472E)&emsp;主讲：3Blue1Brown
   - 注意：线性代数基础较好的同学可能会感觉本视频讲解得过慢。
