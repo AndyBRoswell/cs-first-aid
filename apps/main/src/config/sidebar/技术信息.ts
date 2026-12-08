@@ -23,7 +23,7 @@ export const Technical_Information = {
       },
       slug: 'technical-information/requirement-analysis',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev.1', en: 'blank', })
       },
     },
     {
