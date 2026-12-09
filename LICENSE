@@ -1,7 +1,10 @@
-This repository is licensed by component as follows:
+This repository is licensed by component as follows (an explicit license notice
+or `SPDX-License-Identifier` in an individual file or subdirectory overrides the
+defaults below):
 
 1. Code (MIT License)
-   All code and other files in this repository — excluding the managed content
+   All code and other files in this repository — including any files explicitly
+   marked as licensed under the MIT License, and excluding the managed content
    and machine-readable data covered by item 2 — are licensed under the MIT
    License (reproduced in full below).
 
@@ -10,10 +13,14 @@ This repository is licensed by component as follows:
    managed content of this project — including `README.md`,
    `apps/main/src/content/`, and `apps/main/src/data/` (including data
    represented as `.ts` modules), as well as any files explicitly marked as
-   CC BY 4.0, but excluding source-code comments, test fixtures, and software
-   build, configuration, or repository-maintenance files — are licensed under
-   the Creative Commons Attribution 4.0 International Public License
-   (CC BY 4.0).
+   licensed under CC BY 4.0 — are licensed under the Creative Commons
+   Attribution 4.0 International Public License (CC BY 4.0). This category
+   excludes files and embedded text or data that serve software implementation,
+   schemas/types, user-interface chrome, testing, build/deployment,
+   configuration, developer/agent tooling, or repository governance (such as
+   source-code comments, package API docs, test fixtures/snapshots, lockfiles,
+   CI workflows, `.agents/`, and `CONTRIBUTING.md`), as well as any files
+   explicitly marked as licensed under the MIT License.
 
 Notes:
 - Third-party software dependencies and externally referenced or quoted
