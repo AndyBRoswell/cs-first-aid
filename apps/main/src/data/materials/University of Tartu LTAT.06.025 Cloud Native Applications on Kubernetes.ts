@@ -9,10 +9,10 @@ export const entries = [
       title: 'Cloud Native Applications on Kubernetes',
       number: 'LTAT.06.025',
       genre: 'Course materials',
-      issued: { 'date-parts': [ [ 2025 ] ], season: 3 },
-      version: 'Fall 2025',
+      issued: { 'date-parts': [ [ 2026 ] ], season: 3 },
+      version: 'Fall 2026',
       language: 'en',
-      URL: 'https://courses.cs.ut.ee/2025/kubecloud/fall/Main/HomePage',
+      URL: 'https://courses.cs.ut.ee/2026/kubecloud/fall/Main/HomePage',
       accessed: { 'date-parts': [ [ 2026, 12, 10 ] ] },
       custom: {
         institution: 'Tartu Ülikool',
@@ -23,7 +23,7 @@ export const entries = [
         ],
         free_material: {
           'Lecture slides': [
-            { link: 'https://courses.cs.ut.ee/2025/kubecloud/fall/Main/Lectures', display_text: 'Lecture slides by week (Fall 2025)', 'Content-Type': 'text/html' },
+            { link: 'https://courses.cs.ut.ee/2026/kubecloud/fall/Main/Lectures', display_text: 'Lecture slides by week (Fall 2026)', 'Content-Type': 'text/html' },
           ],
           'Lab guides': [
             { link: 'https://k8s.cs.ut.ee/', display_text: 'Labs 1–13', 'Content-Type': 'text/html' },
