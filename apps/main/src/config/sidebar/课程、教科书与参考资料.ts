@@ -416,7 +416,7 @@ export const Courses_Textbooks_and_References = {
           },
           slug: 'courses-textbooks-and-references/programming/csharp-programming',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-alpha', en: 'blank', }),
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-beta', en: 'blank', }),
             'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'CS', 'SE', ], 'en'))
           },
         },
@@ -438,7 +438,7 @@ export const Courses_Textbooks_and_References = {
           },
           slug: 'courses-textbooks-and-references/programming/kotlin-programming',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', }),
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-alpha', en: 'blank', }),
             'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'CS', 'SE', ], 'en'))
           },
         },
@@ -449,7 +449,7 @@ export const Courses_Textbooks_and_References = {
           },
           slug: 'courses-textbooks-and-references/programming/python-programming',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-alpha', en: 'blank', }),
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-beta', en: 'blank', }),
             'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'CS', 'SE', ], 'en'))
           },
         },
@@ -471,7 +471,7 @@ export const Courses_Textbooks_and_References = {
           },
           slug: 'courses-textbooks-and-references/programming/typescript-programming',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', }),
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-alpha', en: 'blank', }),
             'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'CS', 'SE', ], 'en'))
           },
         },
@@ -550,7 +550,7 @@ export const Courses_Textbooks_and_References = {
       },
       slug: 'courses-textbooks-and-references/data-structures',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-alpha', en: 'blank', }),
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-beta', en: 'blank', }),
         'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'CS', 'TCS', ], 'en'))
       },
     },
