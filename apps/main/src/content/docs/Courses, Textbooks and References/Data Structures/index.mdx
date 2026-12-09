@@ -9,6 +9,9 @@ import Cite from '@/components/Cite.astro'
 import References from '@/components/References.astro'
 
 <section>
+  《数据结构》是计算机科学与工程的众多核心课程的前置知识，必须引起重视。
+</section>
+<section>
   # 学习材料
   <section>
     ## 教科书
@@ -38,7 +41,7 @@ import References from '@/components/References.astro'
       ### 说明
       Shaffer 在[原书主页](https://people.cs.vt.edu/shaffer/Book/)说明，《Data Structures and Algorithm Analysis》<Cite references={course_material} reference_ranges={reference_ranges} cite_items={[ { scope: [ 'excluded', 'en' ], filter: m => m.type === 'book' && m.title?.startsWith('Data Structures and Algorithm Analysis') && m.author?.some(author => author.family === 'Shaffer'), options: { count: 2 } } ]}/>的纸质版和 PDF 版已不再维护，最后一个 PDF 版本为 2013 年 3 月 28 日的 3.2.0.10，并明确建议改用 OpenDSA 在线项目。此处列出的该项目的 CS3 教材[部分示例同时提供 Java 和 C++ 代码](https://opendsa-server.cs.vt.edu/OpenDSA/Books/CS3/html/ListArray.html)；其第 2 章「Programming Tutorials」还收录了[使用 Java 的 Scanner 类](https://opendsa-server.cs.vt.edu/OpenDSA/Books/CS3/html/scanning.html)等 Java 专题。[OpenDSA 官方说明](https://opendsa.org/guides/opendsa-book-configuration)指出，代码示例并非都具备所有语言的版本。
 
-      **我不建议使用不便于原生不安全内存访问的语言学习《数据结构》，如 Java、Python；强烈建议使用 C 或 C++。** 若你坚持使用 Java 学习，不推荐按此项目的建议使用 Eclipse；推荐 JetBrains IntelliJ IDEA。
+      **我不建议使用不便于原生不安全内存访问的语言学习《数据结构》，如 Java、Python；强烈建议使用 C 或 C++，这有利于你尽快形成数据结构的直观的内存布局，加深对引用、值、生命周期、内存对齐、局部性等计算机科学中的核心概念的理解，形成对额外开销（overhead）的重要认识，并熟练系统编程大量依赖的原生内存操作。** 若你坚持使用 Java 学习，不推荐按此项目的建议使用 Eclipse；推荐 JetBrains IntelliJ IDEA。
     </section>
   </section>
   <section>
