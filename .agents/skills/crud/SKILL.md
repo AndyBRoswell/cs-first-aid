@@ -6,6 +6,7 @@ description: The creation, read, update, and deletion of instances of Material, 
 填写 CSL-JSON 条目：
 - 对于书籍，注意《课程、教科书与参考资料》下的《概述》页声明的选书原则。非首选版本填入`custom.variant`；其中如有字段值与首选版本的相应字段值相同，则一般应省略。
 - 填写 CSL-JSON 的字段时，遵照 CSL 规范规定的语义。
+  - 作者（`author`）、机构名（`custom.institution`）等实体名称按其原语言填写。
   - `custom`的预定义字段位于类`packages/bibkit/src/CSL.ts:Custom`。
   - 一般地，各字段能填则填，尤其是`number-of-pages` `issued` `accessed` `ISBN` `ISSN` `URL`，以及`original-`开头的几个字段；但也有少量例外。
     - 例如，自定义字段`keyword` `topic` `subject`不应随意填写。
