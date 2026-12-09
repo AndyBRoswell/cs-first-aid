@@ -11,7 +11,7 @@ export const entries = [
       contributor: [ { given: 'Matti', family: 'Luukkainen' } ], // Course maintainer since 2024.
       genre: 'Lecture notes',
       medium: 'HTML',
-      publisher: 'University of Helsinki',
+      publisher: 'Helsingin yliopisto',
       number: 'TKT21027',
       issued: { 'date-parts': [ [ 2026 ] ] },
       version: '2026',
@@ -46,14 +46,14 @@ export const entries = [
       title: 'DevOps with Kubernetes: Exercises and Course Project',
       genre: 'Assignments and course project',
       medium: 'HTML',
-      publisher: 'University of Helsinki',
+      publisher: 'Helsingin yliopisto',
       number: 'TKT21027',
       issued: { 'date-parts': [ [ 2026 ] ] },
       version: '2026',
       language: 'en',
       URL: 'https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes-2026/chapter-1',
       accessed: { 'date-parts': [ [ 2026, 10, 31 ] ] },
-      note: 'Exercise instructions are embedded in the lecture pages. MOOC.fi blurs exercise cards for signed-out visitors; a freely registered MOOC.fi account is needed to view them normally. No University of Helsinki student account is required. The Chapter 4 instructions use GKE, which requires a Google Cloud account and may incur charges; Chapters 2–3 and some later exercises can be completed locally.',
+      note: 'Exercise instructions are embedded in the lecture pages. MOOC.fi blurs exercise cards for signed-out visitors; a freely registered MOOC.fi account is needed to view them normally. No student account from University of Helsinki is required. The Chapter 4 instructions use GKE, which requires a Google Cloud account and may incur charges; Chapters 2–3 and some later exercises can be completed locally.',
       custom: {
         URL: [
           { link: 'https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes-2026', display_text: 'Course homepage (2026)', },
