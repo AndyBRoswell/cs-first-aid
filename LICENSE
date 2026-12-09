@@ -1,3 +1,32 @@
+This repository is licensed by component as follows:
+
+1. Code (MIT License)
+   All code and other files in this repository — excluding the managed content
+   and machine-readable data covered by item 2 — are licensed under the MIT
+   License (reproduced in full below).
+
+2. Managed Content and Machine-Readable Data (CC BY 4.0)
+   All natural-language documentation and machine-readable data authored as
+   managed content of this project — including `README.md`,
+   `apps/main/src/content/`, and `apps/main/src/data/` (including data
+   represented as `.ts` modules), as well as any files explicitly marked as
+   CC BY 4.0, but excluding source-code comments, test fixtures, and software
+   build, configuration, or repository-maintenance files — are licensed under
+   the Creative Commons Attribution 4.0 International Public License
+   (CC BY 4.0).
+
+Notes:
+- Third-party software dependencies and externally referenced or quoted
+  materials remain subject to their respective licenses or original copyright
+  holders' rights.
+- Except for reasonable and customary use in describing the origin of the work
+  and providing required attribution, these licenses do not grant any trademark
+  rights or permission to use the project's name or identifiers, nor do they
+  permit asserting or implying that you or your use of this project is
+  sponsored, endorsed, or granted official status by the project or its author.
+
+================================================================================
+
 MIT License
 
 Copyright (c) 2026 Andy Bayer Roswell
@@ -19,3 +48,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+================================================================================
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Andy Bayer Roswell
+
+The managed content and machine-readable data of this project (as scoped above)
+are licensed under the Creative Commons Attribution 4.0 International Public
+License. To view a copy of this license, visit:
+
+  https://creativecommons.org/licenses/by/4.0/
+  https://creativecommons.org/licenses/by/4.0/legalcode

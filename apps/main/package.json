@@ -2,6 +2,7 @@
   "name": "@cs-first-aid/main",
   "version": "2026.0.0",
   "description": "A Vital Guide for CSE Students",
+  "license": "MIT AND CC-BY-4.0",
   "type": "module",
   "main": "index.js",
   "scripts": {

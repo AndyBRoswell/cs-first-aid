@@ -12,7 +12,7 @@
     "preview": "pnpm -F @cs-first-aid/main run preview"
   },
   "author": "AndyBRoswell",
-  "license": "MIT",
+  "license": "MIT AND CC-BY-4.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/AndyBRoswell/cs-first-aid.git"

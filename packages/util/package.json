@@ -12,7 +12,7 @@
   },
   "keywords": [],
   "author": "AndyBRoswell",
-  "license": "ISC",
+  "license": "MIT",
   "type": "module",
   "devDependencies": {
     "@tsconfig/strictest": "^2.0.8",
