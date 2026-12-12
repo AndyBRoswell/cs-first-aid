@@ -29,7 +29,7 @@ export function validate(release_stages: Localized_Release): void {
     if (unversioned_releases.includes(release.toLowerCase())) { continue }
     const parsed = parse_version(release)
     if (parsed.stage_index === undefined) { continue } // The version of a stable page can be ahead of / behind the site release version.
-    if (compare_core_and_stage(parsed, project_version) < 0) { throw new TypeError(`Invalid release for language "${language}": Prerelease "${release}" cannot be earlier than project version "${project_version.semver.version}" in core version or release stage.`) } // The number in prelease is not compared here: Different pages can have different total counts of preleases for a certain pre-release stage.
+    if (compare_core_and_stage(parsed, project_version) < 0) { throw new TypeError(`Invalid release for language "${language}": Prerelease "${release}" cannot be earlier than project version "${project_version.semver.version}" in core version or release stage.`) } // The number in prelease is not compared here: Different pages can have different total counts of prereleases for a certain pre-release stage.
   }
 }
 

@@ -103,7 +103,7 @@ test.each([
     const list = field.querySelector('ul.list')!
     expect(list.querySelectorAll(':scope > li').map(item => item.textContent)).toEqual(expected)
     expect(list.querySelector('img, institute')).toBeNull() // typo checker
-    expect(root.querySelector('.csl-entry')!.textContent).toContain('Example Press') // custom.institution should not make publiser absent
+    expect(root.querySelector('.csl-entry')!.textContent).toContain('Example Press') // custom.institution should not make publisher absent
   }
 })
 
