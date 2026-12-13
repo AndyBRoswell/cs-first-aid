@@ -1,4 +1,8 @@
-// Created by GPT-5.6 Sol Max [codex]. Revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ */
 
 import { afterEach, expect, test, vi } from 'vitest'
 import { deployed_URL, get_round_robin_site, local_test_server, resolve_E2E_target, } from '@tests/util/config/e2e-targets.ts'

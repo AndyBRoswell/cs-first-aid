@@ -118,7 +118,10 @@ test('src/get_rendered_author.csl and src/get_full_author_names.csl', {
   }
 })
 
-// Created by GPT-5.6 Sol Max [codex]. Revised by AndyBRoswell.
+/**
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ */
 test('companion_to relationships do not affect material deduplication', () => {
   const title: string = `deduplication-${randomUUID()}`
   const material: Material = { type: 'motion_picture', title }

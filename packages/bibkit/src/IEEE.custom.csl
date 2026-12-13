@@ -44,6 +44,9 @@
       <name>Andrew Dunning</name>
       <uri>https://orcid.org/0000-0003-0464-5036</uri>
     </contributor>
+    <contributor>
+      <name>AndyBRoswell</name>
+    </contributor>
     <category citation-format="numeric"/>
     <category field="engineering"/>
     <category field="generic-base"/>
@@ -491,7 +494,7 @@
             <text macro="issued"/>
             <text macro="page"/>
           </group>
-          <!-- Fixed by GPT-6 Sol Max. Revised by AndyBRoswell. -->
+          <!-- <AI_usage model="GPT-6 Sol Max" role="Software" oversight="AndyBRoswell"/> -->
           <group delimiter=" ">
             <text macro="access"/>
             <text variable="note" prefix="Note: "/>

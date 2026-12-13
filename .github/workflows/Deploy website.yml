@@ -1,4 +1,10 @@
-# Created by GPT-5.6 Thinking Extended [web]. Revised by AndyBRoswell.
+# ---
+# author: AndyBRoswell
+# AI usage:
+#   - model: GPT-5.6 Thinking Extended
+#     client: web
+#     role: Software
+# ---
 
 name: Deploy website
 

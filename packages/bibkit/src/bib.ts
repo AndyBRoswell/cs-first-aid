@@ -41,7 +41,10 @@ export type Reference_Range = [ start: number, end: number ]
 export type Reference_Ranges = Record<Serialized_Scope_Name, Reference_Range>
 
 // TODO: Test case for loop detection
-// Created by Gemini 3.1 Pro Extended [web]. Revised by AndyBRoswell.
+/**
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "Gemini 3.1 Pro Extended", "client": "web", "role": "Software"}`
+ */
 export function get_reference_ranges(references: Scoped_References): Reference_Ranges { // Index every scope without transforming its materials.
   const ret: Reference_Ranges = {} // Map each serialized scope name to a zero-based half-open range.
   let counter = 0 // Count the materials that precede the current DFS position.

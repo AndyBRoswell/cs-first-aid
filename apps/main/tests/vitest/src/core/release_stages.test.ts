@@ -1,4 +1,9 @@
-// Created by GPT-5.6 Sol Max [codex]. Refactored by GPT-6.1 Sol Max [codex]. Revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-6.1 Sol Max", "client": "codex", "role": "Software"}`
+ */
 
 import { fc, test } from '@fast-check/vitest'
 import { afterAll, beforeAll, describe, expect, vi } from 'vitest'

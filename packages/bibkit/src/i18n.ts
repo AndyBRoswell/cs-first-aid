@@ -1,4 +1,8 @@
-// Created by GPT-6 Astra xhigh [codex]. Revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-6 Astra xhigh", "client": "codex", "role": "Software"}`
+ */
 
 export const self_label: unique symbol = Symbol('self_label') // A node's own label; string keys name its children.
 

@@ -1,4 +1,9 @@
-// Created by GPT-5.6 Sol Max [codex]. Revised by GPT-6.1 Sol Max [codex]. Then revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-6.1 Sol Max", "client": "codex", "role": "Software"}`
+ */
 
 import type * as badges from './badges.ts'
 import * as subject_catalog from '@/data/subjects.ts'

@@ -1,4 +1,9 @@
-// Created by GPT-5.6 Sol Max [codex]. Revised by GPT-6.1 Sol Max [codex]. Then revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-6.1 Sol Max", "client": "codex", "role": "Software"}`
+ */
 // Starlight doesn't support multiple badges in the sidebar, and it seems there are no features recently planned for this. See https://github.com/withastro/starlight/discussions/3295
 
 import { get_stage, type Localized_Release as Localized_Release_Stages } from '@/core/release_stages.ts'

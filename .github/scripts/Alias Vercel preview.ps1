@@ -1,4 +1,11 @@
-# Created by GPT-5.6 Sol Max [codex]. Revised by AndyBRoswell.
+<#
+.NOTES
+  author: AndyBRoswell
+  AI usage:
+    - model: GPT-5.6 Sol Max
+      client: codex
+      role: Software
+#>
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest

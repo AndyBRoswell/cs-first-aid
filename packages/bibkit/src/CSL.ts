@@ -1,4 +1,9 @@
-// Created by Claude Sonnet 4.6 Extended Thinking [web]. Revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "Claude Sonnet 4.6 Extended Thinking", "client": "web", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ */
 // Schema: https://github.com/citation-style-language/schema/blob/master/schemas/input/csl-data.json
 
 import * as Data_Type from "./types/data.ts";

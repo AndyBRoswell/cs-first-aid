@@ -1,4 +1,8 @@
-// Created by GPT-5.6 Sol Max [codex]. Revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ */
 
 import type { MiddlewareHandler } from 'astro'
 import { parse } from 'node-html-parser'
