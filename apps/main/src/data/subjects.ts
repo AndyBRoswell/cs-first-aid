@@ -1,4 +1,8 @@
-// Created by GPT-5.6 Sol Max [Codex]. Revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ */
 
 import * as util from '@cs-first-aid/util'
 

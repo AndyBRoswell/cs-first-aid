@@ -1,4 +1,8 @@
-// Created by GPT-5.6 Terra Max [codex]. Revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Terra Max", "client": "codex", "role": "Software"}`
+ */
 
 import type { StarlightUserConfig } from '@astrojs/starlight/types'
 import { Preface } from '@/config/sidebar/前言.ts'

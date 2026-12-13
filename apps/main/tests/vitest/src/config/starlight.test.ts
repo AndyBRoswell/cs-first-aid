@@ -1,4 +1,8 @@
-// Created by GPT-5.6 Sol Max [codex]. Revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ */
 
 import { expect, test } from 'vitest'
 import { foreign_locales, get_release_stages, sidebar_links, site_languages, site_locales } from '@tests/util/config/starlight.ts'

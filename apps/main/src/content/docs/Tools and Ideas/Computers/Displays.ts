@@ -1,4 +1,9 @@
-// Created by GPT-5.6 Sol Thinking Extended [web] and GPT-5.6 Sol Medium [codex]. Revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Sol Thinking Extended", "client": "web", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Sol Medium", "client": "codex", "role": "Software"}`
+ */
 
 import type * as node_HTML_parser from 'node-html-parser'
 import * as catalog from '@cs-first-aid/bibkit/catalog'

@@ -82,7 +82,11 @@ export async function check_references(main: Locator, references: types_data.Sco
   }
 }
 
-export async function check_cites(main: Locator) { // Created by GPT-5.6 Terra Max [codex]. Revised by AndyBRoswell.
+/**
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Terra Max", "client": "codex", "role": "Software"}`
+ */
+export async function check_cites(main: Locator) {
   const Cite_locators = await main.locator('.Cite').all()
   for (const locator of Cite_locators) {
     const cite_links = await locator.locator('.Citation > .reference > .number').all()

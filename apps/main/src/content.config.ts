@@ -1,4 +1,8 @@
-// Extended with Gemini 4 Carbon (High) [Antigravity CLI].
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "Gemini 4 Carbon (High)", "client": "Antigravity CLI", "role": "Software"}`
+ */
 
 import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';

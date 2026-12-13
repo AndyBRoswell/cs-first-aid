@@ -1,4 +1,9 @@
-// Created by GPT-5.6 Terra Max [codex] and GPT-5.6 Thinking Extended [web]. Revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Terra Max", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Thinking Extended", "client": "web", "role": "Software"}`
+ */
 
 import { expect, type Locator, type Page } from '@playwright/test'
 import type { Meta as Badge_Meta } from '@/components/badges.ts'

@@ -39,7 +39,10 @@ math {
   font-family: "STIX Two Math", math, serif; /* Prefer a dedicated math font, then math-capable fallbacks. */
 }
 
-/* Fixed by GPT-5.6 Sol Max [codex] */
+/**
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ */
 mspace[width="thinmathspace"] {
   width: calc(1em / 6); /* Chromium ignores this legacy MathML name; its defined width is 3/18 em. */
 }
@@ -104,7 +107,10 @@ ol.Bibliography.csl-bib-body {
   margin: 0; /* Reset the description details' default indentation. */
 }
 
-/* Fixed by GPT-5.6 Thinking Extended [Web] */
+/**
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Thinking Extended", "client": "web", "role": "Software"}`
+ */
 .sl-markdown-content math,
 .sl-markdown-content math * {
   margin: 0; /* Keep Starlight's prose margins out of native MathML internals. */

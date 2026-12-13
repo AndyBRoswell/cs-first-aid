@@ -1,4 +1,8 @@
-// Created by GPT-5.6 Sol Medium [codex]. Revised by AndyBRoswell.
+/**
+ * @file
+ * @author AndyBRoswell
+ * @AI_usage `{"model": "GPT-5.6 Sol Medium", "client": "codex", "role": "Software"}`
+ */
 
 import { expect, test } from 'vitest'
 import * as Displays from '@/content/docs/Tools and Ideas/Computers/Displays.ts'
