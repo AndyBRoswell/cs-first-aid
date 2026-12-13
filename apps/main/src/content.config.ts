@@ -80,7 +80,7 @@ export const collections = {
         author: contributor_schema.optional(),
         contributor: contributor_schema.optional(),
         'AI usage': AI_usage_schema.optional(),
-        tags: z.array(z.string()).optional(),
+        tag: z.union([ non_empty_string, z.array(non_empty_string) ]).optional(),
       }),
     }),
   }),
