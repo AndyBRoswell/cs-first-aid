@@ -19,6 +19,10 @@
   column-gap: 2rem;
 }
 
+.multi-column-list--wide > ul {
+  columns: 30rem 2;
+}
+
 .multi-column-list > ul > li {
   break-inside: avoid; /* Keep each item and its sublist in the same column. */
 }
