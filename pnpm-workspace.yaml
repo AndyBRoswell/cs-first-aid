@@ -11,6 +11,8 @@ packages:
   - "apps/*"
   - "packages/*"
 overrides:
+  # Pino 10.4.0 fails under Vite SSR with 'unable to determine transport target for "pino-pretty"'.
+  # https://github.com/pinojs/pino/issues/2529
   "pino@^10.0.0": "10.3.1"
   # @astrojs/check 0.9.12 accepts TypeScript 5 or 6. Keep the root on the latest TypeScript.
   # https://github.com/withastro/astro/blob/34c953555749223022e6bb2f02019d3515749a24/packages/language-tools/astro-check/package.json#L46-L48
