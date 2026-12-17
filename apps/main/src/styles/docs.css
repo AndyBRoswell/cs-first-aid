@@ -19,7 +19,7 @@
   column-gap: 2rem;
 }
 
-.multi-column-list--wide > ul {
+.multi-column-list.wide > ul {
   columns: 30rem 2;
 }
 
