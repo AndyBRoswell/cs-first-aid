@@ -14,18 +14,17 @@
   --sl-text-h2: var(--sl-text-body); /* Match question headings and their anchor wrappers to the answer text. */
 }
 
-.course-list > ul {
+.multi-column-list > ul {
   column-width: 16rem;
   column-gap: 2rem;
 }
 
-.course-list > ul > li {
-  break-inside: avoid; /* Keep each course and its subcourses in the same column. */
+.multi-column-list > ul > li {
+  break-inside: avoid; /* Keep each item and its sublist in the same column. */
 }
 
-.course-list > ul > li > :is(p, ul) {
-  /* The loose Markdown list wraps every top-level course label in a paragraph.
-     Smaller margins tighten the spacing between courses and before their sublists. */
+.multi-column-list > ul > li > :is(p, ul) {
+  /* Tighten spacing around paragraphs and sublists in loose Markdown lists. */
   margin-block: 0.25rem;
 }
 
