@@ -22,7 +22,7 @@
     "@citation-js/plugin-doi": "^0.9.0",
     "@cs-first-aid/util": "workspace:*",
     "fast-cartesian": "^9.0.1",
-    "node-html-parser": "^9.0.1",
+    "node-html-parser": "^9.0.22",
     "ohash": "^2.0.11",
     "pino": "^10.3.1",
     "validator": "^13.15.35"
@@ -36,11 +36,11 @@
     }
   },
   "devDependencies": {
-    "@tsconfig/strictest": "^2.0.8",
-    "@types/node": "^26.2.0",
-    "@types/validator": "^13.15.10",
-    "tsdown": "^0.22.14",
-    "vite": "^8.3.5"
+    "@tsconfig/strictest": "^2.0.9",
+    "@types/node": "^26.6.12",
+    "@types/validator": "^13.15.11",
+    "tsdown": "^0.23.10",
+    "vite": "^8.4.4"
   },
   "exports": {
     "./bib": {

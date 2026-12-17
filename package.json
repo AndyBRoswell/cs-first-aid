@@ -18,10 +18,10 @@
     "url": "git+https://github.com/AndyBRoswell/cs-first-aid.git"
   },
   "devDependencies": {
-    "@fast-check/vitest": "^0.5.0",
-    "netlify-cli": "^27.5.2",
+    "@fast-check/vitest": "^0.6.2",
+    "netlify-cli": "^27.29.0",
     "typescript": "^7.0.2",
-    "vitest": "^5.0.5",
-    "wrangler": "^4.152.0"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.174.0"
   }
 }

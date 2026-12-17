@@ -12,3 +12,10 @@ packages:
   - "packages/*"
 overrides:
   "pino@^10.0.0": "10.3.1"
+  # @astrojs/check 0.9.12 accepts TypeScript 5 or 6. Keep the root on TypeScript 7.
+  # https://github.com/withastro/astro/blob/34c953555749223022e6bb2f02019d3515749a24/packages/language-tools/astro-check/package.json#L46-L48
+  "@cs-first-aid/main>typescript": "^6.0.3"
+  # Starlight 0.43.3 uses markdown-satteri 0.4, but MDX 8.2 requires 0.5.
+  # https://registry.npmjs.org/@astrojs/starlight/0.43.3
+  # https://registry.npmjs.org/@astrojs/mdx/8.2.0
+  "@astrojs/starlight@0.43.3>@astrojs/mdx": "~8.1.6"
