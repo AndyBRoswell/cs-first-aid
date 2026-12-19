@@ -13,7 +13,11 @@ export const references = [
       && m.author?.some(a => a.family === 'Šelajev'),
     { count: 1 },
   ),
-  catalog.get('SandboxEscapeBench'),
+  ...catalog.filter(
+    m => m.title === 'Quantifying Frontier LLM Capabilities for Container Sandbox Escape'
+      && m.version === 'v3',
+    { count: 1 },
+  ),
   ...catalog.filter(
     m => m.title === 'Disable billing usage with notifications'
       && m.publisher === 'Google',

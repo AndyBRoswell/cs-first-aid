@@ -34,7 +34,7 @@ export const entries = [
       issued: { 'date-parts': [ [ 2026, 8, 1 ] ] },
       'original-date': { 'date-parts': [ [ 2026, 3, 1 ] ] },
       language: 'en',
-      URL: 'https://arxiv.org/abs/2603.02277',
+      URL: 'https://arxiv.org/abs/2603.02277v3',
       accessed: { 'date-parts': [ [ 2026, 12, 19 ] ] },
       custom: {
         institution: [
@@ -45,7 +45,7 @@ export const entries = [
           { link: 'https://github.com/UKGovernmentBEIS/sandbox_escape_bench', display_text: 'GitHub (SandboxEscapeBench)' },
         ],
         free_material: [
-          { link: 'https://arxiv.org/pdf/2603.02277', display_text: 'PDF (arXiv v3)', 'Content-Type': 'application/pdf', accessed: { 'date-parts': [ [ 2026, 12, 19 ] ] } },
+          { link: 'https://arxiv.org/pdf/2603.02277v3', display_text: 'PDF (arXiv v3)', 'Content-Type': 'application/pdf', accessed: { 'date-parts': [ [ 2026, 12, 19 ] ] } },
         ],
       } satisfies CSL.Custom,
     } satisfies types_data.Material,
