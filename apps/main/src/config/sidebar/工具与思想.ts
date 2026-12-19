@@ -291,7 +291,7 @@ export const Tools_and_Ideas = {
       translations: {
         en: 'Make Good Use of AI',
       },
-      slug: '',
+      slug: 'tools-and-ideas/make-good-use-of-ai',
       attrs: {
         'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', })
       },
