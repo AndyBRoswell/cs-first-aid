@@ -14,7 +14,7 @@ AI usage:
       - Investigation
       - Data curation
       - Writing – review & editing
-  - model: GPT-6
+  - model: GPT-6.3 Astra low
     client: Codex CLI
     role:
       - Investigation
@@ -39,9 +39,9 @@ import References from '@/components/References.astro'
     - 谨慎开启虚拟机与宿主机的剪贴板共享。
       - 在 PowerShell 中，使用`scb ''`清除剪贴板内容。
   - 为 agent 使用单独的身份。
-    - 本项目开设了专门的 agent 账号 [@AndyBRoswellAgent](https://github.com/AndyBRoswellAgent)。当然，这并不是唯一的方法。
-  - agent 不得随意调用 GitHub action（或其它平台的类似物）。
-  - agent 的提交一律推送至单独的分支，且在这些分支上的任何推送一律不触发 GitHub action（或其类似物）。
+    - 本项目重构期间，专门的 agent 账号 [@AndyBRoswellAgent](https://github.com/AndyBRoswellAgent)开设了。当然，这并不是唯一的身份隔离方法。
+  - agent 不得随意调用 GitHub Action（或其它平台的类似物）。
+  - agent 的提交一律推送至单独的分支，且在这些分支上的任何推送一律不触发 GitHub Action（或其类似物）。
   - 在推送 agent 编写的代码前，生成的代码需要人工复审。
   - 如需要登录人类账号以使用订阅，则使用一次性链接、细粒度访问令牌等方式，不要在虚拟机中直接登录人类账号，尤其不要暴露密码。
     - 若需要 agent 执行涉及支付、后付费服务等可能产生高额费用（账单）的动作，必须确保已启用相关安全机制，例如硬性的费用上限。
