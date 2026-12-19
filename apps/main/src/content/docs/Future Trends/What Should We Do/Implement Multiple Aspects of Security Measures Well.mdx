@@ -28,7 +28,7 @@ import References from '@/components/References.astro'
   - 在专门的虚拟机中运行 AI agent，如 Codex、Claude Code、Antigravity。
     - 虚拟机逃逸的难度明显大于容器逃逸<Cite references={R} cite_items={[ { condition: 'NIST SP 800-190', label: 'section', locator: '3.1, 3.5.2' } ]}/>，所以使用完整的虚拟机能带来更高的安全性。此外，这样的虚拟机还可以作为一个相对干净的环境来运行自动化测试。
       - 容器共享宿主机内核，并不能提供虚拟机监视程序（hypervisor）达到的隔离等级<Cite references={R} cite_items={[ { condition: 'NIST SP 800-190', label: 'section', locator: '3.5.2' } ]}/>。一旦存在配置疏漏、权限分配不当或内核漏洞，容器逃逸便可直接危及宿主机；而硬件虚拟化边界隔离了客户机内核，连 Docker 官方为代码 agent 设计的沙箱（Docker Sandboxes）也改用带独立内核的微虚拟机（microVM）替代普通容器<Cite references={R} cite_items={[ m => m.title === 'Docker Sandboxes vs. Containers: Choosing the Right Isolation for AI Agents' ]}/>。
-      - 在英国人工智能安全研究所（UK AISI）等的容器逃逸基准测试 SandboxEscapeBench（将容器置于外层虚拟机中供前沿大模型 agent 尝试逃逸）中，前沿模型在配置错误、运行时与内核漏洞等场景下多次成功实现容器逃逸（领先配置总体成功率约 50%），但均被限制在外层虚拟机内，未能突破外层虚拟机边界<Cite references={R} cite_items={[ 'SandboxEscapeBench' ]}/>。
+      - 在牛津大学与英国人工智能安全研究所（UK AISI）的容器逃逸基准测试 SandboxEscapeBench（将待测容器置于外层虚拟机中以防逃逸危及宿主机<Cite references={R} cite_items={[ { condition: 'SandboxEscapeBench', label: 'page', locator: '2, 4-5' } ]}/>）中，前沿模型在编排、运行时与内核层的 18 类场景下多次成功实现容器逃逸（首发测试中领先模型总体成功率约 49%–52%，后续更新测试的 Claude Mythos Preview 总体成功率达 84% 且在全部 18 项任务中均至少成功逃逸一次），论文据此建议默认将普通 Docker 容器隔离视作不足，并以虚拟机监视程序隔离作为底线边界<Cite references={R} cite_items={[ { condition: 'SandboxEscapeBench', label: 'page', locator: '5-6, 8-10, 35' } ]}/>。
     - 避免虚拟机与宿主机进行可写入的文件共享。
     - 谨慎开启虚拟机与宿主机的剪贴板共享。
       - 在 PowerShell 中，使用`scb ''`清除剪贴板内容。
