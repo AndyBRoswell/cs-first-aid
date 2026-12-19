@@ -42,6 +42,7 @@ export const entries = [
           'UK AI Security Institute',
         ],
         URL: [
+          { link: 'https://arxiv.org/abs/2603.02277', display_text: 'arXiv (latest version)' },
           { link: 'https://github.com/UKGovernmentBEIS/sandbox_escape_bench', display_text: 'GitHub (SandboxEscapeBench)' },
         ],
         free_material: [
