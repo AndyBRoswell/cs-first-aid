@@ -15,7 +15,7 @@ export const entries = [
       'container-title': 'Google Cloud Billing Documentation',
       publisher: 'Google',
       language: 'en',
-      URL: 'https://cloud.google.com/billing/docs/how-to/disable-billing-with-notifications',
+      URL: 'https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications',
       accessed: { 'date-parts': [ [ 2026, 12, 19 ] ] },
     } satisfies types_data.Material,
   },

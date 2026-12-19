@@ -16,7 +16,7 @@ export const entries = [
       publisher: 'Future US',
       issued: { 'date-parts': [ [ 2026, 3, 4 ] ] },
       language: 'en',
-      URL: 'https://www.tomshardware.com/tech-industry/artificial-intelligence/gemini-api-key-thief-racks-up-dollar82314-in-charges-in-just-two-days-victim-facing-bankruptcy-affected-devs-call-for-basic-guardrails-against-catastrophic-usage-anomalies',
+      URL: 'https://www.tomshardware.com/tech-industry/artificial-intelligence/gemini-api-key-thief-racks-up-usd82-314-in-charges-in-just-two-days-victim-facing-bankruptcy-affected-devs-call-for-basic-guardrails-against-catastrophic-usage-anomalies',
       accessed: { 'date-parts': [ [ 2026, 12, 19 ] ] },
     } satisfies types_data.Material,
   },

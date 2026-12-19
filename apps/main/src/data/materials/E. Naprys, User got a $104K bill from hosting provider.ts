@@ -15,7 +15,7 @@ export const entries = [
       'container-title': 'Cybernews',
       issued: { 'date-parts': [ [ 2024, 2, 27 ] ] },
       language: 'en',
-      URL: 'https://cybernews.com/security/user-got-a-104k-bill-from-hosting-provider-i-thought-it-was-a-joke/',
+      URL: 'https://cybernews.com/news/ddos-attack-104k-bill-from-hosting-provider/',
       accessed: { 'date-parts': [ [ 2026, 12, 19 ] ] },
     } satisfies types_data.Material,
   },
