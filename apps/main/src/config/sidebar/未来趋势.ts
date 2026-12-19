@@ -218,7 +218,7 @@ export const Future_Trends = {
           },
           slug: 'future-trends/what-should-we-do/implement-multiple-aspects-of-security-measures-well',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', })
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
           },
         },
         {
