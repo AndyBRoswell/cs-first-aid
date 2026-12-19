@@ -3,7 +3,7 @@
   author: AndyBRoswell
   AI usage:
     - model: GPT-5.6 Sol Max
-      client: codex
+      client: Codex CLI
       role: Software
 #>
 

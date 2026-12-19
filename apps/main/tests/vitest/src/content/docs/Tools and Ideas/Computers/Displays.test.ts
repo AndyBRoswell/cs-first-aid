@@ -1,7 +1,7 @@
 /**
  * @file
  * @author AndyBRoswell
- * @AI_usage `{"model": "GPT-5.6 Sol Medium", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Sol Medium", "client": "Codex CLI", "role": "Software"}`
  */
 
 import { expect, test } from 'vitest'

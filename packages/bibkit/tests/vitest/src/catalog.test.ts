@@ -120,7 +120,7 @@ test('src/get_rendered_author.csl and src/get_full_author_names.csl', {
 
 /**
  * @author AndyBRoswell
- * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "Codex CLI", "role": "Software"}`
  */
 test('companion_to relationships do not affect material deduplication', () => {
   const title: string = `deduplication-${randomUUID()}`

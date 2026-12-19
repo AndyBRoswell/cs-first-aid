@@ -1,7 +1,7 @@
 /**
  * @file
  * @author AndyBRoswell
- * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "Codex CLI", "role": "Software"}`
  */
 
 import { randomUUID } from 'node:crypto'

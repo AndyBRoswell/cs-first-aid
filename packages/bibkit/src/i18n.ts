@@ -1,7 +1,7 @@
 /**
  * @file
  * @author AndyBRoswell
- * @AI_usage `{"model": "GPT-6 Astra xhigh", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-6 Astra xhigh", "client": "Codex CLI", "role": "Software"}`
  */
 
 export const self_label: unique symbol = Symbol('self_label') // A node's own label; string keys name its children.

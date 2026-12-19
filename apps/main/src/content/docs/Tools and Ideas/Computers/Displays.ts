@@ -2,7 +2,7 @@
  * @file
  * @author AndyBRoswell
  * @AI_usage `{"model": "GPT-5.6 Sol Thinking Extended", "client": "web", "role": "Software"}`
- * @AI_usage `{"model": "GPT-5.6 Sol Medium", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Sol Medium", "client": "Codex CLI", "role": "Software"}`
  */
 
 import type * as node_HTML_parser from 'node-html-parser'

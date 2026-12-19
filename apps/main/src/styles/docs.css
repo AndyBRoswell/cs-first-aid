@@ -44,7 +44,7 @@ math {
 
 /**
  * @author AndyBRoswell
- * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "Codex CLI", "role": "Software"}`
  */
 mspace[width="thinmathspace"] {
   width: calc(1em / 6); /* Chromium ignores this legacy MathML name; its defined width is 3/18 em. */

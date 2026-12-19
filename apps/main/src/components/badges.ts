@@ -1,8 +1,8 @@
 /**
  * @file
  * @author AndyBRoswell
- * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
- * @AI_usage `{"model": "GPT-6.1 Sol Max", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "Codex CLI", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-6.1 Sol Max", "client": "Codex CLI", "role": "Software"}`
  */
 // Starlight doesn't support multiple badges in the sidebar, and it seems there are no features recently planned for this. See https://github.com/withastro/starlight/discussions/3295
 

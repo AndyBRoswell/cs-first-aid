@@ -2,7 +2,7 @@
  * @file
  * @author AndyBRoswell
  * @AI_usage `{"model": "Claude Sonnet 4.6 Extended Thinking", "client": "web", "role": "Software"}`
- * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "Codex CLI", "role": "Software"}`
  */
 // Schema: https://github.com/citation-style-language/schema/blob/master/schemas/input/csl-data.json
 
@@ -199,7 +199,7 @@ export type Item = {
   page?: string | number // Page range or article number / e-locator (CSL 1.0 legacy: online-only journals store article numbers in page for style compatibility).
   'page-first'?: string | number
   part?: string | number
-  'printing-number'?: string | number // Claude Sonnet 4.6 Max Extended wrote it as `printing` before. Fixed by GPT-5.6 Sol Max [codex].
+  'printing-number'?: string | number // Claude Sonnet 4.6 Max Extended wrote it as `printing` before. Fixed by GPT-5.6 Sol Max [Codex CLI].
   supplement?: string | number
   volume?: string | number
 

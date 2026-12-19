@@ -84,7 +84,7 @@ export async function check_references(main: Locator, references: types_data.Sco
 
 /**
  * @author AndyBRoswell
- * @AI_usage `{"model": "GPT-5.6 Terra Max", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Terra Max", "client": "Codex CLI", "role": "Software"}`
  */
 export async function check_cites(main: Locator) {
   const Cite_locators = await main.locator('.Cite').all()

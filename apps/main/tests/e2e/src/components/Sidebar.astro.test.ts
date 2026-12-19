@@ -1,7 +1,7 @@
 /**
  * @file
  * @author AndyBRoswell
- * @AI_usage `{"model": "GPT-5.6 Terra Max", "client": "codex", "role": "Software"}`
+ * @AI_usage `{"model": "GPT-5.6 Terra Max", "client": "Codex CLI", "role": "Software"}`
  * @AI_usage `{"model": "GPT-5.6 Thinking Extended", "client": "web", "role": "Software"}`
  */
 
