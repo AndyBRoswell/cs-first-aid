@@ -256,11 +256,11 @@ export const Tools_and_Ideas = {
       },
     },
     {
-      label: '不要低估信息扩散的速率',
+      label: '不要低估信息扩散的速率与广度',
       translations: {
-        en: 'Do Not Underestimate the Rate of Information Diffusion',
+        en: 'Do Not Underestimate the Rate and Breadth of Information Diffusion',
       },
-      // slug: 'tools-and-ideas/do-not-underestimate-the-rate-of-information-diffusion',
+      // slug: 'tools-and-ideas/do-not-underestimate-the-rate-and-breadth-of-information-diffusion',
       slug: '',
       attrs: {
         'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', })
