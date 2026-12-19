@@ -44,12 +44,12 @@ import References from '@/components/References.astro'
   - agent 的提交一律推送至单独的分支，且在这些分支上的任何推送一律不触发 GitHub Action（或其类似物）。
   - 在推送 agent 编写的代码前，生成的代码需要人工复审。
   - 如需要登录人类账号以使用订阅，则使用一次性链接、细粒度访问令牌等方式，不要在虚拟机中直接登录人类账号，尤其不要暴露密码。
-    - 若需要 agent 执行涉及支付、后付费服务等可能产生高额费用（账单）的动作，必须确保已启用相关安全机制，例如硬性的费用上限。
-      - 注意：云服务等的预算告警与费用超限时的熔断常常不及时<Cite references={R} cite_items={[ { condition: m => m.title === 'Disable billing usage with notifications' && m.publisher === 'Google', label: 'section', locator: 'Limitations' }, m => m.title === 'Managing your costs with AWS Budgets', m => m.title === 'Tutorial: Create and manage budgets' && m.publisher === 'Microsoft' ]}/>。
-        - 主流云平台的账单统计与预算评估均非实时生效：例如 AWS Budgets 的账单数据通常每 8–12 小时才更新一次<Cite references={R} cite_items={[ m => m.title === 'Managing your costs with AWS Budgets' ]}/>，Azure 的成本数据存在 8–24 小时延迟且预算每 24 小时评估一次<Cite references={R} cite_items={[ m => m.title === 'Tutorial: Create and manage budgets' && m.publisher === 'Microsoft' ]}/>，Google Cloud 亦明确指出从产生费用到收到预算通知存在延迟，即便配置了基于通知的自动停用账单（熔断）脚本，最终费用仍可能超出预算<Cite references={R} cite_items={[ { condition: m => m.title === 'Disable billing usage with notifications' && m.publisher === 'Google', label: 'section', locator: 'Limitations' } ]}/>。
-        - Truffle Security 在公开网页中发现了 2,863 个可用于访问 Gemini 的 Google API 密钥。这些密钥原本用于 Google Maps 等服务<Cite references={R} cite_items={[ m => m.title === 'Google API Keys Weren’t Secrets. But then Gemini Changed the Rules' ]}/>。
-        - 据一名开发者反映，其团队平时每月在 Gemini 上花费约 180 美元，2026 年 2 月却在 48 小时内产生了 82,314.44 美元的费用。该开发者怀疑 API 密钥遭到盗用，报道未确认密钥的泄露途径<Cite references={R} cite_items={[ m => m.author?.some(a => a.family === 'Tyson') && m.title?.includes('$82,314') ]}/>。
-        - 2024 年 2 月，曾有托管于 Netlify 免费档的简单静态站点遭 DDoS 刷取约 190 TB 流量而未被平台自动熔断，4 天内收到 104,500 美元账单<Cite references={R} cite_items={[ m => m.author?.some(a => a.family === 'Naprys') && m.title?.includes('$104K') ]}/>。
+  - 若需要 agent 执行涉及支付、后付费服务等可能产生高额费用（账单）的动作，必须确保已启用相关安全机制，例如硬性的费用上限。
+    - 注意：云服务等的预算告警与费用超限时的熔断常常不及时<Cite references={R} cite_items={[ { condition: m => m.title === 'Disable billing usage with notifications' && m.publisher === 'Google', label: 'section', locator: 'Limitations' }, m => m.title === 'Managing your costs with AWS Budgets', m => m.title === 'Tutorial: Create and manage budgets' && m.publisher === 'Microsoft' ]}/>。
+      - 主流云平台的账单统计与预算评估均非实时生效：例如 AWS Budgets 的账单数据通常每 8–12 小时才更新一次<Cite references={R} cite_items={[ m => m.title === 'Managing your costs with AWS Budgets' ]}/>，Azure 的成本数据存在 8–24 小时延迟且预算每 24 小时评估一次<Cite references={R} cite_items={[ m => m.title === 'Tutorial: Create and manage budgets' && m.publisher === 'Microsoft' ]}/>，Google Cloud 亦明确指出从产生费用到收到预算通知存在延迟，即便配置了基于通知的自动停用账单（熔断）脚本，最终费用仍可能超出预算<Cite references={R} cite_items={[ { condition: m => m.title === 'Disable billing usage with notifications' && m.publisher === 'Google', label: 'section', locator: 'Limitations' } ]}/>。
+      - Truffle Security 在公开网页中发现了 2,863 个可用于访问 Gemini 的 Google API 密钥。这些密钥原本用于 Google Maps 等服务<Cite references={R} cite_items={[ m => m.title === 'Google API Keys Weren’t Secrets. But then Gemini Changed the Rules' ]}/>。
+      - 据一名开发者反映，其团队平时每月在 Gemini 上花费约 180 美元，2026 年 2 月却在 48 小时内产生了 82,314.44 美元的费用。该开发者怀疑 API 密钥遭到盗用，报道未确认密钥的泄露途径<Cite references={R} cite_items={[ m => m.author?.some(a => a.family === 'Tyson') && m.title?.includes('$82,314') ]}/>。
+      - 2024 年 2 月，曾有托管于 Netlify 免费档的简单静态站点遭 DDoS 刷取约 190 TB 流量而未被平台自动熔断，4 天内收到 104,500 美元账单<Cite references={R} cite_items={[ m => m.author?.some(a => a.family === 'Naprys') && m.title?.includes('$104K') ]}/>。
 </section>
 <section>
   # 参考文献
