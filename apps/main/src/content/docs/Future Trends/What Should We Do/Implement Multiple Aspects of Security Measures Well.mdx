@@ -1,23 +1,50 @@
 ---
 title: 做好多方面的安全措施
 description: /
-author: AndyBRoswell
+author:
+  - name: AndyBRoswell
+    role:
+      - Conceptualization
+      - Writing – original draft
+      - Supervision
+AI usage:
+  - model: Gemini 4 Carbon (High)
+    client: Antigravity CLI
+    role:
+      - Investigation
+      - Data curation
+      - Writing – review & editing
 tag: [ ]
 ---
 
-# Agent 与安全
+import { references as R } from './Implement Multiple Aspects of Security Measures Well.ts'
+import Cite from '@/components/Cite.astro'
+import References from '@/components/References.astro'
 
-如果 AI agent 进行了恶意行为并导致自己或自己参与的项目遭受损失，AI 提供商并不会为此承担责任，于是自己将不得不吞下一切苦果。因而针对 agent 的安全措施必须落实到位。以代码 agent 为例，以下是推荐的方法：
-- 在专门的虚拟机中运行 AI agent，如 Codex、Claude Code、Antigravity。
-  - 虚拟机逃逸的难度明显大于容器逃逸，所以使用完整的虚拟机能带来更高的安全性。此外，这样的虚拟机还可以作为一个相对干净的环境来运行自动化测试。
-  - 避免虚拟机与宿主机进行可写入的文件共享。
-  - 谨慎开启虚拟机与宿主机的剪贴板共享。
-    - 在 PowerShell 中，使用`scb ''`清除剪贴板内容。
-- 为 agent 使用单独的身份。
-  - 本项目开设了专门的 agent 账号 @AndyBRoswellAgent。当然，这并不是唯一的方法。
-- agent 不得随意调用 GitHub action（或其它平台的类似物）。
-- agent 的提交一律推送至单独的分支，且在这些分支上的任何推送一律不触发 GitHub action（或其类似物）。
-- 在推送 agent 编写的代码前，生成的代码需要人工复审。
-- 如需要登录人类账号以使用订阅，则使用一次性链接、细粒度访问令牌等方式，不要在虚拟机中直接登录人类账号，尤其不要暴露密码。
-  - 若需要 agent 执行涉及支付、后付费服务等可能产生高额费用（账单）的动作，必须确保已启用相关安全机制，例如硬性的费用上限。
-    - 注意：云服务等的预算告警与费用超限时的熔断常常不及时。
+<section>
+  # Agent 与安全
+
+  如果 AI agent 进行了恶意行为并导致自己或自己参与的项目遭受损失，AI 提供商并不会为此承担责任，于是自己将不得不吞下一切苦果。因而针对 agent 的安全措施必须落实到位。以代码 agent 为例，以下是推荐的方法：
+  - 在专门的虚拟机中运行 AI agent，如 Codex、Claude Code、Antigravity。
+    - 虚拟机逃逸的难度明显大于容器逃逸<Cite references={R} cite_items={[ { condition: 'NIST SP 800-190', label: 'section', locator: '3.1, 3.5.2' } ]}/>，所以使用完整的虚拟机能带来更高的安全性。此外，这样的虚拟机还可以作为一个相对干净的环境来运行自动化测试。
+      - 传统容器共享宿主机内核，一旦存在配置疏漏、权限分配不当或内核漏洞，容器逃逸便可直接危及宿主机<Cite references={R} cite_items={[ { condition: 'NIST SP 800-190', label: 'section', locator: '3.5.2' } ]}/>；而硬件虚拟化边界隔离了客户机内核，连 Docker 官方为代码 agent 设计的沙箱（Docker Sandboxes）也改用带独立内核的微虚拟机（microVM）替代普通容器<Cite references={R} cite_items={[ m => m.title === 'Docker Sandboxes vs. Containers: Choosing the Right Isolation for AI Agents' ]}/>。
+      - 在英国人工智能安全研究所（UK AISI）等的容器逃逸基准测试 SandboxEscapeBench（将容器置于外层虚拟机中供前沿大模型 agent 尝试逃逸）中，前沿模型在配置错误、运行时与内核漏洞等场景下多次成功实现容器逃逸（领先配置总体成功率约 50%），但均被限制在外层虚拟机内，未能突破外层虚拟机边界<Cite references={R} cite_items={[ 'SandboxEscapeBench' ]}/>。
+    - 避免虚拟机与宿主机进行可写入的文件共享。
+    - 谨慎开启虚拟机与宿主机的剪贴板共享。
+      - 在 PowerShell 中，使用`scb ''`清除剪贴板内容。
+  - 为 agent 使用单独的身份。
+    - 本项目开设了专门的 agent 账号 [@AndyBRoswellAgent](https://github.com/AndyBRoswellAgent)。当然，这并不是唯一的方法。
+  - agent 不得随意调用 GitHub action（或其它平台的类似物）。
+  - agent 的提交一律推送至单独的分支，且在这些分支上的任何推送一律不触发 GitHub action（或其类似物）。
+  - 在推送 agent 编写的代码前，生成的代码需要人工复审。
+  - 如需要登录人类账号以使用订阅，则使用一次性链接、细粒度访问令牌等方式，不要在虚拟机中直接登录人类账号，尤其不要暴露密码。
+    - 若需要 agent 执行涉及支付、后付费服务等可能产生高额费用（账单）的动作，必须确保已启用相关安全机制，例如硬性的费用上限。
+      - 注意：云服务等的预算告警与费用超限时的熔断常常不及时<Cite references={R} cite_items={[ m => m.title === 'Disable billing usage with notifications' && m.publisher === 'Google', m => m.title === 'Managing your costs with AWS Budgets', m => m.title === 'Tutorial: Create and manage budgets' && m.publisher === 'Microsoft' ]}/>。
+        - 主流云平台的账单统计与预算评估均非实时生效：例如 AWS Budgets 的账单数据通常每 8–12 小时才更新一次<Cite references={R} cite_items={[ m => m.title === 'Managing your costs with AWS Budgets' ]}/>，Azure 的成本数据存在 8–24 小时延迟且预算每 24 小时评估一次<Cite references={R} cite_items={[ m => m.title === 'Tutorial: Create and manage budgets' && m.publisher === 'Microsoft' ]}/>，Google Cloud 亦明确指出用量上报至账单系统存在延迟，即便配置了基于通知的自动停用账单（熔断）脚本，在触发前仍可能产生远超预算阈值的费用<Cite references={R} cite_items={[ m => m.title === 'Disable billing usage with notifications' && m.publisher === 'Google' ]}/>。
+        - 典型案例：2026 年 3 月，有开发团队因旧 Google Cloud API 密钥被盗用调用 Gemini API<Cite references={R} cite_items={[ m => m.title === 'Google API Keys Weren’t Secrets. But then Gemini Changed the Rules' ]}/>，在告警与风控未及时阻断的情况下，48 小时内账单从日常每月约 180 美元暴涨至 82,314 美元<Cite references={R} cite_items={[ m => m.author?.some(a => a.family === 'Tyson') && m.title?.includes('$82,314') ]}/>；2024 年 2 月，亦曾有托管于 Netlify 免费档的简单静态站点遭 DDoS 刷取约 190 TB 流量而未被平台自动熔断，4 天内收到 104,500 美元账单<Cite references={R} cite_items={[ m => m.author?.some(a => a.family === 'Naprys') && m.title?.includes('$104K') ]}/>。
+</section>
+<section>
+  # 参考文献
+
+  <References materials={R}/>
+</section>
