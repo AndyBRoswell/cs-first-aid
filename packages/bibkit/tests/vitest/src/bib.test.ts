@@ -2,6 +2,7 @@
  * @file
  * @author AndyBRoswell
  * @AI_usage `{"model": "GPT-5.6 Sol Max", "client": "Codex CLI", "role": "Software"}`
+ * @AI_usage `{"model": "Gemini 4 Carbon (High)", "client": "Antigravity CLI", "role": "Software"}`
  */
 
 import { randomUUID } from 'node:crypto'
@@ -49,6 +50,260 @@ test('print_bibliography renders a book volume title after its volume number', (
   expect(entries.map(entry => entry.textContent.trim())).toEqual([
     'Collected Studies, vol. 3, Methods.',
     'Collected Studies, vol. 4.',
+  ])
+})
+
+test('print_bibliography renders both DOI and URL access metadata across item types', () => {
+  const cases: { material: Material, expected: string }[] = [
+    {
+      material: {
+        type: 'article',
+        author: [ { given: 'Ada', family: 'Lovelace' } ],
+        title: 'Sandbox Escape Benchmark',
+        publisher: 'arXiv',
+        number: '2603.02277',
+        issued: { 'date-parts': [ [ 2026, 8, 1 ] ] },
+        medium: 'PDF',
+        DOI: '10.48550/arXiv.2603.02277',
+        URL: 'https://arxiv.org/abs/2603.02277v3',
+        accessed: { 'date-parts': [ [ 2026, 12, 19 ] ] },
+      },
+      expected: 'A. Lovelace, “Sandbox Escape Benchmark,” Aug. 01, 2026, arXiv: 2603.02277. doi: 10.48550/arXiv.2603.02277. Accessed: Dec. 19, 2026. [PDF]. Available: https://arxiv.org/abs/2603.02277v3',
+    },
+    {
+      material: {
+        type: 'article-journal',
+        author: [ { given: 'Nancy G.', family: 'Leveson' } ],
+        title: 'Therac-25 Accidents',
+        'container-title': 'Computer',
+        volume: 26,
+        issue: 7,
+        page: '18-41',
+        issued: { 'date-parts': [ [ 1993, 7 ] ] },
+        DOI: '10.1109/MC.1993.274940',
+        URL: 'https://ieeexplore.ieee.org/document/274940',
+        accessed: { 'date-parts': [ [ 2026, 10, 11 ] ] },
+      },
+      expected: 'N. G. Leveson, “Therac-25 Accidents,” Computer, vol. 26, no. 7, pp. 18–41, Jul. 1993, doi: 10.1109/MC.1993.274940. Accessed: Oct. 11, 2026. [Online]. Available: https://ieeexplore.ieee.org/document/274940',
+    },
+    {
+      material: {
+        type: 'book',
+        author: [ { given: 'Cynthia', family: 'Dwork' } ],
+        title: 'Differential Privacy',
+        publisher: 'Example Press',
+        issued: { 'date-parts': [ [ 2014 ] ] },
+        medium: 'eBook (PDF)',
+        DOI: '10.1561/0400000042',
+        URL: 'https://example.com/privacy-book',
+        accessed: { 'date-parts': [ [ 2026, 11, 1 ] ] },
+        note: 'Openly accessible.',
+      },
+      expected: 'C. Dwork, Differential Privacy. Example Press, 2014. doi: 10.1561/0400000042. Accessed: Nov. 01, 2026. [eBook (PDF)]. Available: https://example.com/privacy-book Note: Openly accessible.',
+    },
+    {
+      material: {
+        type: 'chapter',
+        author: [ { given: 'Vivianne C.', family: 'Smith' } ],
+        title: 'Color Matching',
+        'container-title': 'The Science of Color',
+        publisher: 'Elsevier',
+        issued: { 'date-parts': [ [ 2003 ] ] },
+        DOI: '10.1016/B978-044451251-2/50004-0',
+        URL: 'https://example.com/chapter',
+        accessed: { 'date-parts': [ [ 2026, 9, 10 ] ] },
+      },
+      expected: 'V. C. Smith, “Color Matching,” in The Science of Color, Elsevier, 2003. doi: 10.1016/B978-044451251-2/50004-0. Accessed: Sep. 10, 2026. [Online]. Available: https://example.com/chapter',
+    },
+    {
+      material: {
+        type: 'dataset',
+        author: [ { literal: 'CIE' } ],
+        title: 'Colour-Matching Functions',
+        publisher: 'CIE',
+        DOI: '10.25039/CIE.DS.sqksu2n5',
+        URL: 'https://cie.co.at/datatable/example',
+        accessed: { 'date-parts': [ [ 2026, 8, 23 ] ] },
+      },
+      expected: 'CIE, “Colour-Matching Functions.” CIE. doi: 10.25039/CIE.DS.sqksu2n5. Accessed: Aug. 23, 2026. [Online]. Available: https://cie.co.at/datatable/example',
+    },
+    {
+      material: {
+        type: 'motion_picture',
+        title: 'Recorded Lecture',
+        issued: { 'date-parts': [ [ 2025, 4, 2 ] ] },
+        DOI: '10.1000/video.1',
+        URL: 'https://example.com/video',
+        accessed: { 'date-parts': [ [ 2026, 5, 6 ] ] },
+      },
+      expected: 'Recorded Lecture, (Apr. 02, 2025). doi: 10.1000/video.1. Accessed: May 06, 2026. [Online Video]. Available: https://example.com/video',
+    },
+    {
+      material: {
+        type: 'paper-conference',
+        author: [ { given: 'Alan', family: 'Turing' } ],
+        title: 'Conference Paper',
+        'container-title': 'Proc. Example Conf.',
+        issued: { 'date-parts': [ [ 2024, 6 ] ] },
+        page: '1-10',
+        DOI: '10.1000/conf.1',
+        URL: 'https://example.com/conf',
+        accessed: { 'date-parts': [ [ 2026, 7, 8 ] ] },
+      },
+      expected: 'A. Turing, “Conference Paper,” in Proc. Example Conf., Jun. 2024, pp. 1–10. doi: 10.1000/conf.1. Accessed: Jul. 08, 2026. [Online]. Available: https://example.com/conf',
+    },
+    {
+      material: {
+        type: 'patent',
+        author: [ { given: 'Nikola', family: 'Tesla' } ],
+        title: 'Electrical System',
+        number: 'US 123456',
+        issued: { 'date-parts': [ [ 2020, 1, 2 ] ] },
+        DOI: '10.1000/patent.1',
+        URL: 'https://example.com/patent',
+      },
+      expected: 'N. Tesla, “Electrical System,” US 123456, Jan. 02, 2020. doi: 10.1000/patent.1. [Online]. Available: https://example.com/patent',
+    },
+    {
+      material: {
+        type: 'post-weblog',
+        author: [ { given: 'Grace', family: 'Hopper' } ],
+        title: 'Engineering Blog Post',
+        'container-title': 'Engineering Blog',
+        medium: 'HTML',
+        DOI: '10.1000/blog.1',
+        URL: 'https://example.com/blog-post',
+        accessed: { 'date-parts': [ [ 2026, 12, 19 ] ] },
+      },
+      expected: 'G. Hopper, “Engineering Blog Post,” Engineering Blog. doi: 10.1000/blog.1. Accessed: Dec. 19, 2026. [HTML]. Available: https://example.com/blog-post',
+    },
+    {
+      material: {
+        type: 'report',
+        author: [ { given: 'Murugiah', family: 'Souppaya' }, { given: 'Karen', family: 'Scarfone' } ],
+        title: 'Application Container Security Guide',
+        publisher: 'NIST',
+        genre: 'NIST Special Publication',
+        number: '800-190',
+        issued: { 'date-parts': [ [ 2017, 9 ] ] },
+        medium: 'PDF',
+        DOI: '10.6028/NIST.SP.800-190',
+        URL: 'https://csrc.nist.gov/pubs/sp/800/190/final',
+        accessed: { 'date-parts': [ [ 2026, 12, 19 ] ] },
+      },
+      expected: 'M. Souppaya and K. Scarfone, “Application Container Security Guide,” NIST, NIST Special Publication 800–190, Sep. 2017. doi: 10.6028/NIST.SP.800-190. Accessed: Dec. 19, 2026. [PDF]. Available: https://csrc.nist.gov/pubs/sp/800/190/final',
+    },
+    {
+      material: {
+        type: 'software',
+        title: 'Example Toolkit',
+        issued: { 'date-parts': [ [ 2026, 3, 15 ] ] },
+        publisher: 'Example Org',
+        DOI: '10.5281/zenodo.123456',
+        URL: 'https://example.com/software',
+        accessed: { 'date-parts': [ [ 2026, 4, 1 ] ] },
+      },
+      expected: 'Example Toolkit. (Mar. 15, 2026). Example Org. doi: 10.5281/zenodo.123456. Accessed: Apr. 01, 2026. [Online]. Available: https://example.com/software',
+    },
+    {
+      material: {
+        type: 'standard',
+        author: [ { literal: 'IEEE' } ],
+        title: 'Software Requirements Specifications',
+        genre: 'IEEE Std',
+        number: '830-1998',
+        issued: { 'date-parts': [ [ 1998, 10, 20 ] ] },
+        medium: 'PDF',
+        DOI: '10.1109/IEEESTD.1998.88286',
+        URL: 'https://standards.ieee.org/ieee/830/1222/',
+        accessed: { 'date-parts': [ [ 2026, 11, 7 ] ] },
+      },
+      expected: 'IEEE, Software Requirements Specifications, IEEE Std 830–1998, Oct. 20, 1998. doi: 10.1109/IEEESTD.1998.88286. Accessed: Nov. 07, 2026. [PDF]. Available: https://standards.ieee.org/ieee/830/1222/',
+    },
+    {
+      material: {
+        type: 'thesis',
+        author: [ { given: 'Claude', family: 'Shannon' } ],
+        title: 'Symbolic Analysis of Relay and Switching Circuits',
+        genre: 'M.S. thesis',
+        publisher: 'MIT',
+        issued: { 'date-parts': [ [ 1940 ] ] },
+        DOI: '10.1000/thesis.1',
+        URL: 'https://dspace.mit.edu/handle/1721.1/11173',
+        accessed: { 'date-parts': [ [ 2026, 6, 1 ] ] },
+      },
+      expected: 'C. Shannon, “Symbolic Analysis of Relay and Switching Circuits,” M.S. thesis, MIT, 1940. doi: 10.1000/thesis.1. Accessed: Jun. 01, 2026. [Online]. Available: https://dspace.mit.edu/handle/1721.1/11173',
+    },
+    {
+      material: {
+        type: 'webpage',
+        title: 'Course Project',
+        medium: 'HTML',
+        DOI: '10.1000/web.1',
+        URL: 'https://example.com/project',
+        accessed: { 'date-parts': [ [ 2026, 10, 1 ] ] },
+      },
+      expected: '“Course Project.” doi: 10.1000/web.1. Accessed: Oct. 01, 2026. [HTML]. Available: https://example.com/project',
+    },
+  ]
+  const root = node_html_parser.parse(bib.print_bibliography(cases.map(({ material }) => material), { language: 'en' }))
+  const csl_entries = root.querySelectorAll('.csl-entry')
+  expect(csl_entries).toHaveLength(cases.length)
+  for (const [ index, { material, expected } ] of cases.entries()) {
+    const csl_entry = csl_entries[index]!
+    expect.soft(csl_entry.textContent, material.type).toBe(expected)
+    const links = csl_entry.querySelectorAll('a').map(link => ({ href: link.getAttribute('href'), text: link.textContent }))
+    expect.soft(links, material.type).toEqual([
+      { href: `https://doi.org/${material.DOI}`, text: material.DOI },
+      { href: material.URL, text: material.URL },
+    ])
+  }
+})
+
+test('print_bibliography formats DOI-only, URL-only, and neither-access variants cleanly', () => {
+  const materials: Material[] = [
+    {
+      type: 'article-journal',
+      title: 'DOI only journal',
+      'container-title': 'J. Test',
+      issued: { 'date-parts': [ [ 2025, 5 ] ] },
+      DOI: '10.1000/journal.doi',
+    },
+    {
+      type: 'article-journal',
+      title: 'URL only journal',
+      'container-title': 'J. Test',
+      issued: { 'date-parts': [ [ 2025, 5 ] ] },
+      URL: 'https://example.com/journal',
+      accessed: { 'date-parts': [ [ 2026, 5, 6 ] ] },
+    },
+    {
+      type: 'article-journal',
+      title: 'URL without accessed date',
+      'container-title': 'J. Test',
+      issued: { 'date-parts': [ [ 2025, 5 ] ] },
+      URL: 'https://example.com/journal-no-date',
+    },
+    {
+      type: 'article-journal',
+      title: 'Print only journal',
+      'container-title': 'J. Test',
+      issued: { 'date-parts': [ [ 2025, 5 ] ] },
+    },
+    {
+      type: 'webpage',
+      title: 'DOI only webpage',
+      DOI: '10.1000/webpage.doi',
+    },
+  ]
+  const root = node_html_parser.parse(bib.print_bibliography(materials, { language: 'en' }))
+  const entries = root.querySelectorAll('.csl-entry').map(entry => entry.textContent)
+  expect(entries).toEqual([
+    '“DOI only journal,” J. Test, May 2025, doi: 10.1000/journal.doi.',
+    '“URL only journal,” J. Test, May 2025. Accessed: May 06, 2026. [Online]. Available: https://example.com/journal',
+    '“URL without accessed date,” J. Test, May 2025. [Online]. Available: https://example.com/journal-no-date',
+    '“Print only journal,” J. Test, May 2025.',
+    '“DOI only webpage.” doi: 10.1000/webpage.doi.',
   ])
 })
 
