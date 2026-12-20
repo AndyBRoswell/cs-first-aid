@@ -227,12 +227,12 @@ test('print_bibliography renders both DOI and URL access metadata across item ty
         title: 'Symbolic Analysis of Relay and Switching Circuits',
         genre: 'M.S. thesis',
         publisher: 'MIT',
-        issued: { 'date-parts': [ [ 1937 ] ] },
+        issued: { 'date-parts': [ [ 1940 ] ] },
         DOI: '10.1000/thesis.1',
         URL: 'https://dspace.mit.edu/handle/1721.1/11173',
         accessed: { 'date-parts': [ [ 2026, 6, 1 ] ] },
       },
-      expected: 'C. Shannon, “Symbolic Analysis of Relay and Switching Circuits,” M.S. thesis, MIT, 1937. doi: 10.1000/thesis.1. Accessed: Jun. 01, 2026. [Online]. Available: https://dspace.mit.edu/handle/1721.1/11173',
+      expected: 'C. Shannon, “Symbolic Analysis of Relay and Switching Circuits,” M.S. thesis, MIT, 1940. doi: 10.1000/thesis.1. Accessed: Jun. 01, 2026. [Online]. Available: https://dspace.mit.edu/handle/1721.1/11173',
     },
     {
       material: {
