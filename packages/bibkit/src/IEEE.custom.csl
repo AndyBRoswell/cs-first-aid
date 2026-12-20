@@ -467,7 +467,8 @@
           <text macro="access"/>
         </else-if>
         <!-- Generic/Fallback Formats -->
-        <else-if type="bill book graphic legal_case legislation report song" match="any">
+        <!-- <AI_usage model="Gemini 4 Carbon (High)" client="Antigravity CLI" role="Software"/> -->
+        <else-if type="bill book graphic legal_case legislation song" match="any">
           <group delimiter=", " suffix=". ">
             <text macro="title"/>
             <text macro="translator"/>
@@ -485,7 +486,8 @@
             <text variable="note" prefix="Note: "/>
           </group>
         </else-if>
-        <else-if type="article-magazine article-newspaper broadcast interview manuscript map patent personal_communication song speech thesis webpage" match="any">
+        <!-- <AI_usage model="Gemini 4 Carbon (High)" client="Antigravity CLI" role="Software"/> -->
+        <else-if type="article-magazine article-newspaper broadcast interview manuscript map personal_communication" match="any">
           <group delimiter=", " suffix=".">
             <text macro="title"/>
             <text variable="container-title" font-style="italic"/>
