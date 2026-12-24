@@ -4,7 +4,7 @@ import * as node_html_parser from 'node-html-parser'
 import default_bib_style from './IEEE.custom.csl'
 import default_date_style from './format_date.csl'
 import type { Date_Variable } from './CSL.ts'
-import type { ID_t, Scoped_ID_t, Scoped_References, Scope_Name, Serialized_Scope_Name, Material, Material_Filter, Citation_Item, Citation_Result, Citation_Context, Citation_Condition, Link, } from "./types/data.ts";
+import type { ID_t, Scoped_ID_t, Scoped_References, Scope_Name, Serialized_Scope_Name, Material, Material_Filter, Citation_Item, Citation_Result, Citation_Context, Citation_Condition, Labeled_Locator, Link, } from "./types/data.ts";
 import * as catalog from './catalog.ts'
 import { check_filter_results, type Filter_Options } from "./catalog.ts"
 import { format_field_label, get_custom_label, self_label, type Custom_Label } from './i18n.ts'
@@ -231,27 +231,46 @@ function get_search_scope(references: Scoped_References, reference_ranges: Refer
   return { references: get_scoped_references(references, scope_name), start: range[0] }
 }
 
+type Normalized_Labeled_Locator = Labeled_Locator & { locator: string }
+
+function normalize_location(location: Citation_Context['location']): Normalized_Labeled_Locator[] | undefined {
+  if (location === undefined) { return undefined }
+  const locators = Array.isArray(location) ? location : [ location ]
+  if (locators.length === 0) { throw new RangeError('Citation location list must not be empty') }
+  return locators.map(({ label, locator }) => {
+    if (typeof locator === 'number' && !Number.isFinite(locator)) { throw new RangeError('Citation locator number must be finite') }
+    const value = String(locator)
+    if (value.trim() === '') { throw new RangeError('Citation locator must not be empty') }
+    return { label, locator: value }
+  })
+}
+
+function format_locators(target_material: Material, locators: Normalized_Labeled_Locator[]): string[] {
+  try {
+    const cite_engine = new citation_js.Cite([ target_material ])
+    return locators.map(({ label, locator }) =>
+      // @ts-ignore citationsPre citationsPost
+      cite_engine.format('citation', {
+        format: 'text',
+        style: default_bib_style_name,
+        entry: [ { id: target_material.id!, label, locator, } ]
+      })
+    )
+  }
+  catch (error) {
+    logger.error(`Failed material:${node_os.EOL}${JSON.stringify(target_material, null, 2)}`)
+    throw error
+  }
+}
+
 // It seems citation.js can't number the citations correctly when using IEEE style. Implemented it from scratch instead.
 export function cite(references: Scoped_References, citation_items: Citation_Item[], reference_ranges?: Reference_Ranges): string { // mimic \cite[]{}
   const return_intermediates: string[] = []
   const results = resolve_citations(references, citation_items, reference_ranges) // Preserve each material found within its qualified scope.
   for (const result of results) { // Render each result with its own citation context.
+    const locators = normalize_location(result.location)
     for (const { material: target_material, number } of result.entries) { // A filter may resolve one citation item to multiple entries.
-      let rendered_locator: string | undefined
-      if (result.locator !== undefined) {
-        try {
-          // @ts-ignore citationsPre citationsPost
-          rendered_locator = new citation_js.Cite([ target_material ]).format('citation', {
-            format: 'text',
-            style: default_bib_style_name,
-            entry: [ { id: target_material.id!, label: result.label!, locator: result.locator, } ]
-          })
-        }
-        catch (error) {
-          logger.error(`Failed material:${node_os.EOL}${JSON.stringify(target_material, null, 2)}`)
-          throw error
-        }
-      }
+      const rendered_locators = locators === undefined ? [] : format_locators(target_material, locators)
       const citation = util.create_HTML_element('span', { class: 'Citation', })
       if (result.prefix !== undefined) {
         const prefix = util.create_HTML_element('span', { class: 'prefix', }, result.prefix)
@@ -263,9 +282,9 @@ export function cite(references: Scoped_References, citation_items: Citation_Ite
       a.setAttribute('href', `#reference-${number}`)
       a.appendChild(util.create_HTML_text_node(`${number}`))
       reference.appendChild(a)
-      if (rendered_locator !== undefined) {
-        const locator = util.create_HTML_element('span', { class: 'locator', }, `, ${rendered_locator}`)
-        reference.appendChild(locator)
+      for (const rendered_locator of rendered_locators) {
+        reference.appendChild(util.create_HTML_text_node(', '))
+        reference.appendChild(util.create_HTML_element('span', { class: 'locator', }, rendered_locator))
       }
       reference.appendChild(util.create_HTML_text_node(']'))
       citation.appendChild(reference)

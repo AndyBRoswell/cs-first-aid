@@ -24,26 +24,26 @@ import References from '@/components/References.astro'
 
 <section>
   # 视力
-  记眼的最小角分辨率（MAR）为 $\theta$ $"arcmin"$，此时对应的视力（UCVA / BCVA）为 $V$（小数记法），则<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', label: 'section', locator: '3.3.1' } ] }/>
+  记眼的最小角分辨率（MAR）为 $\theta$ $"arcmin"$，此时对应的视力（UCVA / BCVA）为 $V$（小数记法），则<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', location: { label: 'section', locator: '3.3.1' } } ] }/>
   $$
   \theta=1/V
   $$
   可见，当 $V=1.0$ 时，最小角分辨率为 1 角分（弧分）；若 $V=2.0$，则最小角分辨率为 0.5 角分。
 
-  最小角分辨率由视标（optotype）测定。对于 E 视标，每一笔画的宽度代表角分辨率<Cite references={M} cite_items={[ { condition: 'GB/T 11533-2011', label: 'section', locator: '2.2' } ] }/>；对于 C 视标（Landolt 环），开口宽度或圆环宽度代表角分辨率。<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', label: 'figure', locator: 1 } ] }/>
+  最小角分辨率由视标（optotype）测定。对于 E 视标，每一笔画的宽度代表角分辨率<Cite references={M} cite_items={[ { condition: 'GB/T 11533-2011', location: { label: 'section', locator: '2.2' } } ] }/>；对于 C 视标（Landolt 环），开口宽度或圆环宽度代表角分辨率。<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', location: { label: 'figure', locator: 1 } } ] }/>
 
-  除了小数记法，还有别的记法来表示视力。例如，中国内地还采用五分记录（5-mark record）<Cite references={M} cite_items={[ { condition: 'GB/T 11533-2011', label: 'section', locator: '2.14' } ] }/>。其计算公式为
+  除了小数记法，还有别的记法来表示视力。例如，中国内地还采用五分记录（5-mark record）<Cite references={M} cite_items={[ { condition: 'GB/T 11533-2011', location: { label: 'section', locator: '2.14' } } ] }/>。其计算公式为
   $$
   L=5-lg \theta
   $$
   例如，4.0 代表 MAR 为 10 角分，5.0 代表 MAR 为 1 角分，5.3 代表 MAR 为 0.5 角分。
-  英语区还采用 Snellen 分数<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', label: 'section', locator: '3.3.2' } ] }/>。其计算公式为
+  英语区还采用 Snellen 分数<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', location: { label: 'section', locator: '3.3.2' } } ] }/>。其计算公式为
   $$
   V_"Sn"=D_"t"/D_"n"
   $$
   $V_"Sn"$、$D_"t"$ 和 $D_"n"$ 分别代表（不约分的）Snellen 分数、测试距离和标准距离。$V_"Sn"$ 的值和小数记法的值相等。比如，20/40 或 6/12 代表 2 角分，意即：受试者能在 20 英尺或 6 米远辨认的视标，正常人在 40 英尺或 12 米远就能辨认；20/8 或 6/2.4 代表 0.4 角分，意思是：受试者能在 20 英尺或 6 米远辨认的视标，正常人需要走近至 8 英尺或 2.4 米才能辨认。
 
-  科研文献中，最常用的记法之一是 LogMAR。计算公式为<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', label: 'section', locator: '3.3.3' } ] }/>
+  科研文献中，最常用的记法之一是 LogMAR。计算公式为<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', location: { label: 'section', locator: '3.3.3' } } ] }/>
   $$
   "LogMAR"=-lg V
   $$
@@ -80,7 +80,7 @@ import References from '@/components/References.astro'
 
     需要注意的是，这只是一个估计值。显示器的像素密度超过这个值，并不代表完全没有用：
     - 一般地，人眼对点、线、周期纹理、锯齿等的敏感度不同。
-    - 子像素布局<Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m.title, 'Optimal Rendering for Colour Matrix Displays'), options: { count: 1 } }, label: 'figure', locator: 1, } ]}/>（如 RGB stripe、Pentile）会对实际感知产生可见影响。
+    - 子像素布局<Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m.title, 'Optimal Rendering for Colour Matrix Displays'), options: { count: 1 } }, location: { label: 'figure', locator: 1 }, } ]}/>（如 RGB stripe、Pentile）会对实际感知产生可见影响。
     - 对比度、观看角度、软件层面的字体抗锯齿等因素也会产生较明显的影响。
     - 双眼视力常常优于单眼视力。
 
@@ -93,21 +93,21 @@ import References from '@/components/References.astro'
   - 可加性（additivity）：$F(x_1+x_2)=F(x_1)+F(x_2)$
   - 齐次性（homogeneity）：$F(ax)=aF(x)$，其中 $a$ 是任意标量
 
-  则该系统符合叠加原理（superposition principle）。可加性与齐次性合称线性性（linearity）<Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m.title, 'Lecture Slides for Signals and Systems') && m.edition === '6.0', options: { count: 1 } }, label: 'page', locator: 98 } ] }/>。
+  则该系统符合叠加原理（superposition principle）。可加性与齐次性合称线性性（linearity）<Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m.title, 'Lecture Slides for Signals and Systems') && m.edition === '6.0', options: { count: 1 } }, location: { label: 'page', locator: 98 } } ] }/>。
 
-  在一些特殊情况下，叠加原理会失效<Cite references={M} cite_items={[ { condition: { filter: m => m['collection-title']?.includes('OSE 6334') && /Introduction to nonlinear optics/.test(m.title) }, label: 'page', locator: '4-6' } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m.title, 'Roadmap on nonlinear optics–focus on Chinese research') }, label: 'page', locator: 1 } ] }/>。但在传统显示技术中，叠加原理通常是有效的。
+  在一些特殊情况下，叠加原理会失效<Cite references={M} cite_items={[ { condition: { filter: m => m['collection-title']?.includes('OSE 6334') && /Introduction to nonlinear optics/.test(m.title) }, location: { label: 'page', locator: '4-6' } } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m.title, 'Roadmap on nonlinear optics–focus on Chinese research') }, location: { label: 'page', locator: 1 } } ] }/>。但在传统显示技术中，叠加原理通常是有效的。
 </section>
 <section>
   # 亮度
   <section>
     ## 辐射度量学的预备知识
-    设一个电磁波波源累计发出的能量为 $Q$，$t$ 代表时间点。该波源在时间 $"\Delta"t$ 内共计发出了能量 $"\Delta"Q$，则该源在特定时刻的（瞬时）辐射通量（辐射功率）<Cite references={M} cite_items={[ { condition: 'PBRT', label: 'section', locator: '4.1.1' } ] }/>
+    设一个电磁波波源累计发出的能量为 $Q$，$t$ 代表时间点。该波源在时间 $"\Delta"t$ 内共计发出了能量 $"\Delta"Q$，则该源在特定时刻的（瞬时）辐射通量（辐射功率）<Cite references={M} cite_items={[ { condition: 'PBRT', location: { label: 'section', locator: '4.1.1' } } ] }/>
     $$
     \Phi_"e"=\Phi_"e" (t)=lim_("\Delta" t\rightarrow 0) ("\Delta"Q/"\Delta"t)=\dd Q/\dd t
     $$
-    下标 $"e"$ 代表[辐射度量学](https://zh.wikipedia.org/wiki/%E8%BE%90%E5%B0%84%E5%BA%A6%E9%87%8F%E5%AD%A6)（Radiometry）的物理量<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', label: 'section', locator: '2' } ] }/>。
+    下标 $"e"$ 代表[辐射度量学](https://zh.wikipedia.org/wiki/%E8%BE%90%E5%B0%84%E5%BA%A6%E9%87%8F%E5%AD%A6)（Radiometry）的物理量<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', location: { label: 'section', locator: '2' } } ] }/>。
 
-    在特定时刻，设 $A$ 代表曲面面积，$P$ 为曲面上的一点，$\dd A$ 为 包含 $P$ 的面积元，$\dd \Phi_"e" (P)$ 为该面积元接收或发出的来自各个方向的（瞬时）辐射功率（分别称为辐照度 $E_"e" (P)$、辐射出射度 $M_"e" (P)$，即：辐射功率的面密度），则<Cite references={M} cite_items={[ { condition: 'PBRT', label: 'equation', locator: '4.1' } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m["container-title"], 'E-ILV') && util.ieq(m.title, 'radiant exitance') }, } ] }/>
+    在特定时刻，设 $A$ 代表曲面面积，$P$ 为曲面上的一点，$\dd A$ 为 包含 $P$ 的面积元，$\dd \Phi_"e" (P)$ 为该面积元接收或发出的来自各个方向的（瞬时）辐射功率（分别称为辐照度 $E_"e" (P)$、辐射出射度 $M_"e" (P)$，即：辐射功率的面密度），则<Cite references={M} cite_items={[ { condition: 'PBRT', location: { label: 'equation', locator: '4.1' } } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m["container-title"], 'E-ILV') && util.ieq(m.title, 'radiant exitance') }, } ] }/>
     $$
     E_"e" (P)=\dd \Phi_"e" (P)/\dd A
     $$
@@ -115,11 +115,11 @@ import References from '@/components/References.astro'
     M_"e" (P)=\dd \Phi_"e" (P)/\dd A
     $$
 
-    当波源为**点源**时，在某个方向 $\omega$（由单位向量表示）的辐强度（辐射功率的角密度）<Cite references={M} cite_items={[ { condition: 'PBRT', label: 'equation', locator: '4.2' } ] }/>
+    当波源为**点源**时，在某个方向 $\omega$（由单位向量表示）的辐强度（辐射功率的角密度）<Cite references={M} cite_items={[ { condition: 'PBRT', location: { label: 'equation', locator: '4.2' } } ] }/>
     $$
     I_"e" (\omega)=\dd \Phi_"e" (\omega)/\dd \omega
     $$
-    其中 $\dd \omega$ 为围绕该方向的微分立体角<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, label: 'page', locator: '13, 16-17' } ] }/>。
+    其中 $\dd \omega$ 为围绕该方向的微分立体角<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, location: { label: 'page', locator: '13, 16-17' } } ] }/>。
 
     实验表明，在不受强引力场影响的条件下、在没有吸收、衍射、散射或界面的各向同性均匀介质或真空中（下称“理想条件”），电磁波可以近似看作沿直线传播。其传播方向可以由射线表示。当电磁波为可见光时，这样的射线称为光线。
 
@@ -129,13 +129,13 @@ import References from '@/components/References.astro'
     $$
     换言之，面积元 $\dd A$ 在方向 $\omega$ 本应获得辐照度 $\dd E_("e"\perp) (P,\omega)$，这需要令该面积元 $\dd A$ 垂直于方向 $\omega$ 即 $\theta=0$ 时才能获得；如果它与辐射的入射方向 $\omega$ 不垂直，即 $\theta>0$，它在这个方向 $\omega$ 就只获得了更少的辐照度 $\dd E_"e" (P,\omega) = \dd E_("e"\perp) (P,\omega)cos\theta$。典例：在日常生活中，太阳光可视为平行光；只有阳光垂直入射到太阳能板，这块太阳能板才能获得最大的辐照度，才可以达到最多的发电量。
 
-    在曲面上选一点 $P$ 和观测方向 $\omega$，点 $P$ 在方向 $\omega$ 上的辐亮度（radiance）<Cite references={M} cite_items={[ { condition: 'PBRT', label: 'equation', locator: '4.3' } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, label: 'page', locator: '33' } ] }/>
+    在曲面上选一点 $P$ 和观测方向 $\omega$，点 $P$ 在方向 $\omega$ 上的辐亮度（radiance）<Cite references={M} cite_items={[ { condition: 'PBRT', location: { label: 'equation', locator: '4.3' } } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, location: { label: 'page', locator: '33' } } ] }/>
     $$
     L_"e" (P,\omega) = \dd E_("e"\perp) (P,\omega)/\dd \omega = \dd^2 \Phi_"e" (P,\omega)/(\dd A cos\theta \dd \omega)
     $$
     $\dd^2 \Phi_"e" (P,\omega)$ 代表包含点 $P$ 的面积元 $\dd A$ 沿方向 $\omega$ 附近的一小块立体角 $\dd \omega$ 传输的辐射功率。
 
-    下面利用两个面积元之间的通量守恒，以及立体角与投影面积的关系，推导辐亮度沿光线不变的性质<Cite references={M} cite_items={[ { condition: m => util.ieq(m.title, 'Rendering') && m.author?.some(a => util.ieq(a.family, 'Yoon')), label: 'page', locator: '113-114' } ] }/>。
+    下面利用两个面积元之间的通量守恒，以及立体角与投影面积的关系，推导辐亮度沿光线不变的性质<Cite references={M} cite_items={[ { condition: m => util.ieq(m.title, 'Rendering') && m.author?.some(a => util.ieq(a.family, 'Yoon')), location: { label: 'page', locator: '113-114' } } ] }/>。
 
     理想条件下，设点 $P_1$、$P_2$ 分别位于面积元 $\dd A_1$、$\dd A_2$ 上，且这两个面积元的距离为 $r$。考虑一束沿 $P_1$ 指向 $P_2$ 的方向（记为方向 $\omega$）传播的稳恒电磁辐射。由能量守恒定律，这束辐射传输给 $\dd A_1$ 和 $\dd A_2$ 的功率相同，记为 $\dd^2 \Phi_"e"$。设锐角 $\theta_1$、$\theta_2$ 分别为面积元 $\dd A_1$、$\dd A_2$ 在点 $P_1$、$P_2$ 处的法向量与传播方向 $\omega$ 的夹角。于是
     $$
@@ -156,13 +156,13 @@ import References from '@/components/References.astro'
     $$
     L_"e" (P_1,\omega)=L_"e" (P_2,\omega)
     $$
-    这告诉我们：在理想条件下观测同一稳恒电磁波源，辐亮度沿电磁辐射的传输方向不变。<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, label: 'page', locator: '32' } ] }/>
+    这告诉我们：在理想条件下观测同一稳恒电磁波源，辐亮度沿电磁辐射的传输方向不变。<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, location: { label: 'page', locator: '32' } } ] }/>
   </section>
   <section>
     ## 光度函数
-    大量实验证明，人眼对不同波长的光的敏感度不同。而在光照充足与光照不足的环境下，人眼对同一波长的光的敏感度也不同<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', label: 'figure', locator: '1' } ] }/>。
+    大量实验证明，人眼对不同波长的光的敏感度不同。而在光照充足与光照不足的环境下，人眼对同一波长的光的敏感度也不同<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', location: { label: 'figure', locator: '1' } } ] }/>。
 
-    在明视觉（photopic）条件下，记（相对）光度函数（又名视见函数）<Cite references={M} cite_items={[ { condition: { filter: m => /光学/.test(m.title) && /新概念物理教程/.test(m.title) }, label: 'page', locator: '17' } ] }/>为 $V(\lambda)\in [0, 1]$，其中 $\lambda$ 为光的波长。在可见光的波长范围以外，取 $V(\lambda)=0$。
+    在明视觉（photopic）条件下，记（相对）光度函数（又名视见函数）<Cite references={M} cite_items={[ { condition: { filter: m => /光学/.test(m.title) && /新概念物理教程/.test(m.title) }, location: { label: 'page', locator: '17' } } ] }/>为 $V(\lambda)\in [0, 1]$，其中 $\lambda$ 为光的波长。在可见光的波长范围以外，取 $V(\lambda)=0$。
 
     暗视觉（scotopic）下的光度函数 $V\prime(\lambda)$ 定义类似。
   </section>
@@ -175,17 +175,17 @@ import References from '@/components/References.astro'
     $$
     \Phi_"v"^\prime = \int_0^+\infty  \Phi_("e",\lambda) (\lambda)K_"m"^\prime  V\prime(\lambda)\dd \lambda = K_"m"^\prime \int_0^+\infty  \Phi_("e",\lambda) (\lambda)V\prime(\lambda)\dd \lambda
     $$
-    光度学对光源的光谱逐波段加权评价，并采用各波段的光度量贡献可加的规则<Cite references={M} cite_items={[ { condition: 'CIE TN 004:2016', label: 'section', locator: '1' } ] }/>。以明视觉为例，微小波长区间 $\dd \lambda$ 内的辐射通量为 $\Phi_("e",\lambda)(\lambda)\dd \lambda$，乘以该波长的光视效能 $K_"m" V(\lambda)$，就得到这个波段对光通量的贡献；上述积分就是将整个光谱内各波段的贡献相加<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', label: 'section', locator: '2.1' } ] }/>。
+    光度学对光源的光谱逐波段加权评价，并采用各波段的光度量贡献可加的规则<Cite references={M} cite_items={[ { condition: 'CIE TN 004:2016', location: { label: 'section', locator: '1' } } ] }/>。以明视觉为例，微小波长区间 $\dd \lambda$ 内的辐射通量为 $\Phi_("e",\lambda)(\lambda)\dd \lambda$，乘以该波长的光视效能 $K_"m" V(\lambda)$，就得到这个波段对光通量的贡献；上述积分就是将整个光谱内各波段的贡献相加<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', location: { label: 'section', locator: '2.1' } } ] }/>。
 
-    下标 $"v"$ 代表[光度学](https://zh.wikipedia.org/zh-cn/%E5%85%89%E5%BA%A6%E5%AD%A6)（Photometry）的物理量<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', label: 'section', locator: '2' } ] }/>。
+    下标 $"v"$ 代表[光度学](https://zh.wikipedia.org/zh-cn/%E5%85%89%E5%BA%A6%E5%AD%A6)（Photometry）的物理量<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', location: { label: 'section', locator: '2' } } ] }/>。
 
     明视觉下和暗视觉下的最大光视效能
     $$
     K_"m" = K_"cd"  V(\lambda_"m")/V(\lambda_"a")\thinsp,\emsp K_"m"^\prime = K_"cd"  V^\prime  (\lambda_"m"^\prime)/V^\prime  (\lambda_"a")
     $$
-    2019 年 $K_"cd"$ 被精确定义为 $683\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: { filter: m => /Mise en pratique for the definition of the candela/.test(m.title) }, label: 'section', locator: '2' } ] }/>。这意味着：将 1 W 的功率全部转化为 $f_"cd"=540\thinsp"THz"$ 的可见光，产生的光通量为 683 lm。又规定 $f_"cd"=540\thinsp"THz"$、频率为 $f_"cd"$ 的单色辐射在标准空气中的波长 $\lambda_"a"=555.017\thinsp"nm"$<Cite references={M} cite_items={[ { condition: { filter: m => /Mise en pratique for the definition of the candela/.test(m.title) }, label: 'page', locator: '3' } ] }/>。
+    2019 年 $K_"cd"$ 被精确定义为 $683\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: { filter: m => /Mise en pratique for the definition of the candela/.test(m.title) }, location: { label: 'section', locator: '2' } } ] }/>。这意味着：将 1 W 的功率全部转化为 $f_"cd"=540\thinsp"THz"$ 的可见光，产生的光通量为 683 lm。又规定 $f_"cd"=540\thinsp"THz"$、频率为 $f_"cd"$ 的单色辐射在标准空气中的波长 $\lambda_"a"=555.017\thinsp"nm"$<Cite references={M} cite_items={[ { condition: { filter: m => /Mise en pratique for the definition of the candela/.test(m.title) }, location: { label: 'page', locator: '3' } } ] }/>。
 
-    实验测得：在明视觉和暗视觉的条件下，当波长 $\lambda$ 为 $\lambda_"m"=555\thinsp"nm"$、$\lambda_m^\prime  = 507\thinsp"nm"$ 时，$V(\lambda)$、$V^\prime  (\lambda)$ 分别取得峰值。解得 $K_"m"\approx 683.002\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', label: 'equation', locator: '4' } ] }/>，$K_"m"^\prime  \approx 1700.13\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', label: 'equation', locator: '6' } ] }/>。
+    实验测得：在明视觉和暗视觉的条件下，当波长 $\lambda$ 为 $\lambda_"m"=555\thinsp"nm"$、$\lambda_m^\prime  = 507\thinsp"nm"$ 时，$V(\lambda)$、$V^\prime  (\lambda)$ 分别取得峰值。解得 $K_"m"\approx 683.002\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', location: { label: 'equation', locator: '4' } } ] }/>，$K_"m"^\prime  \approx 1700.13\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', location: { label: 'equation', locator: '6' } } ] }/>。
 
     单位面积发出或反射的光通量称为光出射度<Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m["container-title"], 'E-ILV') && util.ieq(m.title, 'luminous exitance') }, } ] }/>
     $$
@@ -203,7 +203,7 @@ import References from '@/components/References.astro'
     $$
     L_"v" = \int_0^+\infty  L_("e",\lambda) (\lambda)K_"m" V(\lambda)\dd \lambda = K_"m"\int_0^+\infty  L_("e",\lambda) (\lambda)V(\lambda)\dd \lambda
     $$
-    这里采用与光通量相同的光谱加权方式，只是将光谱辐射通量换成给定位置、方向上的光谱辐亮度<Cite references={M} cite_items={[ { condition: 'CIE TN 004:2016', label: 'equation', locator: 1 } ] }/>。
+    这里采用与光通量相同的光谱加权方式，只是将光谱辐射通量换成给定位置、方向上的光谱辐亮度<Cite references={M} cite_items={[ { condition: 'CIE TN 004:2016', location: { label: 'equation', locator: 1 } } ] }/>。
 
     亮度的常用单位为 $"nit"$，即 $"cd/m"^2$，其中 $1\thinsp"cd"=1\thinsp"lm/sr"$。
 
@@ -225,7 +225,7 @@ import References from '@/components/References.astro'
     $$
     M=\int_\Omega  L cos \theta \dd \Omega  \emsp"s.t.  "\theta\in[0, 1/2 \pi)
     $$
-    又<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, label: 'page', locator: '16' } ] }/>
+    又<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, location: { label: 'page', locator: '16' } } ] }/>
     $$
     \dd \Omega=sin\theta \dd \theta \dd \phi
     $$

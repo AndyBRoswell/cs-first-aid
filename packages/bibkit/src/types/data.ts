@@ -105,11 +105,15 @@ export type Video = Material & { type: 'motion_picture' | 'broadcast' }
 
 export type Citation_Condition = ID_t | Scoped_ID_t | Material_Filter | Qualified_Material_Filter
 
+export type Labeled_Locator = {
+  label: CSL.Locator_Type
+  locator: NonNullable<CSL.Item['locator']> // string | number
+}
+
 // https://citeproc-js.readthedocs.io/en/latest/csl-json/markup.html#cite-items
 export type Citation_Context = {
   prefix?: string // Plain text emitted verbatim before the citation marker; whitespace and punctuation are preserved.
-  label?: CSL.Locator_Type
-  locator?: string
+  location?: Labeled_Locator | Non_Empty_Array<Labeled_Locator> // Single locator, or hierarchical locators for one location ordered from coarse to fine and joined with ", ".
   suffix?: string // Plain text emitted verbatim after the citation marker; whitespace and punctuation are preserved.
 }
 

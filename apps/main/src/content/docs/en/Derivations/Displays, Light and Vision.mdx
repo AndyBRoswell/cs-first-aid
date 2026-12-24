@@ -21,26 +21,26 @@ import References from '@/components/References.astro'
 
 <section>
   # Visual Acuity
-  Let the eye's minimum angle of resolution (MAR) be $\theta$ $"arcmin"$. If the corresponding visual acuity (UCVA / BCVA) is $V$ in decimal notation, then<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', label: 'section', locator: '3.3.1' } ] }/>
+  Let the eye's minimum angle of resolution (MAR) be $\theta$ $"arcmin"$. If the corresponding visual acuity (UCVA / BCVA) is $V$ in decimal notation, then<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', location: { label: 'section', locator: '3.3.1' } } ] }/>
   $$
   \theta=1/V
   $$
   Thus, when $V=1.0$, the minimum angle of resolution is 1 arcminute; when $V=2.0$, it is 0.5 arcminutes.
 
-  The minimum angle of resolution is measured using optotypes. For an E optotype, the width of each stroke represents the angular resolution<Cite references={M} cite_items={[ { condition: 'GB/T 11533-2011', label: 'section', locator: '2.2' } ] }/>; for a C optotype (Landolt ring), the width of the gap or the ring represents the angular resolution.<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', label: 'figure', locator: 1 } ] }/>
+  The minimum angle of resolution is measured using optotypes. For an E optotype, the width of each stroke represents the angular resolution<Cite references={M} cite_items={[ { condition: 'GB/T 11533-2011', location: { label: 'section', locator: '2.2' } } ] }/>; for a C optotype (Landolt ring), the width of the gap or the ring represents the angular resolution.<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', location: { label: 'figure', locator: 1 } } ] }/>
 
-  Visual acuity can be expressed using notations other than decimal notation. For example, the mainland of China also uses the 5-mark record<Cite references={M} cite_items={[ { condition: 'GB/T 11533-2011', label: 'section', locator: '2.14' } ] }/>. It is calculated as
+  Visual acuity can be expressed using notations other than decimal notation. For example, the mainland of China also uses the 5-mark record<Cite references={M} cite_items={[ { condition: 'GB/T 11533-2011', location: { label: 'section', locator: '2.14' } } ] }/>. It is calculated as
   $$
   L=5-lg \theta
   $$
   For example, 4.0 represents an MAR of 10 arcminutes, 5.0 represents a MAR of 1 arcminute, and 5.3 represents a MAR of 0.5 arcminutes.
-  Snellen fractions are also used in English-speaking regions<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', label: 'section', locator: '3.3.2' } ] }/>. They are calculated as
+  Snellen fractions are also used in English-speaking regions<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', location: { label: 'section', locator: '3.3.2' } } ] }/>. They are calculated as
   $$
   V_"Sn"=D_"t"/D_"n"
   $$
   $V_"Sn"$, $D_"t"$, and $D_"n"$ represent the (unreduced) Snellen fraction, the test distance, and the normal distance, respectively. The value of $V_"Sn"$ equals the value in decimal notation. For instance, 20/40 or 6/12 represents 2 arcminutes: The optotype that the subject can identify from 20 feet or 6 meters can be identified by a person with normal vision from 40 feet or 12 meters. Similarly, 20/8 or 6/2.4 represents 0.4 arcminutes: The optotype that the subject can identify from 20 feet or 6 meters requires a person with normal vision to approach to within 8 feet or 2.4 meters to identify it.
 
-  LogMAR is one of the most commonly used notations in research literature. It is calculated as<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', label: 'section', locator: '3.3.3' } ] }/>
+  LogMAR is one of the most commonly used notations in research literature. It is calculated as<Cite references={M} cite_items={[ { condition: 'ISO 8596:2017', location: { label: 'section', locator: '3.3.3' } } ] }/>
   $$
   "LogMAR"=-lg V
   $$
@@ -77,7 +77,7 @@ import References from '@/components/References.astro'
 
     Note that this is only an estimate. Pixel densities above this value can still be useful:
     - In general, the human eye has different sensitivities to points, lines, periodic textures, aliasing, etc.
-    - Subpixel layouts<Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m.title, 'Optimal Rendering for Colour Matrix Displays'), options: { count: 1 } }, label: 'figure', locator: 1, } ]}/> such as RGB stripe and PenTile can have perceptible effects.
+    - Subpixel layouts<Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m.title, 'Optimal Rendering for Colour Matrix Displays'), options: { count: 1 } }, location: { label: 'figure', locator: 1 }, } ]}/> such as RGB stripe and PenTile can have perceptible effects.
     - Contrast, viewing angle, software-level font anti-aliasing, and other factors can also have significant effects.
     - Binocular visual acuity is often better than monocular visual acuity.
 
@@ -92,19 +92,19 @@ import References from '@/components/References.astro'
 
   then the system obeys the superposition principle. Additivity and homogeneity are collectively called linearity.
 
-  The superposition principle becomes invalid under certain special circumstances<Cite references={M} cite_items={[ { condition: { filter: m => m['collection-title']?.includes('OSE 6334') && /Introduction to nonlinear optics/.test(m.title) }, label: 'page', locator: '4-6' } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m.title, 'Roadmap on nonlinear optics–focus on Chinese research') }, label: 'page', locator: 1 } ] }/>. However, it is generally valid for conventional display technologies.
+  The superposition principle becomes invalid under certain special circumstances<Cite references={M} cite_items={[ { condition: { filter: m => m['collection-title']?.includes('OSE 6334') && /Introduction to nonlinear optics/.test(m.title) }, location: { label: 'page', locator: '4-6' } } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m.title, 'Roadmap on nonlinear optics–focus on Chinese research') }, location: { label: 'page', locator: 1 } } ] }/>. However, it is generally valid for conventional display technologies.
 </section>
 <section>
   # Luminance
   <section>
     ## Preliminaries of Radiometry
-    Let $Q$ be the cumulative energy emitted by a source of electromagnetic waves, and let $t$ denote a time point. If the source emits a total energy of $"\Delta"Q$ during the time interval $"\Delta"t$, then its (instantaneous) radiant flux (radiant power) at a particular moment is<Cite references={M} cite_items={[ { condition: 'PBRT', label: 'section', locator: '4.1.1' } ] }/>
+    Let $Q$ be the cumulative energy emitted by a source of electromagnetic waves, and let $t$ denote a time point. If the source emits a total energy of $"\Delta"Q$ during the time interval $"\Delta"t$, then its (instantaneous) radiant flux (radiant power) at a particular moment is<Cite references={M} cite_items={[ { condition: 'PBRT', location: { label: 'section', locator: '4.1.1' } } ] }/>
     $$
     \Phi_"e"=\Phi_"e" (t)=lim_("\Delta" t\rightarrow 0) ("\Delta"Q/"\Delta"t)=\dd Q/\dd t
     $$
-    The subscript $"e"$ denotes a quantity in [radiometry](https://en.wikipedia.org/wiki/Radiometry)<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', label: 'section', locator: '2' } ] }/>.
+    The subscript $"e"$ denotes a quantity in [radiometry](https://en.wikipedia.org/wiki/Radiometry)<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', location: { label: 'section', locator: '2' } } ] }/>.
 
-    At a particular moment, let $A$ denote the area of a surface, $P$ a point on that surface, $\dd A$ an area element containing $P$, and $\dd \Phi_"e" (P)$ the (instantaneous) radiant power that the area element receives or emits from all directions. The received and emitted quantities are called irradiance $E_"e" (P)$ and radiant exitance $M_"e" (P)$, respectively; each is the area density of radiant power. Thus<Cite references={M} cite_items={[ { condition: 'PBRT', label: 'equation', locator: '4.1' } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m["container-title"], 'E-ILV') && util.ieq(m.title, 'radiant exitance') }, } ] }/>
+    At a particular moment, let $A$ denote the area of a surface, $P$ a point on that surface, $\dd A$ an area element containing $P$, and $\dd \Phi_"e" (P)$ the (instantaneous) radiant power that the area element receives or emits from all directions. The received and emitted quantities are called irradiance $E_"e" (P)$ and radiant exitance $M_"e" (P)$, respectively; each is the area density of radiant power. Thus<Cite references={M} cite_items={[ { condition: 'PBRT', location: { label: 'equation', locator: '4.1' } } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m["container-title"], 'E-ILV') && util.ieq(m.title, 'radiant exitance') }, } ] }/>
     $$
     E_"e" (P)=\dd \Phi_"e" (P)/\dd A
     $$
@@ -112,11 +112,11 @@ import References from '@/components/References.astro'
     M_"e" (P)=\dd \Phi_"e" (P)/\dd A
     $$
 
-    When the source is a **point source**, its radiant intensity in a direction $\omega$ (represented by a unit vector), i.e., the radiant power per unit solid angle, is<Cite references={M} cite_items={[ { condition: 'PBRT', label: 'equation', locator: '4.2' } ] }/>
+    When the source is a **point source**, its radiant intensity in a direction $\omega$ (represented by a unit vector), i.e., the radiant power per unit solid angle, is<Cite references={M} cite_items={[ { condition: 'PBRT', location: { label: 'equation', locator: '4.2' } } ] }/>
     $$
     I_"e" (\omega)=\dd \Phi_"e" (\omega)/\dd \omega
     $$
-    where $\dd \omega$ is the differential solid angle around that direction<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, label: 'page', locator: '13, 16-17' } ] }/>.
+    where $\dd \omega$ is the differential solid angle around that direction<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, location: { label: 'page', locator: '13, 16-17' } } ] }/>.
 
     Experiments show that, outside strong gravitational fields, meanwhile in a vacuum or a uniform isotropic medium without absorption, diffraction, scattering, or interfaces (hereafter called "ideal conditions"), electromagnetic waves can be approximated as traveling in straight lines. Their directions of propagation can be represented by rays. When the electromagnetic waves are visible light, these rays are called light rays.
 
@@ -126,13 +126,13 @@ import References from '@/components/References.astro'
     $$
     In other words, the area element $\dd A$ would receive irradiance $\dd E_("e"\perp) (P,\omega)$ from direction $\omega$ only if it were perpendicular to $\omega$, i.e., $\theta=0$. If it is not perpendicular to the incident radiation—that is, if $\theta>0$—it receives only the lower irradiance $\dd E_"e" (P,\omega) = \dd E_("e"\perp) (P,\omega)cos\theta$ from that direction. For example, sunlight can be treated as parallel light in everyday situations. A solar panel receives its maximum irradiance, and therefore can generate the most electricity, only when sunlight strikes it perpendicularly.
 
-    Choose a point $P$ on a surface and an observation direction $\omega$. The radiance at $P$ in direction $\omega$ is<Cite references={M} cite_items={[ { condition: 'PBRT', label: 'equation', locator: '4.3' } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, label: 'page', locator: '33' } ] }/>
+    Choose a point $P$ on a surface and an observation direction $\omega$. The radiance at $P$ in direction $\omega$ is<Cite references={M} cite_items={[ { condition: 'PBRT', location: { label: 'equation', locator: '4.3' } } ] }/><Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, location: { label: 'page', locator: '33' } } ] }/>
     $$
     L_"e" (P,\omega) = \dd E_("e"\perp) (P,\omega)/\dd \omega = \dd^2 \Phi_"e" (P,\omega)/(\dd A cos\theta \dd \omega)
     $$
     $\dd^2 \Phi_"e" (P,\omega)$ represents the radiant power transmitted by the area element $\dd A$ containing $P$ through a small solid angle $\dd \omega$ around direction $\omega$.
 
-    The following derivation uses conservation of flux between two area elements and the relation between solid angle and projected area to show that radiance remains constant along a ray.<Cite references={M} cite_items={[ { condition: m => util.ieq(m.title, 'Rendering') && m.author?.some(a => util.ieq(a.family, 'Yoon')), label: 'page', locator: '113-114' } ] }/>
+    The following derivation uses conservation of flux between two area elements and the relation between solid angle and projected area to show that radiance remains constant along a ray.<Cite references={M} cite_items={[ { condition: m => util.ieq(m.title, 'Rendering') && m.author?.some(a => util.ieq(a.family, 'Yoon')), location: { label: 'page', locator: '113-114' } } ] }/>
 
     Under ideal conditions, let points $P_1$ and $P_2$ lie on area elements $\dd A_1$ and $\dd A_2$, respectively, separated by a distance $r$. Consider a steady beam of electromagnetic radiation traveling from $P_1$ toward $P_2$ in direction $\omega$. By conservation of energy, the power that this beam transmits through $\dd A_1$ and $\dd A_2$ is the same, denote it by $\dd^2 \Phi_"e"$. Let the acute angles $\theta_1$ and $\theta_2$ be the angles between the propagation direction $\omega$ and the normal vectors of $\dd A_1$ at $P_1$ and $\dd A_2$ at $P_2$, respectively. Then
     $$
@@ -153,13 +153,13 @@ import References from '@/components/References.astro'
     $$
     L_"e" (P_1,\omega)=L_"e" (P_2,\omega)
     $$
-    This shows that, under ideal conditions, the radiance observed from the same steady source of electromagnetic waves remains constant along the direction in which the radiation propagates.<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, label: 'page', locator: '32' } ] }/>
+    This shows that, under ideal conditions, the radiance observed from the same steady source of electromagnetic waves remains constant along the direction in which the radiation propagates.<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, location: { label: 'page', locator: '32' } } ] }/>
   </section>
   <section>
     ## Luminous Efficiency Functions
-    Numerous experiments have shown that the human eye has different sensitivities to light at different wavelengths. Its sensitivity to a given wavelength also differs between well-lit and low-light environments<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', label: 'figure', locator: '1' } ] }/>.
+    Numerous experiments have shown that the human eye has different sensitivities to light at different wavelengths. Its sensitivity to a given wavelength also differs between well-lit and low-light environments<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', location: { label: 'figure', locator: '1' } } ] }/>.
 
-    Under photopic conditions, denote the (relative) spectral luminous efficiency function<Cite references={M} cite_items={[ { condition: { filter: m => /光学/.test(m.title) && /新概念物理教程/.test(m.title) }, label: 'page', locator: '17' } ] }/> by $V(\lambda)\in [0, 1]$, where $\lambda$ is the wavelength of the light. Outside the visible-light wavelength range, define $V(\lambda)=0$.
+    Under photopic conditions, denote the (relative) spectral luminous efficiency function<Cite references={M} cite_items={[ { condition: { filter: m => /光学/.test(m.title) && /新概念物理教程/.test(m.title) }, location: { label: 'page', locator: '17' } } ] }/> by $V(\lambda)\in [0, 1]$, where $\lambda$ is the wavelength of the light. Outside the visible-light wavelength range, define $V(\lambda)=0$.
 
     The scotopic spectral luminous efficiency function $V\prime(\lambda)$ is defined similarly.
   </section>
@@ -172,15 +172,15 @@ import References from '@/components/References.astro'
     $$
     \Phi_"v"^\prime = \int_0^+\infty  \Phi_("e",\lambda) (\lambda)K_"m"^\prime  V\prime(\lambda)\dd \lambda = K_"m"^\prime \int_0^+\infty  \Phi_("e",\lambda) (\lambda)V\prime(\lambda)\dd \lambda
     $$
-    The subscript $"v"$ denotes a quantity in [photometry](https://en.wikipedia.org/wiki/Photometry_(optics))<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', label: 'section', locator: '2' } ] }/>.
+    The subscript $"v"$ denotes a quantity in [photometry](https://en.wikipedia.org/wiki/Photometry_(optics))<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', location: { label: 'section', locator: '2' } } ] }/>.
 
     The maximum luminous efficacies under photopic and scotopic conditions are
     $$
     K_"m" = K_"cd"  V(\lambda_"m")/V(\lambda_"a")\thinsp,\emsp K_"m"^\prime = K_"cd"  V^\prime  (\lambda_"m"^\prime)/V^\prime  (\lambda_"a")
     $$
-    In 2019, $K_"cd"$ was defined to be exactly $683\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: { filter: m => /Mise en pratique for the definition of the candela/.test(m.title) }, label: 'section', locator: '2' } ] }/>. This means that converting 1 W of power entirely into visible light at $f_"cd"=540\thinsp"THz"$ produces a luminous flux of 683 lm. Monochromatic radiation at frequency $f_"cd"$ is also specified to have wavelength $\lambda_"a"=555.017\thinsp"nm"$ in standard air<Cite references={M} cite_items={[ { condition: { filter: m => /Mise en pratique for the definition of the candela/.test(m.title) }, label: 'page', locator: '3' } ] }/>.
+    In 2019, $K_"cd"$ was defined to be exactly $683\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: { filter: m => /Mise en pratique for the definition of the candela/.test(m.title) }, location: { label: 'section', locator: '2' } } ] }/>. This means that converting 1 W of power entirely into visible light at $f_"cd"=540\thinsp"THz"$ produces a luminous flux of 683 lm. Monochromatic radiation at frequency $f_"cd"$ is also specified to have wavelength $\lambda_"a"=555.017\thinsp"nm"$ in standard air<Cite references={M} cite_items={[ { condition: { filter: m => /Mise en pratique for the definition of the candela/.test(m.title) }, location: { label: 'page', locator: '3' } } ] }/>.
 
-    Experiments show that under photopic and scotopic conditions, $V(\lambda)$ and $V^\prime  (\lambda)$ reach their respective peaks at wavelengths $\lambda_"m"=555\thinsp"nm"$ and $\lambda_m^\prime  = 507\thinsp"nm"$. It follows that $K_"m"\approx 683.002\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', label: 'equation', locator: '4' } ] }/> and $K_"m"^\prime  \approx 1700.13\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', label: 'equation', locator: '6' } ] }/>.
+    Experiments show that under photopic and scotopic conditions, $V(\lambda)$ and $V^\prime  (\lambda)$ reach their respective peaks at wavelengths $\lambda_"m"=555\thinsp"nm"$ and $\lambda_m^\prime  = 507\thinsp"nm"$. It follows that $K_"m"\approx 683.002\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', location: { label: 'equation', locator: '4' } } ] }/> and $K_"m"^\prime  \approx 1700.13\thinsp"lm/W"$<Cite references={M} cite_items={[ { condition: 'Rapport BIPM-2019/05', location: { label: 'equation', locator: '6' } } ] }/>.
 
     Luminous flux emitted or reflected per unit area is called luminous exitance<Cite references={M} cite_items={[ { condition: { filter: m => util.ieq(m["container-title"], 'E-ILV') && util.ieq(m.title, 'luminous exitance') }, } ] }/>
     $$
@@ -218,7 +218,7 @@ import References from '@/components/References.astro'
     $$
     M=\int_\Omega  L cos \theta \dd \Omega  \emsp"s.t.  "\theta\in[0, 1/2 \pi)
     $$
-    Also<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, label: 'page', locator: '16' } ] }/>,
+    Also<Cite references={M} cite_items={[ { condition: { filter: m => m["collection-title"]?.includes('CS 184') && /Lecture/.test(m.title) && /Radiometry/.test(m.title) }, location: { label: 'page', locator: '16' } } ] }/>,
     $$
     \dd \Omega=sin\theta \dd \theta \dd \phi
     $$

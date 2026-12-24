@@ -504,7 +504,7 @@ test('print_bibliography_segment starts at the requested global number', () => {
 
 test('cite owns semantic numbering and preserves plain-text context verbatim', () => {
   const material: Material = { id: 'alpha', type: 'book', title: 'Alpha' }
-  const rendered = bib.cite([ material ], [ { condition: () => true, prefix: '<see>& ', label: 'page', locator: '42', suffix: ' <after>&' } ])
+  const rendered = bib.cite([ material ], [ { condition: () => true, prefix: '<see>& ', location: { label: 'page', locator: '42' }, suffix: ' <after>&' } ])
   const root = node_html_parser.parse(rendered)
   const citation = root.querySelector('.Citation')!
   const reference = citation.querySelector(':scope > .reference')!
@@ -512,7 +512,7 @@ test('cite owns semantic numbering and preserves plain-text context verbatim', (
   expect(citation.querySelector(':scope > .prefix')!.textContent).toBe('<see>& ')
   expect(reference.textContent).toBe('[1, p. 42]')
   expect(reference.querySelector(':scope > .number')!.getAttribute('href')).toBe('#reference-1')
-  expect(reference.querySelector(':scope > .locator')!.textContent).toBe(', p. 42')
+  expect(reference.querySelector(':scope > .locator')!.textContent).toBe('p. 42')
   expect(citation.querySelector(':scope > .suffix')!.textContent).toBe(' <after>&')
   expect(citation.textContent).toBe('<see>& [1, p. 42] <after>&')
   expect(citation.querySelector('see')).toBeNull()
@@ -530,6 +530,53 @@ test('cite omits absent context elements and renders a number without a locator'
   expect(citation.querySelector(':scope > .suffix')).toBeNull()
 })
 
+test('cite formats hierarchical multi-part locators and numeric locators in IEEE style', () => {
+  const material: Material = { id: 'alpha', type: 'book', title: 'Alpha' }
+  const cases: { item: Citation_Item, expected_locators: string[], expected_reference: string }[] = [
+    { item: { condition: () => true, location: { label: 'chapter', locator: 0 } }, expected_locators: [ 'Ch. 0' ], expected_reference: '[1, Ch. 0]' },
+    { item: { condition: () => true, location: { label: 'page', locator: 7 } }, expected_locators: [ 'p. 7' ], expected_reference: '[1, p. 7]' },
+    { item: { condition: () => true, location: [ { label: 'chapter', locator: 2 }, { label: 'page', locator: 7 } ] }, expected_locators: [ 'Ch. 2', 'p. 7' ], expected_reference: '[1, Ch. 2, p. 7]' },
+    { item: { condition: () => true, location: [ { label: 'chapter', locator: 2 }, { label: 'page', locator: '5-10' } ] }, expected_locators: [ 'Ch. 2', 'pp. 5–10' ], expected_reference: '[1, Ch. 2, pp. 5–10]' },
+    { item: { condition: () => true, location: [ { label: 'chapter', locator: 2 }, { label: 'section', locator: '2.3' }, { label: 'page', locator: '42-45' } ] }, expected_locators: [ 'Ch. 2', 'Sec. 2.3', 'pp. 42–45' ], expected_reference: '[1, Ch. 2, Sec. 2.3, pp. 42–45]' },
+    { item: { condition: () => true, location: [ { label: 'section', locator: '3.2' }, { label: 'figure', locator: 4 } ] }, expected_locators: [ 'Sec. 3.2', 'Fig. 4' ], expected_reference: '[1, Sec. 3.2, Fig. 4]' },
+  ]
+  for (const { item, expected_locators, expected_reference } of cases) {
+    const citation = node_html_parser.parse(bib.cite([ material ], [ item ])).querySelector('.Citation')!
+    const reference = citation.querySelector(':scope > .reference')!
+    expect(reference.textContent).toBe(expected_reference)
+    expect(reference.querySelectorAll(':scope > .locator').map(element => element.textContent)).toEqual(expected_locators)
+  }
+
+  const escaped = bib.cite([ material ], [ { condition: () => true, prefix: 'see ', location: [ { label: 'chapter', locator: '<em>2</em>' }, { label: 'section', locator: 'A&B' } ], suffix: '!' } ])
+  const citation = node_html_parser.parse(escaped).querySelector('.Citation')!
+  expect([ citation, ...citation.querySelectorAll('[class]'), ].map(element => element.classList.value)).toEqual([ [ 'Citation', ], [ 'prefix', ], [ 'reference', ], [ 'number', ], [ 'locator', ], [ 'locator', ], [ 'suffix', ], ])
+  expect(citation.textContent).toBe('see [1, Ch. <em>2</em>, Sec. A&B]!')
+  expect(citation.querySelector('em')).toBeNull()
+  expect(escaped).toContain(', <span class="locator">Ch. &lt;em&gt;2&lt;/em&gt;</span>, <span class="locator">Sec. A&amp;B</span>')
+})
+
+test('cite rejects out-of-range locator values', () => {
+  const material: Material = { id: 'alpha', type: 'book', title: 'Alpha' }
+  const invalid_items: unknown[] = [
+    { condition: () => true, location: [] },
+    { condition: () => true, location: { label: 'page', locator: '' } },
+    { condition: () => true, location: { label: 'page', locator: '   ' } },
+    { condition: () => true, location: [ { label: 'chapter', locator: 2 }, { label: 'page', locator: '  ' } ] },
+    { condition: () => true, location: { label: 'page', locator: Number.NaN } },
+    { condition: () => true, location: { label: 'page', locator: Number.POSITIVE_INFINITY } },
+    { condition: { filter: () => false, options: { count: 0, min_count: 0 } }, location: { label: 'page', locator: ' ' } },
+  ]
+  for (const item of invalid_items) {
+    expect(() => bib.cite([ material ], [ item as Citation_Item ])).toThrow(RangeError)
+  }
+})
+
+test('resolve_citations preserves multi-part location context', () => {
+  const material: Material = { id: 'alpha', type: 'book', title: 'Alpha' }
+  const context: Citation_Context = { prefix: 'see ', location: [ { label: 'chapter', locator: 2 }, { label: 'page', locator: '5-10' } ], suffix: ' for details' }
+  expect(bib.resolve_citations([ material ], [ { condition: () => true, ...context } ])).toEqual([ { entries: [ { material, number: 1 } ], ...context } ])
+})
+
 test('resolve_citations preserves the input order of ID citations', ({ g }) => {
   const fixture: Fixture = create_fixture(g)
   expect(bib.resolve_citations(fixture.references, [ fixture.IDs.at(-1)!, fixture.IDs[0]! ], fixture.reference_ranges)).toEqual([ { entries: citation_entries(fixture.materials, [ fixture.IDs.length ]) }, { entries: citation_entries(fixture.materials, [ 1 ]) } ])
@@ -539,7 +586,7 @@ test('resolve_citations preserves context on a scoped citation', ({ g }) => {
   const fixture: Fixture = create_fixture(g)
   const scope_index: number = g(fc.integer, { min: 0, max: fixture.ranges.length - 1 })
   const start: number = fixture.ranges[scope_index]![0]
-  const context: Citation_Context = { prefix: 'see ', label: 'page', locator: '42', suffix: ' for details' }
+  const context: Citation_Context = { prefix: 'see ', location: { label: 'page', locator: '42' }, suffix: ' for details' }
   const citation_item: Citation_Item = { condition: { scope: [ fixture.scope_names[scope_index]! ], ID: fixture.IDs[start]! }, ...context } // Resolve an ID within a generated scope.
   expect(bib.resolve_citations(fixture.references, [ citation_item ], fixture.reference_ranges)).toEqual([ { entries: citation_entries(fixture.materials, [ start + 1 ]), ...context } ])
 })
