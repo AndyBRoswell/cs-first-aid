@@ -1,6 +1,7 @@
 /**
  * @file
  * @AI_usage `{"model": "Gemini 4 Carbon (High)", "client": "Antigravity CLI", "role": "Software"}`
+ * @AI_usage `{"model": "Gemini Neon (XHigh)", "client": "Antigravity CLI", "role": "Software"}`
  */
 
 import * as catalog from '@cs-first-aid/bibkit/catalog'
@@ -26,6 +27,11 @@ export const references = [
   ...catalog.filter(
     m => m.title === 'Managing your costs with AWS Budgets'
       && m.publisher === 'Amazon Web Services',
+    { count: 1 },
+  ),
+  ...catalog.filter(
+    m => m.title === 'Understand Cost Management data'
+      && m.publisher === 'Microsoft',
     { count: 1 },
   ),
   ...catalog.filter(
