@@ -23,7 +23,7 @@
   "dependencies": {
     "cssesc": "^3.0.0",
     "lodash-es": "^4.18.1",
-    "node-html-parser": "^9.0.22",
+    "node-html-parser": "^9.0.23",
     "pino": "^10.3.1",
     "pino-pretty": "^13.2.0"
   }
