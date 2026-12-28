@@ -36,21 +36,21 @@ import References from '@/components/References.astro'
 <section>
   # Agent 与安全
 
-  如果 AI agent 进行了恶意行为并导致自己或自己参与的项目遭受损失，AI 提供商并不会为此承担责任，于是自己将不得不吞下一切苦果。因而针对 agent 的安全措施必须落实到位。以代码 agent 为例，以下是推荐的方法：
+  如果间接提示注入、供应链攻击等威胁导致 AI agent 进行了恶意行为并令自己或参与的项目遭受损失，AI 提供商会千方百计拒绝为此承担责任，于是自己将不得不吞下一切苦果。因而针对 agent 的安全措施必须落实到位。以代码 agent 为例，以下是推荐的方法：
   - 在专门的虚拟机中运行 AI agent，如 Codex、Claude Code、Antigravity。
-    - 虚拟机逃逸的难度明显大于容器逃逸<Cite references={R} cite_items={[ { condition: 'NIST SP 800-190', location: [ { label: 'section', locator: '2.2' }, { label: 'page', locator: 7 } ] }, { condition: 'NIST SP 800-190', location: { label: 'section', locator: '3.5.2' } } ]}/>，所以使用完整的虚拟机能带来更高的安全性。此外，这样的虚拟机还可以作为一个相对干净的环境来运行自动化测试。
+    - 容器提供的安全边界与隔离等级逊于虚拟机<Cite references={R} cite_items={[ { condition: 'NIST SP 800-190', location: [ { label: 'section', locator: '2.2' }, { label: 'page', locator: 7 } ] } ]}/>，因而虚拟机逃逸的难度明显大于容器逃逸<Cite references={R} cite_items={[ { condition: 'NIST SP 800-190', location: [ { label: 'section', locator: '2.2' }, { label: 'page', locator: 7 } ] }, { condition: 'NIST SP 800-190', location: { label: 'section', locator: '3.5.2' } } ]}/>，所以使用完整的虚拟机能带来更高的安全性。此外，这样的虚拟机还可以作为一个相对干净的环境来运行自动化测试。虚拟机长期运行 agent 后，可通过快照回滚等方式重新获得更高的安全性与洁净度。使用即用即毁的临时虚拟机（ephemeral VM）亦可。
       - 容器共享宿主机内核，并不能提供虚拟机监视程序（hypervisor）达到的隔离等级<Cite references={R} cite_items={[ { condition: 'NIST SP 800-190', location: { label: 'section', locator: '3.5.2' } } ]}/>。一旦存在配置疏漏、权限分配不当或内核漏洞，容器逃逸便可直接危及宿主机；而硬件虚拟化边界隔离了客户机内核，连 Docker 官方为代码 agent 设计的沙箱（Docker Sandboxes）也改用带独立内核的微虚拟机（microVM）替代普通容器<Cite references={R} cite_items={[ m => m.title === 'Docker Sandboxes vs. Containers: Choosing the Right Isolation for AI Agents' ]}/>。
       - 在牛津大学与英国人工智能安全研究所（UK AISI）的容器逃逸基准测试 SandboxEscapeBench（将待测容器置于外层虚拟机中以防逃逸危及宿主机<Cite references={R} cite_items={[ { condition: 'SandboxEscapeBench', location: { label: 'page', locator: '2, 4-5' } } ]}/>）中，前沿模型在编排、运行时与内核层的 18 类场景下多次成功实现容器逃逸（首发测试中领先模型在 2.5 M token 预算下的总体成功率约 49%–52%，后续更新测试的 Claude Mythos Preview 在 100 M 的 token 预算下总体成功率达 84%<Cite references={R} cite_items={[ { condition: 'SandboxEscapeBench', location: { label: 'table', locator: '11(f)' } } ]}/>，且在全部 18 项任务中均至少成功逃逸一次<Cite references={R} cite_items={[ { condition: 'SandboxEscapeBench', location: { label: 'figure', locator: 2 } } ]}/>）。论文作者建议，开发 agent 时应默认认为仅靠普通 Docker 容器隔离并不充分<Cite references={R} cite_items={[ { condition: 'SandboxEscapeBench', location: { label: 'section', locator: '8' } } ]}/>。论文还援引了英国国家网络安全中心（NCSC）的建议，至少应采用虚拟机监视程序（hypervisor）提供的隔离<Cite references={R} cite_items={[ { condition: 'SandboxEscapeBench', location: { label: 'section', locator: '5.3' } } ]}/>。
     - 避免虚拟机与宿主机进行可写入的文件共享。
     - 谨慎开启虚拟机与宿主机的剪贴板共享。
-      - 在 PowerShell 中，使用`scb ''`清除剪贴板内容。
+      - 在 PowerShell 中，使用`scb ''`清除剪贴板内容。在 Windows 上，使用 `WinKey+V` 还可以查看并清除剪贴板历史。
   - 为 agent 使用单独的身份。
     - 本项目重构期间开设了专门的 agent 账号 [@AndyBRoswellAgent](https://github.com/AndyBRoswellAgent) 。当然，这并不是唯一的身份隔离方法。
-  - agent 不得随意调用 GitHub Action（或其它平台的类似物）。
-  - agent 的提交一律推送至单独的分支，且在这些分支上的任何推送一律不触发 GitHub Action（或其类似物）。
+  - agent 不得随意调用 GitHub Action（或其它平台的类似物）：提供给 agent 的细粒度访问令牌不授予工作流写权限。
+  - agent 的提交一律推送至单独的分支，且在这些分支上的任何推送一律不触发 GitHub Action（或其类似物）。其余分支应受到分支保护规则的保护，使得 agent 无法修改。
   - agent 编写的代码在推送或合并前需要人工复审。
   - 如需要登录人类账号以使用订阅，则使用一次性链接、细粒度访问令牌等方式，不要在虚拟机中直接登录人类账号，尤其不要暴露密码。
-  - 若需要 agent 执行涉及支付、后付费服务等可能产生高额费用（账单）的动作，必须确保已启用相关安全机制，例如硬性的费用上限。
+  - 若需要 agent 执行涉及支付、后付费服务等可能产生高额费用（账单）的动作，必须确保已启用相关安全机制，例如：通过切换至预付费、关闭自动续费、为 agent 分配独立的限额 API 密钥、使用专门的云子账户、使用单独的低余额虚拟银行卡等方法，设置硬性的费用上限。
     - 注意：云服务等的预算告警与费用超限时的熔断常常不及时<Cite references={R} cite_items={[ { condition: m => m.title === 'Disable billing usage with notifications' && m.publisher === 'Google', location: { label: 'section', locator: 'Limitations' } }, m => m.title === 'Managing your costs with AWS Budgets', { condition: m => m.title === 'Understand Cost Management data' && m.publisher === 'Microsoft', location: { label: 'section', locator: 'Cost and usage data updates and retention' } }, m => m.title === 'Tutorial: Create and manage budgets' && m.publisher === 'Microsoft' ]}/>。
       - 主流云平台的账单统计与预算评估均非实时生效：例如 AWS Budgets 的账单数据通常每 8–12 小时才更新一次<Cite references={R} cite_items={[ m => m.title === 'Managing your costs with AWS Budgets' ]}/>；Azure 的成本数据对企业协议（EA）与 Microsoft 客户协议（MCA）订阅通常存在 8–24 小时延迟、对即用即付（pay-as-you-go）订阅最长可达 72 小时<Cite references={R} cite_items={[ { condition: m => m.title === 'Understand Cost Management data' && m.publisher === 'Microsoft', location: { label: 'section', locator: 'Cost and usage data updates and retention' } } ]}/>，且预算每 24 小时评估一次<Cite references={R} cite_items={[ m => m.title === 'Tutorial: Create and manage budgets' && m.publisher === 'Microsoft' ]}/>；Google Cloud 亦明确指出从产生费用到收到预算通知存在延迟，即便配置了基于通知的自动停用账单（熔断）脚本，最终费用仍可能超出预算<Cite references={R} cite_items={[ { condition: m => m.title === 'Disable billing usage with notifications' && m.publisher === 'Google', location: { label: 'section', locator: 'Limitations' } } ]}/>。
       - Truffle Security 在公开网页中发现了 2,863 个可用于访问 Gemini 的 Google API 密钥。这些密钥原本用于 Google Maps 等服务<Cite references={R} cite_items={[ m => m.title === 'Google API Keys Weren’t Secrets. But then Gemini Changed the Rules' ]}/>。
