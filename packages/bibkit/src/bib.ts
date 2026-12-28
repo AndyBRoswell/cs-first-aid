@@ -239,7 +239,7 @@ function normalize_location(location: Citation_Context['location']): Normalized_
   if (locators.length === 0) { throw new RangeError('Citation location list must not be empty') }
   return locators.map(({ label, locator }) => {
     if (typeof locator === 'number' && !Number.isFinite(locator)) { throw new RangeError('Citation locator number must be finite') }
-    const value = String(locator)
+    const value = String(locator) // cite-item `locator` is documented as a string (https://citeproc-js.readthedocs.io/en/latest/csl-json/markup.html#cite-items); undocumented `if (item.locator)` checks in citeproc-js drop numeric 0.
     if (value.trim() === '') { throw new RangeError('Citation locator must not be empty') }
     return { label, locator: value }
   })
