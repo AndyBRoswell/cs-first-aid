@@ -4,6 +4,9 @@
 #   - model: GPT-5.6 Thinking Extended
 #     client: web
 #     role: Software
+#   - model: GPT-6
+#     client: Codex CLI
+#     role: Software
 # ---
 
 name: Deploy website
@@ -116,10 +119,10 @@ jobs:
         id: deploy-netlify
         if: github.ref_name == 'main' # Only mirror the production branch to Netlify
         continue-on-error: true # Record a Netlify failure without blocking the final result check
-        run: pnpm netlify deploy --filter '@cs-first-aid/main' --dir=apps/main/dist --prod # Deploy the main site package from this monorepo
         env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }} # Authenticate Netlify CLI
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }} # Select the existing Netlify project
+        run: "& './.github/scripts/Deploy Netlify.ps1'"
 
       - name: Deploy to statichost.eu
         id: deploy-statichost
