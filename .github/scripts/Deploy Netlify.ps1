@@ -39,26 +39,38 @@ finally {
   [IO.File]::Delete($archive)
 }
 
-if ([string]::IsNullOrWhiteSpace($deploy.id)) { throw 'Netlify did not return a deployment ID.' }
-$deploy_id = [uri]::EscapeDataString($deploy.id)
+if ($deploy.id -cnotmatch '\A[A-Za-z0-9_-]{1,128}\z') { throw 'Netlify did not return a valid deployment ID.' }
+$deploy_id = $deploy.id
+$final_states = 'ready', 'error', 'rejected', 'canceled', 'failed'
 
-# The workflow's final deployment check uses this step's outcome.
-# Netlify sends webhooks as separate POST requests. This runner has no public callback URL.
-# A Netlify Function would still need to relay the result to this step by deploy ID.
-# GitHub's repository_dispatch starts a separate workflow run.
+# The runner has no public callback URL. The Worker receives Netlify's signed POST
+# and answers this one outbound request, even if the notification arrived first.
 # https://docs.netlify.com/deploy/deploy-notifications/#http-post-request
-# https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#repository_dispatch
-#
-# The status endpoint has no documented long-poll option.
-# Poll until Netlify reports 'ready', which means the deploy is live.
-# https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#poll-for-deploy-state
-$deadline = [DateTime]::UtcNow.AddMinutes(5)
-while ($deploy.state -ne 'ready') {
-  if ($deploy.state -in 'error', 'rejected', 'canceled', 'failed') {
-    throw "Netlify deployment $deploy_id failed with state '$($deploy.state)'."
+if ($deploy.state -notin $final_states) {
+  try {
+    & (Join-Path $PSScriptRoot 'Require environment variables.ps1') -Name 'NETLIFY_RELAY_URL', 'NETLIFY_WAIT_TOKEN'
+    $relay = [uri]$env:NETLIFY_RELAY_URL
+    if ($relay.Scheme -ne 'https' -or $relay.PathAndQuery -ne '/' -or $relay.UserInfo -or $relay.Fragment) {
+      throw 'Expected an HTTPS origin for NETLIFY_RELAY_URL.'
+    }
+
+    # Keep the Netlify API token on api.netlify.com. The relay times out after 270 seconds.
+    $result = Invoke-RestMethod -Method Get -Uri "$($relay.AbsoluteUri)wait?id=$deploy_id" `
+      -Headers @{ Authorization = "Bearer $env:NETLIFY_WAIT_TOKEN" } -MaximumRedirection 0 `
+      -ConnectionTimeoutSeconds 300 -OperationTimeoutSeconds 300
+    if ($result.id -cne $deploy_id -or $result.state -notin $final_states) {
+      throw 'Unexpected Netlify relay response.'
+    }
+    $deploy = $result
   }
-  if ([DateTime]::UtcNow -ge $deadline) { throw "Timed out waiting for Netlify deployment $deploy_id." }
-  Start-Sleep -Seconds 3
-  $deploy = Invoke-RestMethod @request -Method Get -Uri "$api/deploys/$deploy_id"
+  catch {
+    if ([string]::IsNullOrWhiteSpace($env:GITHUB_OUTPUT)) { throw }
+    Write-Host "::warning::No verified webhook for Netlify deploy $deploy_id. Will check Netlify once after the other deployments."
+    "unconfirmed_id=$deploy_id" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
+    return
+  }
+}
+if ($deploy.state -ne 'ready') {
+  throw "Netlify deployment $deploy_id failed with state '$($deploy.state)'."
 }
 Write-Host "Netlify deployment $deploy_id is ready."

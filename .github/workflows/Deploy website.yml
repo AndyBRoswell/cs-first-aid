@@ -97,6 +97,8 @@ jobs:
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }} # Select the existing Netlify project
+          NETLIFY_RELAY_URL: ${{ vars.NETLIFY_RELAY_URL }}
+          NETLIFY_WAIT_TOKEN: ${{ secrets.NETLIFY_WAIT_TOKEN }}
         run: "& './.github/scripts/Deploy Netlify.ps1'"
 
       - name: Deploy to Cloudflare Pages
@@ -163,6 +165,15 @@ jobs:
       - name: Wait for all deployments
         wait-all:
 
+      - name: Check Netlify once if the webhook was unavailable
+        id: verify-netlify
+        if: github.ref_name == 'main' && steps.deploy-netlify.outputs.unconfirmed_id != ''
+        continue-on-error: true
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_DEPLOY_ID: ${{ steps.deploy-netlify.outputs.unconfirmed_id }}
+        run: "& './.github/scripts/Check Netlify deployment.ps1'"
+
       - name: Check deployment results
         if: always() && steps.deploy-cloudflare.outcome != 'skipped' # Run only if deployment was actually reached
         env:
@@ -171,7 +182,7 @@ jobs:
           alias_Vercel_preview_outcome: ${{ steps.alias-vercel-preview.outcome }}
           deploy_Vercel_production_outcome: ${{ steps.deploy-vercel-production.outcome }}
           deploy_Cloudflare_outcome: ${{ steps.deploy-cloudflare.outcome }}
-          deploy_Netlify_outcome: ${{ steps.deploy-netlify.outcome }}
+          deploy_Netlify_outcome: ${{ steps.deploy-netlify.outputs.unconfirmed_id && steps.verify-netlify.outcome || steps.deploy-netlify.outcome }}
           deploy_statichost_outcome: ${{ steps.deploy-statichost.outcome }}
           build_GitHub_Pages_outcome: ${{ steps.build-github-pages.outcome }}
           deploy_GitHub_Pages_outcome: ${{ steps.deploy-github-pages.outcome }}
