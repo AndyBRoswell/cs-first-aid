@@ -28,7 +28,8 @@ $request = @{
 
 # Upload the tested files with index.html at the ZIP root. Netlify processes the deploy asynchronously.
 # https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#zip-file-method
-$archive = Join-Path $env:RUNNER_TEMP "netlify-$([guid]::NewGuid()).zip"
+$archive = Join-Path $env:RUNNER_TEMP 'netlify.zip'
+[IO.File]::Delete($archive)
 try {
   [IO.Compression.ZipFile]::CreateFromDirectory($public, $archive, [IO.Compression.CompressionLevel]::Optimal, $false)
   $deploy = Invoke-RestMethod @request -Method Post -Uri "$api/sites/$site_id/deploys" -ContentType 'application/zip' -InFile $archive
