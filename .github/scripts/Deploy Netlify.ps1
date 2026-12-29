@@ -26,7 +26,8 @@ $request = @{
   OperationTimeoutSeconds = 120
 }
 
-# Upload the tested files with index.html at the ZIP root. Netlify processes the deploy asynchronously.
+# Upload the tested files with index.html at the ZIP root.
+# Netlify can return a deploy ID while it is still processing the ZIP.
 # https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#zip-file-method
 $archive = Join-Path $env:RUNNER_TEMP 'netlify.zip'
 [IO.File]::Delete($archive)
@@ -41,6 +42,14 @@ finally {
 if ([string]::IsNullOrWhiteSpace($deploy.id)) { throw 'Netlify did not return a deployment ID.' }
 $deploy_id = [uri]::EscapeDataString($deploy.id)
 
+# The workflow's final deployment check uses this step's outcome.
+# Netlify sends webhooks as separate POST requests. This runner has no public callback URL.
+# A Netlify Function would still need to relay the result to this step by deploy ID.
+# GitHub's repository_dispatch starts a separate workflow run.
+# https://docs.netlify.com/deploy/deploy-notifications/#http-post-request
+# https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#repository_dispatch
+#
+# The status endpoint has no documented long-poll option.
 # Poll until Netlify reports 'ready', which means the deploy is live.
 # https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#poll-for-deploy-state
 $deadline = [DateTime]::UtcNow.AddMinutes(5)
