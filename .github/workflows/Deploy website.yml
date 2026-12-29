@@ -78,18 +78,77 @@ jobs:
         if: github.ref_name == 'main'
         run: pnpm --filter @cs-first-aid/main test:e2e --project=firefox # Test main with Firefox
 
+      # Run independent providers on this runner. Wait for each prerequisite before reading its outcome or outputs.
+      # https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idstepsbackground
+      - name: Deploy to statichost.eu
+        id: deploy-statichost
+        background: true
+        if: github.ref_name == 'main' # The Hobby plan provides one production site and no staging site
+        continue-on-error: true # Record a statichost.eu failure without blocking the other providers
+        env:
+          STATICHOST_API_KEY: ${{ secrets.STATICHOST_API_KEY }}
+        run: "& './.github/scripts/Deploy statichost.eu.ps1'"
+
+      - name: Deploy to Netlify
+        id: deploy-netlify
+        background: true
+        if: github.ref_name == 'main' # Only mirror the production branch to Netlify
+        continue-on-error: true # Record a Netlify failure without blocking the final result check
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }} # Select the existing Netlify project
+        run: "& './.github/scripts/Deploy Netlify.ps1'"
+
+      - name: Deploy to Cloudflare Pages
+        id: deploy-cloudflare
+        background: true
+        continue-on-error: true # Allow the other deployment providers to run even if Cloudflare fails
+        run: pnpm wrangler pages deploy apps/main/dist --project-name=cs-first-aid --branch=${{ github.ref_name }} --commit-hash=${{ github.sha }} # Upload the prebuilt site directly to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }} # Authenticate Wrangler in CI
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }} # Select the Cloudflare account
+
+      - name: Build for GitHub Pages
+        id: build-github-pages
+        background: true
+        continue-on-error: true # Keep the other deployment providers independent from a Pages-specific build failure
+        run: "& './.github/scripts/Build GitHub Pages.ps1'"
+
       - name: Prepare Vercel build output
         id: prepare-vercel
         continue-on-error: true # Allow the other deployment providers to run if Vercel artifact preparation fails
         run: "& './.github/scripts/Prepare Vercel output.ps1'"
 
+      - name: Deploy to Vercel Production
+        id: deploy-vercel-production
+        background: true
+        if: github.ref_name == 'main' && steps.prepare-vercel.outcome == 'success'
+        continue-on-error: true # Record a Vercel failure without blocking the other deployment providers
+        run: pnpm dlx --allow-build=esbuild vercel@59.5.0 deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+
       - name: Deploy to Vercel Preview
         id: deploy-vercel-preview
-        if: github.ref_name == 'dev'
+        background: true
+        if: github.ref_name == 'dev' && steps.prepare-vercel.outcome == 'success'
         continue-on-error: true # Record a Vercel failure without blocking the other deployment providers
         env:
           Vercel_token: ${{ secrets.VERCEL_TOKEN }}
         run: "& './.github/scripts/Deploy Vercel preview.ps1'"
+
+      - name: Wait for GitHub Pages build
+        wait: build-github-pages
+
+      - name: Deploy to GitHub Pages
+        id: deploy-github-pages
+        background: true
+        if: steps.build-github-pages.outcome == 'success'
+        continue-on-error: true # Record a Pages failure without blocking the final result check
+        env:
+          GitHub_Pages_token: ${{ secrets.GH_PAGES_TOKEN }}
+        run: "& './.github/scripts/Deploy GitHub Pages.ps1'"
+
+      - name: Wait for Vercel Preview
+        wait: deploy-vercel-preview
 
       - name: Alias Vercel Preview
         id: alias-vercel-preview
@@ -101,49 +160,8 @@ jobs:
           Vercel_deployment_URL: ${{ steps.deploy-vercel-preview.outputs.url }}
         run: "& './.github/scripts/Alias Vercel preview.ps1'"
 
-      - name: Deploy to Vercel Production
-        id: deploy-vercel-production
-        if: github.ref_name == 'main'
-        continue-on-error: true # Record a Vercel failure without blocking the other deployment providers
-        run: pnpm dlx --allow-build=esbuild vercel@59.5.0 deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
-
-      - name: Deploy to Cloudflare Pages
-        id: deploy-cloudflare
-        continue-on-error: true # Allow the other deployment providers to run even if Cloudflare fails
-        run: pnpm wrangler pages deploy apps/main/dist --project-name=cs-first-aid --branch=${{ github.ref_name }} --commit-hash=${{ github.sha }} # Upload the prebuilt site directly to Cloudflare Pages
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }} # Authenticate Wrangler in CI
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }} # Select the Cloudflare account
-
-      - name: Deploy to Netlify
-        id: deploy-netlify
-        if: github.ref_name == 'main' # Only mirror the production branch to Netlify
-        continue-on-error: true # Record a Netlify failure without blocking the final result check
-        env:
-          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }} # Select the existing Netlify project
-        run: "& './.github/scripts/Deploy Netlify.ps1'"
-
-      - name: Deploy to statichost.eu
-        id: deploy-statichost
-        if: github.ref_name == 'main' # The Hobby plan provides one production site and no staging site
-        continue-on-error: true # Record a statichost.eu failure without blocking the other providers
-        env:
-          STATICHOST_API_KEY: ${{ secrets.STATICHOST_API_KEY }}
-        run: "& './.github/scripts/Deploy statichost.eu.ps1'"
-
-      - name: Build for GitHub Pages
-        id: build-github-pages
-        continue-on-error: true # Keep the other deployment providers independent from a Pages-specific build failure
-        run: "& './.github/scripts/Build GitHub Pages.ps1'"
-
-      - name: Deploy to GitHub Pages
-        id: deploy-github-pages
-        if: steps.build-github-pages.outcome == 'success'
-        continue-on-error: true # Record a Pages failure without blocking the final result check
-        env:
-          GitHub_Pages_token: ${{ secrets.GH_PAGES_TOKEN }}
-        run: "& './.github/scripts/Deploy GitHub Pages.ps1'"
+      - name: Wait for all deployments
+        wait-all:
 
       - name: Check deployment results
         if: always() && steps.deploy-cloudflare.outcome != 'skipped' # Run only if deployment was actually reached
