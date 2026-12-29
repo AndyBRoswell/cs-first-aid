@@ -40,6 +40,9 @@ finally {
 
 if ([string]::IsNullOrWhiteSpace($deploy.id)) { throw 'Netlify did not return a deployment ID.' }
 $deploy_id = [uri]::EscapeDataString($deploy.id)
+
+# Poll until Netlify reports 'ready', which means the deploy is live.
+# https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#poll-for-deploy-state
 $deadline = [DateTime]::UtcNow.AddMinutes(5)
 while ($deploy.state -ne 'ready') {
   if ($deploy.state -in 'error', 'rejected', 'canceled', 'failed') {
