@@ -8,17 +8,24 @@
 #>
 
 # Run locally for initial setup or key rotation. Normal site deployments never run this script.
+# Wrangler requires index.mjs alongside wrangler.jsonc.
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $PSNativeCommandUseErrorActionPreference = $true
 
+# Use the same Netlify site and Cloudflare account as the website deployment workflow.
 $repo = 'AndyBRoswell/cs-first-aid'
 $site = gh variable get NETLIFY_SITE_ID --repo $repo --json value --jq .value
 $account = gh variable get CLOUDFLARE_ACCOUNT_ID --repo $repo --json value --jq .value
 if (-not $site -or -not $account) { throw 'Set NETLIFY_SITE_ID and CLOUDFLARE_ACCOUNT_ID in GitHub first.' }
 
+# Set this same secret on both notifications in Netlify. The Worker uses it to verify
+# the JSON Web Signature (JWS) on each POST to /webhook.
+# https://docs.netlify.com/deploy/deploy-notifications/#payload-signature
 $secret = Read-Host -MaskInput 'Paste the random JWS secret for both Netlify deploy notifications'
 if ($secret.Trim().Length -lt 32) { throw 'Use a random JWS secret of at least 32 characters.' }
+
+# Each run rotates the separate bearer token that GitHub Actions uses for GET /wait.
 $token = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
 
 $temp = [IO.Directory]::CreateTempSubdirectory('netlify-relay-')
@@ -30,16 +37,21 @@ Push-Location -LiteralPath (Join-Path $PSScriptRoot '../../..')
 try {
   $env:CLOUDFLARE_ACCOUNT_ID = $account
   $env:WRANGLER_OUTPUT_FILE_PATH = $output
+
+  # Keep both secrets out of Wrangler's command line. The finally block removes the plaintext file.
   @{ NETLIFY_WEBHOOK_SECRET = $secret; NETLIFY_WAIT_TOKEN = $token } |
     ConvertTo-Json | Set-Content -LiteralPath $keys -Encoding utf8NoBOM
   pnpm exec wrangler deploy --config (Join-Path $PSScriptRoot 'wrangler.jsonc') `
     --var "NETLIFY_SITE_ID:$site" --secrets-file $keys
 
+  # Read the deployment URL from Wrangler's JSON Lines output. Check the hostname
+  # before telling GitHub Actions where to send its bearer token.
   $deployment = Get-Content -LiteralPath $output | ConvertFrom-Json |
     Where-Object { $_.type -eq 'deploy' } | Select-Object -Last 1
   $url = $deployment.targets | Where-Object { $_ -match '^https://cs-first-aid-netlify-relay\.[a-z0-9-]+\.workers\.dev$' } | Select-Object -First 1
   if (-not $url) { throw 'Wrangler did not return the expected workers.dev URL.' }
 
+  # Pass the token to gh over stdin. Actions appends /wait to the base URL, while Netlify needs /webhook.
   $token | gh secret set NETLIFY_WAIT_TOKEN --repo $repo
   gh variable set NETLIFY_RELAY_URL --repo $repo --body $url
   Write-Host "Set both Deploy succeeded and Deploy failed notifications to $url/webhook in Netlify."
