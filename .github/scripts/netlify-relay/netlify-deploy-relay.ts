@@ -9,7 +9,8 @@ const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 
 const valid_id = (id: unknown): id is string => typeof id === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(id)
-const respond = (status: number) => new Response(null, { status })
+const error_response = (status: number, message: string) =>
+  new Response(message, { status, headers: { 'Cache-Control': 'no-store' } })
 const from_base64_url = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
 const parse = (bytes: Uint8Array) => JSON.parse(decoder.decode(bytes))
 
@@ -44,18 +45,20 @@ export default {
     const url = new URL(request.url)
     const missing = required_env_vars.filter(name => !env[name])
     if (missing.length) {
-      return new Response(`Netlify relay unavailable. Set ${missing.join(', ')} in the Worker configuration.`, { status: 503 })
+      return error_response(503, `Netlify relay unavailable. Set ${missing.join(', ')} in the Worker configuration.`)
     }
 
     // Netlify sends a signed POST with the deploy ID and final state when a deploy succeeds or fails.
     // publish() stores the state in the Durable Object for that ID and resolves pending wait() calls.
     if (request.method === 'POST' && url.pathname === '/webhook') {
       const deploy = await verified_deploy(request, env.NETLIFY_WEBHOOK_SECRET).catch(() => null)
-      if (deploy?.site_id !== env.NETLIFY_SITE_ID) return respond(403)
+      if (!deploy) return error_response(403, 'Netlify webhook verification failed. Check the X-Webhook-Signature header and the request body.')
+      if (deploy.site_id !== env.NETLIFY_SITE_ID) return error_response(403, 'Webhook site ID does not match NETLIFY_SITE_ID.')
+      if (!valid_id(deploy.id)) return error_response(400, 'Missing or invalid deploy ID in the webhook.')
       const state = final_states.find(value => value === deploy.state)
-      if (!valid_id(deploy.id) || !state) return respond(400)
+      if (!state) return error_response(400, `Missing or invalid deploy state. Expected one of ${final_states.join(', ')}.`)
       await env.DEPLOYS.getByName(deploy.id).publish(state)
-      return respond(204)
+      return new Response(null, { status: 204 })
     }
 
     // If the ZIP upload returns a deploy ID but no final state, GitHub Actions sends one GET for that ID.
@@ -65,16 +68,16 @@ export default {
       const received = encoder.encode(request.headers.get('Authorization') ?? '')
       const expected = encoder.encode('Bearer ' + env.NETLIFY_WAIT_TOKEN)
       if (received.length !== expected.length || !crypto.subtle.timingSafeEqual(received, expected)) {
-        return respond(401)
+        return error_response(401, 'Missing or invalid bearer token. Check NETLIFY_WAIT_TOKEN.')
       }
       const id = url.searchParams.get('id')
-      if (!valid_id(id)) return respond(400)
+      if (!valid_id(id)) return error_response(400, 'The id query parameter must contain a valid deploy ID.')
       const state = await env.DEPLOYS.getByName(id).wait()
-      if (!state) return respond(504)
+      if (!state) return error_response(504, 'Timed out waiting for a verified Netlify webhook.')
       return Response.json({ id, state }, { headers: { 'Cache-Control': 'no-store' } })
     }
 
-    return respond(404)
+    return error_response(404, 'Unknown relay request. Use GET /wait or POST /webhook.')
   },
 } satisfies ExportedHandler<Env & { NETLIFY_SITE_ID: string }>
 

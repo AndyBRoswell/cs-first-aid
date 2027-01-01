@@ -67,11 +67,16 @@ if ($deploy.state -notin $final_states) {
     if ($_.Exception -is [Microsoft.PowerShell.Commands.HttpResponseException]) {
       $status = [int]$_.Exception.Response.StatusCode
       $warning += " The relay returned HTTP $status."
-      # Only include the Worker's missing-settings message in the public Actions log.
+      # Only forward known GET /wait errors to the public log. A proxy may return its own error page.
       $detail = $_.ErrorDetails?.Message
-      if ($status -eq 503 -and $detail -cmatch '\ANetlify relay unavailable\. Set [A-Z0-9_, ]+ in the Worker configuration\.\z') {
-        $warning += " $detail"
+      $known_error = switch ($status) {
+        400 { $detail -ceq 'The id query parameter must contain a valid deploy ID.' }
+        401 { $detail -ceq 'Missing or invalid bearer token. Check NETLIFY_WAIT_TOKEN.' }
+        404 { $detail -ceq 'Unknown relay request. Use GET /wait or POST /webhook.' }
+        503 { $detail -cmatch '\ANetlify relay unavailable\. Set [A-Z0-9_, ]+ in the Worker configuration\.\z' }
+        504 { $detail -ceq 'Timed out waiting for a verified Netlify webhook.' }
       }
+      if ($known_error) { $warning += " $detail" }
     }
     Write-Host "::warning::$warning Will check Netlify once after the other deployments."
     "deploy_id_to_verify=$deploy_id" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
