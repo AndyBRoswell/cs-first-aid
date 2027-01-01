@@ -4,11 +4,13 @@ const final_states = ['ready', 'error', 'failed', 'rejected', 'canceled'] as con
 type State = typeof final_states[number]
 type Deploy = { site_id: unknown, id: unknown, state: unknown }
 
+const encoder = new TextEncoder()
+const decoder = new TextDecoder()
+
 const valid_id = (id: unknown): id is string => typeof id === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(id)
 const respond = (status: number) => new Response(null, { status })
-const encode = (text: string) => new TextEncoder().encode(text)
 const from_base64_url = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
-const parse = (bytes: Uint8Array) => JSON.parse(new TextDecoder().decode(bytes))
+const parse = (bytes: Uint8Array) => JSON.parse(decoder.decode(bytes))
 
 // Netlify signs a JWS containing the hash of the original request bytes.
 // https://docs.netlify.com/deploy/deploy-notifications/#payload-signature
@@ -17,8 +19,8 @@ async function verified_deploy(request: Request, secret: string): Promise<Deploy
   if (parts?.length !== 3 || parts.some(part => !/^[\w-]+$/.test(part))) return null
   const [header, payload, signature] = parts
   if (parse(from_base64_url(header)).alg !== 'HS256') return null
-  const key = await crypto.subtle.importKey('raw', encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify'])
-  if (!await crypto.subtle.verify('HMAC', key, from_base64_url(signature), encode(header + '.' + payload))) return null
+  const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify'])
+  if (!await crypto.subtle.verify('HMAC', key, from_base64_url(signature), encoder.encode(header + '.' + payload))) return null
 
   const claims = parse(from_base64_url(payload))
   if (claims.iss !== 'netlify') return null
@@ -44,8 +46,8 @@ export default {
     }
 
     if (request.method === 'GET' && url.pathname === '/wait') {
-      const received = encode(request.headers.get('Authorization') ?? '')
-      const expected = encode('Bearer ' + env.NETLIFY_WAIT_TOKEN)
+      const received = encoder.encode(request.headers.get('Authorization') ?? '')
+      const expected = encoder.encode('Bearer ' + env.NETLIFY_WAIT_TOKEN)
       if (received.length !== expected.length || !crypto.subtle.timingSafeEqual(received, expected)) {
         return respond(401)
       }
