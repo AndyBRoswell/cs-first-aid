@@ -8,7 +8,7 @@
 #>
 
 # Run locally for initial setup or key rotation. Normal site deployments never run this script.
-# Wrangler requires index.mjs alongside wrangler.jsonc.
+# Supply the Worker entry point at the path specified by "main" in wrangler.jsonc.
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $PSNativeCommandUseErrorActionPreference = $true

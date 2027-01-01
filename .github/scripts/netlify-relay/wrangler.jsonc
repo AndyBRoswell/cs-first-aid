@@ -1,7 +1,7 @@
 {
   "$schema": "../../../node_modules/wrangler/config-schema.json",
   "name": "cs-first-aid-netlify-relay",
-  "main": "index.mjs",
+  "main": "netlify-deploy-relay.mjs",
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
   "preview_urls": false,
