@@ -64,7 +64,7 @@ if ($deploy.state -notin $final_states) {
   catch {
     if ([string]::IsNullOrWhiteSpace($env:GITHUB_OUTPUT)) { throw }
     Write-Host "::warning::No verified webhook for Netlify deploy $deploy_id. Will check Netlify once after the other deployments."
-    "unconfirmed_id=$deploy_id" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
+    "deploy_id_to_verify=$deploy_id" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
     return
   }
 }

@@ -167,11 +167,11 @@ jobs:
 
       - name: Check Netlify once if the webhook was unavailable
         id: verify-netlify
-        if: github.ref_name == 'main' && steps.deploy-netlify.outputs.unconfirmed_id != ''
+        if: github.ref_name == 'main' && steps.deploy-netlify.outputs.deploy_id_to_verify != ''
         continue-on-error: true
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_DEPLOY_ID: ${{ steps.deploy-netlify.outputs.unconfirmed_id }}
+          NETLIFY_DEPLOY_ID: ${{ steps.deploy-netlify.outputs.deploy_id_to_verify }}
         run: "& './.github/scripts/Check Netlify deployment.ps1'"
 
       - name: Check deployment results
@@ -182,7 +182,7 @@ jobs:
           alias_Vercel_preview_outcome: ${{ steps.alias-vercel-preview.outcome }}
           deploy_Vercel_production_outcome: ${{ steps.deploy-vercel-production.outcome }}
           deploy_Cloudflare_outcome: ${{ steps.deploy-cloudflare.outcome }}
-          deploy_Netlify_outcome: ${{ steps.deploy-netlify.outputs.unconfirmed_id && steps.verify-netlify.outcome || steps.deploy-netlify.outcome }}
+          deploy_Netlify_outcome: ${{ steps.deploy-netlify.outputs.deploy_id_to_verify && steps.verify-netlify.outcome || steps.deploy-netlify.outcome }}
           deploy_statichost_outcome: ${{ steps.deploy-statichost.outcome }}
           build_GitHub_Pages_outcome: ${{ steps.build-github-pages.outcome }}
           deploy_GitHub_Pages_outcome: ${{ steps.deploy-github-pages.outcome }}
