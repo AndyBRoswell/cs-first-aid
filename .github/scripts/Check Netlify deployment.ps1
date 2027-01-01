@@ -11,7 +11,8 @@ Set-StrictMode -Version Latest
 
 & (Join-Path $PSScriptRoot 'Require environment variables.ps1') -Name 'NETLIFY_AUTH_TOKEN', 'NETLIFY_DEPLOY_ID'
 
-# A missing webhook must not turn an accepted upload into a successful deployment.
+# GitHub Actions uploads the built site from apps/main/dist to Netlify as netlify.zip.
+# Netlify can still fail to publish the site. If the webhook is unavailable, check the deployment status once via the API.
 # https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#poll-for-deploy-state
 $id = $env:NETLIFY_DEPLOY_ID
 $deploy = Invoke-RestMethod -Method Get -Uri "https://api.netlify.com/api/v1/deploys/$([uri]::EscapeDataString($id))" `
