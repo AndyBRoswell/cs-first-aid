@@ -1,0 +1,11 @@
+{
+  "lsp": {
+    "vtsls": {
+      "settings": {
+        "typescript": {
+          "tsdk": "apps/main/node_modules/typescript/lib"
+        }
+      }
+    }
+  }
+}
