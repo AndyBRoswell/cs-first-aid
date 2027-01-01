@@ -1,26 +1,26 @@
 import { DurableObject } from 'cloudflare:workers'
 
-const finalStates = ['ready', 'error', 'failed', 'rejected', 'canceled'] as const
-type State = typeof finalStates[number]
+const final_states = ['ready', 'error', 'failed', 'rejected', 'canceled'] as const
+type State = typeof final_states[number]
 type Deploy = { site_id: unknown, id: unknown, state: unknown }
 
-const validId = (id: unknown): id is string => typeof id === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(id)
+const valid_id = (id: unknown): id is string => typeof id === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(id)
 const respond = (status: number) => new Response(null, { status })
 const encode = (text: string) => new TextEncoder().encode(text)
-const fromBase64Url = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
+const from_base64_url = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
 const parse = (bytes: Uint8Array) => JSON.parse(new TextDecoder().decode(bytes))
 
 // Netlify signs a JWS containing the hash of the original request bytes.
 // https://docs.netlify.com/deploy/deploy-notifications/#payload-signature
-async function verifiedDeploy(request: Request, secret: string): Promise<Deploy | null> {
+async function verified_deploy(request: Request, secret: string): Promise<Deploy | null> {
   const parts = request.headers.get('X-Webhook-Signature')?.split('.')
   if (parts?.length !== 3 || parts.some(part => !/^[\w-]+$/.test(part))) return null
   const [header, payload, signature] = parts
-  if (parse(fromBase64Url(header)).alg !== 'HS256') return null
+  if (parse(from_base64_url(header)).alg !== 'HS256') return null
   const key = await crypto.subtle.importKey('raw', encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify'])
-  if (!await crypto.subtle.verify('HMAC', key, fromBase64Url(signature), encode(header + '.' + payload))) return null
+  if (!await crypto.subtle.verify('HMAC', key, from_base64_url(signature), encode(header + '.' + payload))) return null
 
-  const claims = parse(fromBase64Url(payload))
+  const claims = parse(from_base64_url(payload))
   if (claims.iss !== 'netlify') return null
   const body = await request.bytes()
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', body))
@@ -35,10 +35,10 @@ export default {
     }
 
     if (request.method === 'POST' && url.pathname === '/webhook') {
-      const deploy = await verifiedDeploy(request, env.NETLIFY_WEBHOOK_SECRET).catch(() => null)
+      const deploy = await verified_deploy(request, env.NETLIFY_WEBHOOK_SECRET).catch(() => null)
       if (deploy?.site_id !== env.NETLIFY_SITE_ID) return respond(403)
-      const state = finalStates.find(value => value === deploy.state)
-      if (!validId(deploy.id) || !state) return respond(400)
+      const state = final_states.find(value => value === deploy.state)
+      if (!valid_id(deploy.id) || !state) return respond(400)
       await env.DEPLOYS.getByName(deploy.id).publish(state)
       return respond(204)
     }
@@ -50,7 +50,7 @@ export default {
         return respond(401)
       }
       const id = url.searchParams.get('id')
-      if (!validId(id)) return respond(400)
+      if (!valid_id(id)) return respond(400)
       const state = await env.DEPLOYS.getByName(id).wait()
       if (!state) return respond(504)
       return Response.json({ id, state }, { headers: { 'Cache-Control': 'no-store' } })
