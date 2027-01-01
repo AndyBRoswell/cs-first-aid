@@ -28,21 +28,23 @@ if ($secret.Trim().Length -lt 32) { throw 'Use a random JWS secret of at least 3
 # Each run rotates the separate bearer token that GitHub Actions uses for GET /wait.
 $token = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
 
+# Wrangler 4.177.0 has no --json flag for deploy. Redirecting stdout would just save the human-readable log.
+# WRANGLER_OUTPUT_FILE_PATH gives us a separate JSON Lines file with the Worker URL in the deploy record's targets.
+# https://developers.cloudflare.com/workers/wrangler/system-environment-variables/
 $temp = [IO.Directory]::CreateTempSubdirectory('netlify-relay-')
-$keys = Join-Path $temp.FullName 'secrets.json'
 $output = Join-Path $temp.FullName 'wrangler.jsonl'
-$previous_account = $env:CLOUDFLARE_ACCOUNT_ID
-$previous_output = $env:WRANGLER_OUTPUT_FILE_PATH
 Push-Location -LiteralPath (Join-Path $PSScriptRoot '../../..')
 try {
   $env:CLOUDFLARE_ACCOUNT_ID = $account
   $env:WRANGLER_OUTPUT_FILE_PATH = $output
 
-  # Keep both secrets out of Wrangler's command line. The finally block removes the plaintext file.
-  @{ NETLIFY_WEBHOOK_SECRET = $secret; NETLIFY_WAIT_TOKEN = $token } |
-    ConvertTo-Json | Set-Content -LiteralPath $keys -Encoding utf8NoBOM
+  # Wrangler 4.177.0 requires a path for deploy --secrets-file. It treats "-" as a filename and has no stdin mode for this flag.
+  # To deploy code and secrets together, we let process environment variables override the blank values in secrets.env.
+  # https://developers.cloudflare.com/workers/configuration/secrets/#upload-secrets-alongside-code
+  $env:NETLIFY_WEBHOOK_SECRET = $secret
+  $env:NETLIFY_WAIT_TOKEN = $token
   pnpm exec wrangler deploy --config (Join-Path $PSScriptRoot 'wrangler.jsonc') `
-    --var "NETLIFY_SITE_ID:$site" --secrets-file $keys
+    --var "NETLIFY_SITE_ID:$site" --secrets-file (Join-Path $PSScriptRoot 'secrets.env')
 
   # Read the deployment URL from Wrangler's JSON Lines output. Check the hostname
   # before telling GitHub Actions where to send its bearer token.
@@ -50,17 +52,19 @@ try {
     Where-Object { $_.type -eq 'deploy' } | Select-Object -Last 1
   $url = $deployment.targets | Where-Object { $_ -match '^https://cs-first-aid-netlify-relay\.[a-z0-9-]+\.workers\.dev$' } | Select-Object -First 1
   if (-not $url) { throw 'Wrangler did not return the expected workers.dev URL.' }
-
-  # Pass the token to gh over stdin. Actions appends /wait to the base URL, while Netlify needs /webhook.
-  $token | gh secret set NETLIFY_WAIT_TOKEN --repo $repo
-  gh variable set NETLIFY_RELAY_URL --repo $repo --body $url
-  Write-Host "Set both Deploy succeeded and Deploy failed notifications to $url/webhook in Netlify."
 }
 finally {
+  # Clear Wrangler's environment variables before launching gh.
+  $env:NETLIFY_WEBHOOK_SECRET = $null
+  $env:NETLIFY_WAIT_TOKEN = $null
+  $env:CLOUDFLARE_ACCOUNT_ID = $null
+  $env:WRANGLER_OUTPUT_FILE_PATH = $null
   Pop-Location
-  $env:CLOUDFLARE_ACCOUNT_ID = $previous_account
-  $env:WRANGLER_OUTPUT_FILE_PATH = $previous_output
-  [IO.File]::Delete($keys)
   [IO.File]::Delete($output)
   $temp.Delete()
 }
+
+# Pass the token to gh over stdin. Actions appends /wait to the base URL, while Netlify needs /webhook.
+$token | gh secret set NETLIFY_WAIT_TOKEN --repo $repo
+gh variable set NETLIFY_RELAY_URL --repo $repo --body $url
+Write-Host "Set both Deploy succeeded and Deploy failed notifications to $url/webhook in Netlify."
