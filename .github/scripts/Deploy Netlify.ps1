@@ -63,7 +63,17 @@ if ($deploy.state -notin $final_states) {
   }
   catch {
     if ([string]::IsNullOrWhiteSpace($env:GITHUB_OUTPUT)) { throw }
-    Write-Host "::warning::No verified webhook for Netlify deploy $deploy_id. Will check Netlify once after the other deployments."
+    $warning = "No verified webhook for Netlify deploy $deploy_id."
+    if ($_.Exception -is [Microsoft.PowerShell.Commands.HttpResponseException]) {
+      $status = [int]$_.Exception.Response.StatusCode
+      $warning += " The relay returned HTTP $status."
+      # Only include the Worker's missing-settings message in the public Actions log.
+      $detail = $_.ErrorDetails?.Message
+      if ($status -eq 503 -and $detail -cmatch '\ANetlify relay unavailable\. Set [A-Z0-9_, ]+ in the Worker configuration\.\z') {
+        $warning += " $detail"
+      }
+    }
+    Write-Host "::warning::$warning Will check Netlify once after the other deployments."
     "deploy_id_to_verify=$deploy_id" | Add-Content -LiteralPath $env:GITHUB_OUTPUT
     return
   }
