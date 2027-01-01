@@ -19,10 +19,13 @@ $site = gh variable get NETLIFY_SITE_ID --repo $repo --json value --jq .value
 $account = gh variable get CLOUDFLARE_ACCOUNT_ID --repo $repo --json value --jq .value
 if (-not $site -or -not $account) { throw 'Set NETLIFY_SITE_ID and CLOUDFLARE_ACCOUNT_ID in GitHub first.' }
 
-# Set this same secret on both notifications in Netlify. The Worker uses it to verify
+# Netlify needs two HTTP POST notifications for this relay, one for "Deploy succeeded" and one for "Deploy failed".
+# Netlify signs both notifications with the same symmetric key using HS256 (HMAC-SHA256).
+# The Worker uses it to verify
 # the JSON Web Signature (JWS) on each POST to /webhook.
+# This lets the Worker check that the notification came from Netlify. Keep the key private because anyone with it can sign notifications.
 # https://docs.netlify.com/deploy/deploy-notifications/#payload-signature
-$secret = Read-Host -MaskInput 'Paste the random JWS secret for both Netlify deploy notifications'
+$secret = Read-Host -MaskInput 'Paste one JWS secret (32+ random characters) for the Netlify webhooks "Deploy succeeded" and "Deploy failed"'
 if ($secret.Trim().Length -lt 32) { throw 'Use a random JWS secret of at least 32 characters.' }
 
 # Each run rotates the separate bearer token that GitHub Actions uses for GET /wait.
@@ -67,4 +70,6 @@ finally {
 # Pass the token to gh over stdin. Actions appends /wait to the base URL, while Netlify needs /webhook.
 $token | gh secret set NETLIFY_WAIT_TOKEN --repo $repo
 gh variable set NETLIFY_RELAY_URL --repo $repo --body $url
-Write-Host "Set both Deploy succeeded and Deploy failed notifications to $url/webhook in Netlify."
+Write-Host 'In Netlify, open Project configuration > Notifications > Deploy notifications.'
+Write-Host 'Configure one HTTP POST request for "Deploy succeeded" and another for "Deploy failed".'
+Write-Host "Use $url/webhook and the JWS secret you entered here for both requests."
