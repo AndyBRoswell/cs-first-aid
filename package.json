@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "typecheck": "pnpm -r run typecheck",
+    "typecheck:relay": "pnpm --filter @cs-first-aid/main.netlify-relay run typecheck",
     "dev": "pnpm --filter @cs-first-aid/main dev",
     "build": "pnpm -r run build",
     "test": "pnpm -r run test",

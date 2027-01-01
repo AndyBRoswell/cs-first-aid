@@ -1,0 +1,8 @@
+{
+  "name": "@cs-first-aid/main.netlify-relay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "wrangler types .wrangler/worker-configuration.d.ts && tsc"
+  }
+}

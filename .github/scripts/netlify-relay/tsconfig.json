@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2025",
+    "lib": ["ESNext"],
+    "module": "Preserve",
+    "types": ["./.wrangler/worker-configuration.d.ts"],
+    "strict": true,
+    "noEmit": true
+  }
+}
