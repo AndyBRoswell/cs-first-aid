@@ -2,7 +2,7 @@ import { DurableObject } from 'cloudflare:workers'
 
 const final_states = ['ready', 'error', 'failed', 'rejected', 'canceled'] as const
 type State = typeof final_states[number]
-type Deploy = { site_id: unknown, id: unknown, state: unknown }
+type Deploy = { site_id?: string, id?: string, state?: string }
 
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
