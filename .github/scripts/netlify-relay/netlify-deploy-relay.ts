@@ -13,18 +13,27 @@ const respond = (status: number) => new Response(null, { status })
 const from_base64_url = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
 const parse = (bytes: Uint8Array) => JSON.parse(decoder.decode(bytes))
 
-// Netlify signs a JWS containing the hash of the original request bytes.
+// Verify Netlify's JSON Web Signature (JWS) before accepting the deploy notification.
 // https://docs.netlify.com/deploy/deploy-notifications/#payload-signature
 async function verified_deploy(request: Request, secret: string): Promise<Deploy | null> {
+  // The three Base64URL segments are the JWS header, payload and signature.
+  // The payload contains the issuer and a SHA-256 hash of the deploy JSON in the HTTP body.
   const parts = request.headers.get('X-Webhook-Signature')?.split('.')
   if (parts?.length !== 3 || parts.some(part => !/^[\w-]+$/.test(part))) return null
   const [header, payload, signature] = parts
+
+  // Netlify and the Worker share the secret used for HS256 (HMAC-SHA-256).
+  // Verify the original encoded header and payload, including the dot between them.
   if (parse(from_base64_url(header)).alg !== 'HS256') return null
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify'])
   if (!await crypto.subtle.verify('HMAC', key, from_base64_url(signature), encoder.encode(header + '.' + payload))) return null
 
+  // Check the signed claims only after verifying the signature.
   const claims = parse(from_base64_url(payload))
   if (claims.iss !== 'netlify') return null
+
+  // Hash the original body bytes before parsing the deploy JSON. Even a change
+  // in whitespace during JSON serialization would produce a different hash.
   const body = await request.bytes()
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', body))
   return hash.toHex() === claims.sha256 ? parse(body) : null
