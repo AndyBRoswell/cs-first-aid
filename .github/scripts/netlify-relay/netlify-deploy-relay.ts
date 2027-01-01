@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers'
 
+const required_env_vars = ['NETLIFY_SITE_ID', 'NETLIFY_WEBHOOK_SECRET', 'NETLIFY_WAIT_TOKEN'] as const
 const final_states = ['ready', 'error', 'failed', 'rejected', 'canceled'] as const
 type State = typeof final_states[number]
 type Deploy = { site_id?: string, id?: string, state?: string }
@@ -32,10 +33,13 @@ async function verified_deploy(request: Request, secret: string): Promise<Deploy
 export default {
   async fetch(request, env) {
     const url = new URL(request.url)
-    if (!env.NETLIFY_SITE_ID || !env.NETLIFY_WEBHOOK_SECRET || !env.NETLIFY_WAIT_TOKEN) {
-      return new Response('Relay not configured', { status: 503 })
+    const missing = required_env_vars.filter(name => !env[name])
+    if (missing.length) {
+      return new Response(`Netlify relay unavailable. Set ${missing.join(', ')} in the Worker configuration.`, { status: 503 })
     }
 
+    // Netlify sends a signed POST with the deploy ID and final state when a deploy succeeds or fails.
+    // publish() stores the state in the Durable Object for that ID and resolves pending wait() calls.
     if (request.method === 'POST' && url.pathname === '/webhook') {
       const deploy = await verified_deploy(request, env.NETLIFY_WEBHOOK_SECRET).catch(() => null)
       if (deploy?.site_id !== env.NETLIFY_SITE_ID) return respond(403)
@@ -45,6 +49,9 @@ export default {
       return respond(204)
     }
 
+    // If the ZIP upload returns a deploy ID but no final state, GitHub Actions sends one GET for that ID.
+    // If the webhook arrived first, wait() reads the saved state from the same Durable Object.
+    // Otherwise the GET stays open until the webhook arrives or the wait times out. No polling is needed.
     if (request.method === 'GET' && url.pathname === '/wait') {
       const received = encoder.encode(request.headers.get('Authorization') ?? '')
       const expected = encoder.encode('Bearer ' + env.NETLIFY_WAIT_TOKEN)
