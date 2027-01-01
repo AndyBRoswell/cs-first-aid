@@ -26,8 +26,7 @@ $request = @{
   OperationTimeoutSeconds = 120
 }
 
-# Upload the tested files with index.html at the ZIP root.
-# Netlify can return a deploy ID while it is still processing the ZIP.
+# Upload the tested files with index.html at the ZIP root. Netlify can return a deploy ID while it is still processing the ZIP.
 # https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/#zip-file-method
 $archive = Join-Path $env:RUNNER_TEMP 'netlify.zip'
 [IO.File]::Delete($archive)
@@ -43,8 +42,7 @@ if ($deploy.id -cnotmatch '\A[A-Za-z0-9_-]{1,128}\z') { throw 'Netlify did not r
 $deploy_id = $deploy.id
 $final_states = 'ready', 'error', 'rejected', 'canceled', 'failed'
 
-# The runner has no public callback URL. The Worker receives Netlify's signed POST
-# and answers this one outbound request, even if the notification arrived first.
+# The runner has no public callback URL. The Worker receives Netlify's signed POST and answers this one outbound request, even if the notification arrived first.
 # https://docs.netlify.com/deploy/deploy-notifications/#http-post-request
 if ($deploy.state -notin $final_states) {
   try {
