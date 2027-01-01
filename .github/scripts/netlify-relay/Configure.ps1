@@ -2,7 +2,7 @@
 <#
 .NOTES
   AI usage:
-    - model: GPT-6
+    - model: GPT-6.3 Astra persistent
       client: Codex CLI
       role: Software
 #>
@@ -21,8 +21,7 @@ if (-not $site -or -not $account) { throw 'Set NETLIFY_SITE_ID and CLOUDFLARE_AC
 
 # Netlify needs two HTTP POST notifications for this relay, one for "Deploy succeeded" and one for "Deploy failed".
 # Netlify signs both notifications with the same symmetric key using HS256 (HMAC-SHA256).
-# The Worker uses it to verify
-# the JSON Web Signature (JWS) on each POST to /webhook.
+# The Cloudflare Worker uses it to verify the JSON Web Signature (JWS) on each POST to /webhook.
 # This lets the Worker check that the notification came from Netlify. Keep the key private because anyone with it can sign notifications.
 # https://docs.netlify.com/deploy/deploy-notifications/#payload-signature
 $secret = Read-Host -MaskInput 'Paste one JWS secret (32+ random characters) for the Netlify webhooks "Deploy succeeded" and "Deploy failed"'
@@ -49,8 +48,7 @@ try {
   pnpm exec wrangler deploy --config (Join-Path $PSScriptRoot 'wrangler.jsonc') `
     --var "NETLIFY_SITE_ID:$site" --secrets-file (Join-Path $PSScriptRoot 'secrets.env')
 
-  # Read the deployment URL from Wrangler's JSON Lines output. Check the hostname
-  # before telling GitHub Actions where to send its bearer token.
+  # Read the Cloudflare worker deployment URL from Wrangler's JSON Lines output. Check the hostname before telling GitHub Actions where to send its bearer token.
   $deployment = Get-Content -LiteralPath $output | ConvertFrom-Json |
     Where-Object { $_.type -eq 'deploy' } | Select-Object -Last 1
   $url = $deployment.targets | Where-Object { $_ -match '^https://cs-first-aid-netlify-relay\.[a-z0-9-]+\.workers\.dev$' } | Select-Object -First 1

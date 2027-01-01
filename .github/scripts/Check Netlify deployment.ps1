@@ -1,7 +1,7 @@
 <#
 .NOTES
   AI usage:
-    - model: GPT-6
+    - model: GPT-6.3 Astra persistent
       client: Codex CLI
       role: Software
 #>
