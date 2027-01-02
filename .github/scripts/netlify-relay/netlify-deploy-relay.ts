@@ -79,8 +79,7 @@ export default {
       if (!valid_id(deploy.id)) return error_response(400, 'Missing or invalid deploy ID in the webhook.')
       const state = final_states.find(value => value === deploy.state)
       if (!state) {
-        const received = deploy.state === undefined ? '<missing>' : JSON.stringify(deploy.state)
-        return error_response(400, `Received deploy state ${received}. Expected one of ${final_states.join(', ')}.`)
+        return error_response(400, `Received deploy state ${JSON.stringify(deploy.state)}. Expected one of ${final_states.join(', ')}.`)
       }
       await env.DEPLOYS.getByName(deploy.id).publish(state)
       return new Response(null, { status: 204 })
