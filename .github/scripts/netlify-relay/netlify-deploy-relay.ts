@@ -48,11 +48,14 @@ export default {
     // publish() stores the state in the Durable Object for that ID and resolves pending wait() calls.
     if (request.method === 'POST' && url.pathname === '/webhook') {
       const deploy = await verified_deploy(request, env.NETLIFY_WEBHOOK_SECRET).catch(() => null)
-      if (!deploy) return error_response(403, 'Netlify webhook verification failed. Check the X-Webhook-Signature header and the request body.')
+      if (!deploy) return error_response(403, "Webhook verification failed. Check that the Netlify notification's JWS secret matches NETLIFY_WEBHOOK_SECRET on the Worker.")
       if (deploy.site_id !== env.NETLIFY_SITE_ID) return error_response(403, 'Webhook site ID does not match NETLIFY_SITE_ID.')
       if (!valid_id(deploy.id)) return error_response(400, 'Missing or invalid deploy ID in the webhook.')
       const state = final_states.find(value => value === deploy.state)
-      if (!state) return error_response(400, `Missing or invalid deploy state. Expected one of ${final_states.join(', ')}.`)
+      if (!state) {
+        const received = deploy.state === undefined ? '<missing>' : JSON.stringify(deploy.state)
+        return error_response(400, `Received deploy state ${received}. Expected one of ${final_states.join(', ')}.`)
+      }
       await env.DEPLOYS.getByName(deploy.id).publish(state)
       return new Response(null, { status: 204 })
     }
