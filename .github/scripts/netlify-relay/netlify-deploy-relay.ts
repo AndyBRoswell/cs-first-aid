@@ -15,13 +15,14 @@ const error_response = (status: number, message: string) => new Response(message
 const from_base64_url = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
 
 function parse_object(input: string | Uint8Array): Record<string, unknown> | null {
+  let value
   try {
     const bytes = typeof input === 'string' ? from_base64_url(input) : input
-    const value = JSON.parse(decoder.decode(bytes))
-    return value && typeof value === 'object' && !Array.isArray(value) ? value : null
+    value = JSON.parse(decoder.decode(bytes))
   } catch {
     return null
   }
+  return value && typeof value === 'object' && !Array.isArray(value) ? value : null
 }
 
 // Verify Netlify's JSON Web Signature (JWS) before accepting the deploy notification.
