@@ -17,7 +17,7 @@ const from_base64_url = (text: string) => Uint8Array.fromBase64(text, { alphabet
 
 // Netlify encodes the UTF-8 JSON of the JWS header and payload as Base64URL strings.
 // request.bytes() returns the webhook body's UTF-8 JSON bytes directly.
-function parse_object(input: string | Uint8Array): Record<string, unknown> | null {
+function parse_JSON_object(input: string | Uint8Array): Record<string, unknown> | null {
   let value
   try {
     const bytes = typeof input === 'string' ? from_base64_url(input) : input
@@ -45,7 +45,7 @@ async function verified_deploy(request: Request, secret: string): Promise<Deploy
 
   // Netlify and the Worker share the secret used for HS256 (HMAC-SHA-256).
   // Verify the original encoded header and payload, including the dot between them.
-  const metadata = parse_object(header)
+  const metadata = parse_JSON_object(header)
   if (!metadata) return error_response(403, 'The JWS header must decode to a JSON object.')
   if (metadata.alg !== 'HS256') return error_response(403, 'The JWS header must specify HS256 as the signing algorithm.')
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify'])
@@ -54,7 +54,7 @@ async function verified_deploy(request: Request, secret: string): Promise<Deploy
   }
 
   // Check the signed claims only after verifying the signature.
-  const claims = parse_object(payload)
+  const claims = parse_JSON_object(payload)
   if (!claims) return error_response(403, 'The JWS payload must decode to a JSON object.')
   if (claims.iss !== 'netlify') return error_response(403, 'The JWS issuer (iss) must be "netlify".')
   if (typeof claims.sha256 !== 'string') return error_response(403, 'The JWS payload must include the sha256 hash of the request body.')
@@ -63,7 +63,7 @@ async function verified_deploy(request: Request, secret: string): Promise<Deploy
   const body = await request.bytes()
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', body))
   if (hash.toHex() !== claims.sha256) return error_response(403, 'The request body does not match the SHA-256 hash in the JWS payload.')
-  return parse_object(body) ?? error_response(403, 'The webhook body must be a JSON object.')
+  return parse_JSON_object(body) ?? error_response(403, 'The webhook body must be a JSON object.')
 }
 
 export default {
