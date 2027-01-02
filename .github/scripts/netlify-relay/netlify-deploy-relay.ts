@@ -121,7 +121,7 @@ export class Deployment extends DurableObject { // Worker instances share 1 obje
     if (state) return state
 
     const timeout = Promise.withResolvers<null>() // Each wait times out independently.
-    const timer = setTimeout(() => timeout.resolve(null), 270_000) // Leave 30s before Deploy Netlify.ps1 times out.
+    const timer = setTimeout(() => timeout.resolve(null), 120_000) // Leave 30s before Deploy Netlify.ps1 times out.
     return Promise.race([this.#result.promise, timeout.promise]).finally(() => clearTimeout(timer))
   }
 

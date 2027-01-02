@@ -52,10 +52,10 @@ if ($deploy.state -notin $final_states) {
       throw 'Expected an HTTPS origin for NETLIFY_RELAY_URL.'
     }
 
-    # Keep the Netlify API token on api.netlify.com. The relay times out after 270 seconds.
+    # Keep the Netlify API token on api.netlify.com. The relay times out after 120 seconds.
     $result = Invoke-RestMethod -Method Get -Uri "$($relay.AbsoluteUri)wait?id=$deploy_id" `
       -Headers @{ Authorization = "Bearer $env:NETLIFY_WAIT_TOKEN" } -MaximumRedirection 0 `
-      -ConnectionTimeoutSeconds 300 -OperationTimeoutSeconds 300
+      -ConnectionTimeoutSeconds 150 -OperationTimeoutSeconds 150
     if ($result.id -cne $deploy_id -or $result.state -notin $final_states) {
       throw 'Unexpected Netlify relay response.'
     }
