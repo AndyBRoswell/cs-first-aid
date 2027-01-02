@@ -11,31 +11,51 @@ const decoder = new TextDecoder()
 const valid_id = (id: unknown): id is string => typeof id === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(id)
 const error_response = (status: number, message: string) => new Response(message, { status, headers: { 'Cache-Control': 'no-store' } })
 const from_base64_url = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
-const parse = (bytes: Uint8Array) => JSON.parse(decoder.decode(bytes))
+
+function parse_object(input: string | Uint8Array): Record<string, unknown> | null {
+  try {
+    const bytes = typeof input === 'string' ? from_base64_url(input) : input
+    const value = JSON.parse(decoder.decode(bytes))
+    return value && typeof value === 'object' && !Array.isArray(value) ? value : null
+  } catch {
+    return null
+  }
+}
 
 // Verify Netlify's JSON Web Signature (JWS) before accepting the deploy notification.
 // https://docs.netlify.com/deploy/deploy-notifications/#payload-signature
-async function verified_deploy(request: Request, secret: string): Promise<Deploy | null> {
+async function verified_deploy(request: Request, secret: string): Promise<Deploy | Response> {
   // The 3 Base64URL segments are the JWS header, payload and signature.
   // The payload contains the issuer and a SHA-256 hash of the deploy JSON in the HTTP body.
-  const parts = request.headers.get('X-Webhook-Signature')?.split('.')
-  if (parts?.length !== 3 || parts.some(part => !/^[\w-]+$/.test(part))) return null
+  const jws = request.headers.get('X-Webhook-Signature')
+  if (!jws) return error_response(403, 'Missing X-Webhook-Signature header. Set a JWS secret on the Netlify notification.')
+  const parts = jws.split('.')
+  if (parts.length !== 3 || parts.some(part => !/^[\w-]+$/.test(part) || part.length % 4 === 1)) {
+    return error_response(403, 'Malformed X-Webhook-Signature header. Expected three Base64URL segments separated by dots.')
+  }
   const [header, payload, signature] = parts
 
   // Netlify and the Worker share the secret used for HS256 (HMAC-SHA-256).
   // Verify the original encoded header and payload, including the dot between them.
-  if (parse(from_base64_url(header)).alg !== 'HS256') return null
+  const metadata = parse_object(header)
+  if (!metadata) return error_response(403, 'The JWS header must decode to a JSON object.')
+  if (metadata.alg !== 'HS256') return error_response(403, 'The JWS header must specify HS256 as the signing algorithm.')
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify'])
-  if (!await crypto.subtle.verify('HMAC', key, from_base64_url(signature), encoder.encode(header + '.' + payload))) return null
+  if (!await crypto.subtle.verify('HMAC', key, from_base64_url(signature), encoder.encode(header + '.' + payload))) {
+    return error_response(403, "Invalid JWS signature. Check that the Netlify notification's JWS secret matches NETLIFY_WEBHOOK_SECRET on the Worker.")
+  }
 
   // Check the signed claims only after verifying the signature.
-  const claims = parse(from_base64_url(payload))
-  if (claims.iss !== 'netlify') return null
+  const claims = parse_object(payload)
+  if (!claims) return error_response(403, 'The JWS payload must decode to a JSON object.')
+  if (claims.iss !== 'netlify') return error_response(403, 'The JWS issuer (iss) must be "netlify".')
+  if (typeof claims.sha256 !== 'string') return error_response(403, 'The JWS payload must include the sha256 hash of the request body.')
 
   // Hash the original body bytes before parsing the deploy JSON.
   const body = await request.bytes()
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', body))
-  return hash.toHex() === claims.sha256 ? parse(body) : null
+  if (hash.toHex() !== claims.sha256) return error_response(403, 'The request body does not match the SHA-256 hash in the JWS payload.')
+  return parse_object(body) ?? error_response(403, 'The webhook body must be a JSON object.')
 }
 
 export default {
@@ -47,8 +67,8 @@ export default {
     // Netlify sends a signed POST with the deploy ID and final state when a deploy succeeds or fails.
     // publish() stores the state in the Durable Object for that ID and resolves pending wait() calls.
     if (request.method === 'POST' && url.pathname === '/webhook') {
-      const deploy = await verified_deploy(request, env.NETLIFY_WEBHOOK_SECRET).catch(() => null)
-      if (!deploy) return error_response(403, "Webhook verification failed. Check that the Netlify notification's JWS secret matches NETLIFY_WEBHOOK_SECRET on the Worker.")
+      const deploy = await verified_deploy(request, env.NETLIFY_WEBHOOK_SECRET)
+      if (deploy instanceof Response) return deploy
       if (deploy.site_id !== env.NETLIFY_SITE_ID) return error_response(403, 'Webhook site ID does not match NETLIFY_SITE_ID.')
       if (!valid_id(deploy.id)) return error_response(400, 'Missing or invalid deploy ID in the webhook.')
       const state = final_states.find(value => value === deploy.state)
