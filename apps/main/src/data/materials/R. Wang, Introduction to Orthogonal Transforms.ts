@@ -18,7 +18,7 @@ export const entries = [
       accessed: { 'date-parts': [ [ 2026, 10, 6 ] ] },
       custom: {
         'subtitle': 'With Applications in Data Processing and Analysis',
-        subjects: [ 'Communications and Signal Processing', 'Engineering', 'Engineering Mathematics and Programming' ],
+        subject: [ 'Communications and Signal Processing', 'Engineering', 'Engineering Mathematics and Programming' ],
         URL: [
           {
             link: 'https://assets.cambridge.org/97805215/16884/toc/9780521516884_toc.pdf',

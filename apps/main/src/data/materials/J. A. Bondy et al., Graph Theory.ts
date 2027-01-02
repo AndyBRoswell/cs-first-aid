@@ -8,7 +8,7 @@ export const entries = [
     material: {
       type: 'book',
       title: 'Graph Theory',
-      author: [ { given: 'John. Adrian', family: 'Bondy' }, { given: 'Uppaluri Siva Ramachandra', family: 'Murty' }, ],
+      author: [ { given: 'John Adrian', family: 'Bondy' }, { given: 'Uppaluri Siva Ramachandra', family: 'Murty' }, ],
       issued: { 'date-parts': [ [ 2010, 10, 19 ], ], },
       "original-date": { "date-parts": [ [ 2008, 1, 10 ], ] },
       "original-publisher": 'Springer',
