@@ -1,4 +1,5 @@
 import * as release_stages from '@/html/release_stages.ts'
+import type { SidebarItem } from "@/types/starlight.ts";
 
 export const Technical_Information = {
   label: '技术信息',
@@ -127,4 +128,4 @@ export const Technical_Information = {
       },
     },
   ]
-}
+} satisfies SidebarItem
