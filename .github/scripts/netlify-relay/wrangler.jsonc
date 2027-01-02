@@ -12,7 +12,7 @@
     "bindings": [{"name": "DEPLOYS", "class_name": "Deployment"}]
   },
   "migrations": [
-    {"tag": "v1", "new_sqlite_classes": ["Deployment"]}
+    {"tag": "v1", "new_sqlite_classes": ["Deployment"]} // Cloudflare Workers Free plan only supports SQLite-backed Durable Objects.
   ],
   "observability": {
     "logs": {
