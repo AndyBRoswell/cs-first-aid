@@ -14,6 +14,8 @@ const valid_id = (id: unknown): id is string => typeof id === 'string' && /^[A-Z
 const error_response = (status: number, message: string) => new Response(message, { status, headers: { 'Cache-Control': 'no-store' } })
 const from_base64_url = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
 
+// Netlify encodes the UTF-8 JSON of the JWS header and payload as Base64URL strings.
+// request.bytes() returns the webhook body's UTF-8 JSON bytes directly.
 function parse_object(input: string | Uint8Array): Record<string, unknown> | null {
   let value
   try {
@@ -28,8 +30,10 @@ function parse_object(input: string | Uint8Array): Record<string, unknown> | nul
 // Verify Netlify's JSON Web Signature (JWS) before accepting the deploy notification.
 // https://docs.netlify.com/deploy/deploy-notifications/#payload-signature
 async function verified_deploy(request: Request, secret: string): Promise<Deploy | Response> {
-  // The 3 Base64URL segments are the JWS header, payload and signature.
+  // All 3 JWS segments use unpadded Base64URL.
   // The payload contains the issuer and a SHA-256 hash of the deploy JSON in the HTTP body.
+  // The signature decodes to raw HMAC bytes for crypto.subtle.verify().
+  // https://www.rfc-editor.org/rfc/rfc7515.html#section-3.1
   const jws = request.headers.get('X-Webhook-Signature')
   if (!jws) return error_response(403, 'Missing X-Webhook-Signature header. Set a JWS secret on the Netlify notification.')
   const parts = jws.split('.')
@@ -54,7 +58,7 @@ async function verified_deploy(request: Request, secret: string): Promise<Deploy
   if (claims.iss !== 'netlify') return error_response(403, 'The JWS issuer (iss) must be "netlify".')
   if (typeof claims.sha256 !== 'string') return error_response(403, 'The JWS payload must include the sha256 hash of the request body.')
 
-  // Hash the original body bytes before parsing the deploy JSON.
+  // Hash the original HTTP body bytes before decoding the UTF-8 JSON.
   const body = await request.bytes()
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', body))
   if (hash.toHex() !== claims.sha256) return error_response(403, 'The request body does not match the SHA-256 hash in the JWS payload.')
