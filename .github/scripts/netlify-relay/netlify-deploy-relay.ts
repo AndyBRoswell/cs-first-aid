@@ -11,6 +11,7 @@ const decoder = new TextDecoder()
 // Match the characters accepted by Deploy Netlify.ps1. Netlify specifies no maximum length for deploy.id.
 // https://github.com/netlify/open-api/blob/d9d0dcda713f47b674d37f93949c8c3895f4226b/swagger.yml#L5437-L5443
 const valid_id = (id: unknown): id is string => typeof id === 'string' && /^[A-Za-z0-9_-]+$/.test(id)
+// Keep HTTP caches from reusing an error on retry. The webhook may have arrived after a timeout.
 const error_response = (status: number, message: string) => new Response(message, { status, headers: { 'Cache-Control': 'no-store' } })
 const from_base64_url = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
 
@@ -100,6 +101,7 @@ export default {
       if (!valid_id(id)) return error_response(400, 'The id query parameter must contain a valid deploy ID.')
       const state = await env.DEPLOYS.getByName(id).wait()
       if (!state) return error_response(504, 'Timed out waiting for a verified Netlify webhook.')
+      // Serving a cached result would skip the Worker's bearer token check on later requests for the same deploy ID.
       return Response.json({ id, state }, { headers: { 'Cache-Control': 'no-store' } })
     }
 
