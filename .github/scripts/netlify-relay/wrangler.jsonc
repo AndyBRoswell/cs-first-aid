@@ -9,9 +9,15 @@
     "required": ["NETLIFY_WEBHOOK_SECRET", "NETLIFY_WAIT_TOKEN"]
   },
   "durable_objects": {
-    "bindings": [{ "name": "DEPLOYS", "class_name": "Deployment" }]
+    "bindings": [{"name": "DEPLOYS", "class_name": "Deployment"}]
   },
   "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["Deployment"] }
-  ]
+    {"tag": "v1", "new_sqlite_classes": ["Deployment"]}
+  ],
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
+  }
 }
