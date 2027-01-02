@@ -83,6 +83,17 @@ export const Courses_Textbooks_and_References = {
       ],
     },
     {
+      label: '解析几何',
+      translations: {
+        en: 'Analytic Geometry',
+      },
+      slug: '',
+      attrs: {
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', }),
+        'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'Math', ], 'en'))
+      },
+    },
+    {
       label: '随机数学',
       translations: {
         en: 'Stochastic Mathematics',
@@ -297,6 +308,28 @@ export const Courses_Textbooks_and_References = {
       },
     },
     {
+      label: '拓扑学',
+      translations: {
+        en: 'Topology',
+      },
+      slug: '',
+      attrs: {
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', }),
+        'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'Math', ], 'en'))
+      },
+    },
+    {
+      label: '微分几何',
+      translations: {
+        en: 'Differential Geometry',
+      },
+      slug: '',
+      attrs: {
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', }),
+        'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'Math', ], 'en'))
+      },
+    },
+    {
       label: '数值方法',
       translations: {
         en: 'Numerical Methods',
@@ -316,6 +349,28 @@ export const Courses_Textbooks_and_References = {
       attrs: {
         'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', }),
         'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'Math', 'Mech', 'Electrical', 'Electronics', 'Telecom', ], 'en'))
+      },
+    },
+    {
+      label: '最优化',
+      translations: {
+        en: 'Optimization',
+      },
+      slug: '',
+      attrs: {
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', }),
+        'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'Math', ], 'en'))
+      },
+    },
+    {
+      label: '博弈论',
+      translations: {
+        en: 'Game Theory',
+      },
+      slug: '',
+      attrs: {
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', }),
+        'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'Math', ], 'en'))
       },
     },
     {
@@ -1057,6 +1112,17 @@ export const Courses_Textbooks_and_References = {
       attrs: {
         'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', }),
         'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'CS', 'TCS', ], 'en'))
+      },
+    },
+    {
+      label: '计算几何',
+      translations: {
+        en: 'Computational Geometry',
+      },
+      slug: '',
+      attrs: {
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': 'blank', en: 'blank', }),
+        'data-badges': badges.to_HTML_attr(subject_badges.find_many([ 'Math', 'CS', 'TCS', ], 'en'))
       },
     },
     {
