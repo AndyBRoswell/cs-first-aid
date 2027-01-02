@@ -13,14 +13,14 @@ const decoder = new TextDecoder()
 const valid_id = (id: unknown): id is string => typeof id === 'string' && /^[A-Za-z0-9_-]+$/.test(id)
 // Keep HTTP caches from reusing an error on retry. The webhook may have arrived after a timeout.
 const error_response = (status: number, message: string) => new Response(message, { status, headers: { 'Cache-Control': 'no-store' } })
-const from_base64_url = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
+const from_Base64URL = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
 
 // Netlify encodes the UTF-8 JSON of the JWS header and payload as Base64URL strings.
 // request.bytes() returns the webhook body's UTF-8 JSON bytes directly.
 function parse_JSON_object(input: string | Uint8Array): Record<string, unknown> | null {
   let value
   try {
-    const bytes = typeof input === 'string' ? from_base64_url(input) : input
+    const bytes = typeof input === 'string' ? from_Base64URL(input) : input // either base64-encoded or not
     value = JSON.parse(decoder.decode(bytes))
   } catch {
     return null
@@ -31,26 +31,24 @@ function parse_JSON_object(input: string | Uint8Array): Record<string, unknown> 
 // Verify Netlify's JSON Web Signature (JWS) before accepting the deploy notification.
 // https://docs.netlify.com/deploy/deploy-notifications/#payload-signature
 async function verified_deploy(request: Request, secret: string): Promise<Deploy | Response> {
-  // All 3 JWS segments use unpadded Base64URL.
-  // The payload contains the issuer and a SHA-256 hash of the deploy JSON in the HTTP body.
+  // All 3 JWS segments use unpadded Base64URL. The payload contains the issuer and a SHA-256 hash of the deploy JSON in the HTTP body.
   // The signature decodes to raw HMAC bytes for crypto.subtle.verify().
   // https://www.rfc-editor.org/rfc/rfc7515.html#section-3.1
   const jws = request.headers.get('X-Webhook-Signature')
   if (!jws) return error_response(403, 'Missing X-Webhook-Signature header. Set a JWS secret on the Netlify notification.')
   const parts = jws.split('.')
   if (parts.length !== 3 || parts.some(part => !/^[\w-]+$/.test(part) || part.length % 4 === 1)) {
-    return error_response(403, 'Malformed X-Webhook-Signature header. Expected three Base64URL segments separated by dots.')
+    return error_response(403, 'Malformed X-Webhook-Signature header. Expected 3 Base64URL segments separated by dots.')
   }
   const [header, payload, signature] = parts
 
-  // Netlify and the Worker share the secret used for HS256 (HMAC-SHA-256).
-  // Verify the original encoded header and payload, including the dot between them.
+  // Netlify and the Worker share the secret used for HS256. Verify the original encoded header and payload, including the dot between them.
   const metadata = parse_JSON_object(header)
   if (!metadata) return error_response(403, 'The JWS header must decode to a JSON object.')
   if (metadata.alg !== 'HS256') return error_response(403, 'The JWS header must specify HS256 as the signing algorithm.')
   const key = await crypto.subtle.importKey('raw', encoder.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify'])
-  if (!await crypto.subtle.verify('HMAC', key, from_base64_url(signature), encoder.encode(header + '.' + payload))) {
-    return error_response(403, "Invalid JWS signature. Check that the Netlify notification's JWS secret matches NETLIFY_WEBHOOK_SECRET on the Worker.")
+  if (!await crypto.subtle.verify('HMAC', key, from_Base64URL(signature), encoder.encode(header + '.' + payload))) {
+    return error_response(403, "Invalid JWS signature. Check that the Netlify notification's JWS secret matches NETLIFY_WEBHOOK_SECRET on the Cloudflare Worker.")
   }
 
   // Check the signed claims only after verifying the signature.
