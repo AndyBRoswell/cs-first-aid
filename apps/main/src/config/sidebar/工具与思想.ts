@@ -24,7 +24,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/self-learning',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-alpha', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-alpha', en: 'blank', })
       },
     },
     {
@@ -40,7 +40,7 @@ export const Tools_and_Ideas = {
           },
           slug: 'tools-and-ideas/computers',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
           },
         },
         {
@@ -50,7 +50,7 @@ export const Tools_and_Ideas = {
           },
           slug: 'tools-and-ideas/computers/cpus',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
           },
         },
         {
@@ -60,7 +60,7 @@ export const Tools_and_Ideas = {
           },
           slug: 'tools-and-ideas/computers/gpus',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
           },
         },
         {
@@ -70,7 +70,7 @@ export const Tools_and_Ideas = {
           },
           slug: 'tools-and-ideas/computers/memory',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
           },
         },
         {
@@ -80,7 +80,7 @@ export const Tools_and_Ideas = {
           },
           slug: 'tools-and-ideas/computers/disks',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
           },
         },
         {
@@ -90,7 +90,7 @@ export const Tools_and_Ideas = {
           },
           slug: 'tools-and-ideas/computers/displays',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-beta', en: 'blank', })
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-beta', en: 'blank', })
           },
         },
         {
@@ -100,7 +100,7 @@ export const Tools_and_Ideas = {
           },
           slug: 'tools-and-ideas/computers/io',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
           },
         },
         {
@@ -110,7 +110,7 @@ export const Tools_and_Ideas = {
           },
           slug: 'tools-and-ideas/computers/power-supplies',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
           },
         },
         {
@@ -120,7 +120,7 @@ export const Tools_and_Ideas = {
           },
           slug: 'tools-and-ideas/computers/operating-systems',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
           },
         },
         {
@@ -130,7 +130,7 @@ export const Tools_and_Ideas = {
           },
           slug: 'tools-and-ideas/computers/accessories',
           attrs: {
-            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+            'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
           },
         },
       ],
@@ -142,7 +142,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/ebooks',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-alpha', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-alpha', en: 'blank', })
       },
     },
     {
@@ -152,7 +152,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/backup',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
       },
     },
     {
@@ -162,7 +162,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/free-and-cost-efficient-cloud-services',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0', en: 'blank', })
       },
     },
     {
@@ -172,7 +172,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/never-pay-for-bootcamps',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-rc', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-rc', en: 'blank', })
       },
     },
     {
@@ -182,7 +182,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/save-time-with-money',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-rc', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-rc', en: 'blank', })
       },
     },
     {
@@ -192,7 +192,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/edu-mails',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0', en: 'blank', })
       },
     },
     {
@@ -202,7 +202,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/your-memory-is-unreliable',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-alpha', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-alpha', en: 'blank', })
       },
     },
     {
@@ -212,7 +212,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/taking-notes',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-alpha', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-alpha', en: 'blank', })
       },
     },
     {
@@ -222,7 +222,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/text-materials-over-videos',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-beta', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-beta', en: 'blank', })
       },
     },
     {
@@ -232,7 +232,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/practices',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-beta', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-beta', en: 'blank', })
       },
     },
     {
@@ -242,7 +242,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/know-about-the-entire-industry',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-alpha', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-alpha', en: 'blank', })
       },
     },
     {
@@ -273,7 +273,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/get-familiar-with-productive-tools',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-rc', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-rc', en: 'blank', })
       },
     },
     {
@@ -283,7 +283,7 @@ export const Tools_and_Ideas = {
       },
       slug: 'tools-and-ideas/automation',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-rc', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-rc', en: 'blank', })
       },
     },
     {

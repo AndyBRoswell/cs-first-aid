@@ -13,7 +13,7 @@ export const Technical_Information = {
       },
       slug: 'technical-information',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev.1', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev.1', en: 'blank', })
       },
     },
     {
@@ -23,7 +23,7 @@ export const Technical_Information = {
       },
       slug: 'technical-information/requirement-analysis',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev.1', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev.1', en: 'blank', })
       },
     },
     {
@@ -33,7 +33,7 @@ export const Technical_Information = {
       },
       slug: 'technical-information/architecture-and-design-decisions',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
       },
     },
     {
@@ -43,7 +43,7 @@ export const Technical_Information = {
       },
       slug: 'technical-information/requirement-specifications',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
       },
     },
     {
@@ -63,7 +63,7 @@ export const Technical_Information = {
       },
       slug: 'technical-information/build-and-release',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
       },
     },
     {
@@ -73,7 +73,7 @@ export const Technical_Information = {
       },
       slug: 'technical-information/the-usage-of-ai',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
       },
     },
     {
@@ -93,7 +93,7 @@ export const Technical_Information = {
       },
       slug: 'technical-information/contributing',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-beta', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-beta', en: 'blank', })
       },
     },
     {
@@ -103,7 +103,7 @@ export const Technical_Information = {
       },
       slug: 'technical-information/compliance',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
       },
     },
     {
@@ -123,7 +123,7 @@ export const Technical_Information = {
       },
       slug: 'technical-information/additional',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
       },
     },
   ]

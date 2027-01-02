@@ -14,7 +14,7 @@ export const Derivations = {
       },
       slug: 'derivations',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-rc', en: '2026.1.0-rc', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-rc', en: '2027.1.0-rc', })
       },
     },
     {
@@ -24,7 +24,7 @@ export const Derivations = {
       },
       slug: 'derivations/coordinate-systems',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-dev', en: 'blank', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-dev', en: 'blank', })
       },
     },
     {
@@ -34,7 +34,7 @@ export const Derivations = {
       },
       slug: 'derivations/displays-light-and-vision',
       attrs: {
-        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2026.1.0-rc', en: '2026.1.0-rc', })
+        'data-release-stage': release_stages.to_HTML_attr({ 'zh-CN': '2027.1.0-rc', en: '2027.1.0-rc', })
       }
     },
   ],
