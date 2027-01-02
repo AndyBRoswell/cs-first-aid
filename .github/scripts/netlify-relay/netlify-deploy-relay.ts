@@ -85,9 +85,9 @@ export default {
       return new Response(null, { status: 204 })
     }
 
-    // If the ZIP upload returns a deploy ID but no final state, GitHub Actions sends one GET for that ID.
-    // If the webhook arrived first, wait() reads the saved state from the same Durable Object.
-    // Otherwise the GET stays open until the webhook arrives or the wait times out. No polling is needed.
+    // If the ZIP upload returns a deploy ID but no final state, GitHub Actions sends a GET request for that ID.
+    // If the deployment result arrived first, wait() reads the saved state from the same Durable Object.
+    // Otherwise the GET stays open until the the deployment result arrives or the wait times out. No polling is needed.
     if (request.method === 'GET' && url.pathname === '/wait') {
       const received = encoder.encode(request.headers.get('Authorization') ?? '')
       const expected = encoder.encode('Bearer ' + env.NETLIFY_WAIT_TOKEN)
