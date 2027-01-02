@@ -87,7 +87,7 @@ export default {
 
     // If the ZIP upload returns a deploy ID but no final state, GitHub Actions sends a GET request for that ID.
     // If the deployment result arrived first, wait() reads the saved state from the same Durable Object.
-    // Otherwise the GET stays open until the the deployment result arrives or the wait times out. No polling is needed.
+    // Otherwise the GET stays open until the deployment result arrives or the wait times out. No polling is needed.
     if (request.method === 'GET' && url.pathname === '/wait') {
       const received = encoder.encode(request.headers.get('Authorization') ?? '')
       const expected = encoder.encode('Bearer ' + env.NETLIFY_WAIT_TOKEN)
@@ -106,28 +106,27 @@ export default {
   },
 } satisfies ExportedHandler<Env & { NETLIFY_SITE_ID: string }>
 
-// Requests for one deploy ID share the result, but each wait has its own timeout.
-export class Deployment extends DurableObject {
+export class Deployment extends DurableObject { // Worker instances share 1 object per deploy ID.
   #result = Promise.withResolvers<State>()
 
   async publish(state: State) {
     const storage = this.ctx.storage
-    if (await storage.get('state')) return
+    if (await storage.get('state')) return // Keep the 1st result (and its original expiry).
     await Promise.all([storage.put('state', state), storage.setAlarm(Date.now() + 10 * 60_000)])
     this.#result.resolve(state)
   }
 
   async wait() {
-    const state = await this.ctx.storage.get<State>('state')
+    const state = await this.ctx.storage.get<State>('state') // Stored results survive the release (hibernation/eviction) of the durable object.
     if (state) return state
 
-    const timeout = Promise.withResolvers<null>()
-    const timer = setTimeout(() => timeout.resolve(null), 270_000)
+    const timeout = Promise.withResolvers<null>() // Each wait times out independently.
+    const timer = setTimeout(() => timeout.resolve(null), 270_000) // Leave 30s before Deploy Netlify.ps1 times out.
     return Promise.race([this.#result.promise, timeout.promise]).finally(() => clearTimeout(timer))
   }
 
   async alarm() {
-    await this.ctx.storage.deleteAll()
-    this.#result = Promise.withResolvers<State>()
+    await this.ctx.storage.deleteAll() // Expire the result 10 minutes after the 1st webhook.
+    this.#result = Promise.withResolvers<State>() // Avoid reusing a resolved promise.
   }
 }
