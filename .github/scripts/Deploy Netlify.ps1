@@ -38,7 +38,7 @@ finally {
   [IO.File]::Delete($archive)
 }
 
-if ($deploy.id -cnotmatch '\A[A-Za-z0-9_-]{1,128}\z') { throw 'Netlify did not return a valid deployment ID.' }
+if ($deploy.id -cnotmatch '\A[A-Za-z0-9_-]+\z') { throw 'Netlify did not return a valid deployment ID.' }
 $deploy_id = $deploy.id
 $final_states = 'ready', 'error', 'rejected', 'canceled', 'failed'
 

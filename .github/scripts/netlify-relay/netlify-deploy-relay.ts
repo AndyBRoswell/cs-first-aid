@@ -8,7 +8,9 @@ type Deploy = { site_id?: string, id?: string, state?: string }
 const encoder = new TextEncoder()
 const decoder = new TextDecoder()
 
-const valid_id = (id: unknown): id is string => typeof id === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(id)
+// Match the characters accepted by Deploy Netlify.ps1. Netlify specifies no maximum length for deploy.id.
+// https://github.com/netlify/open-api/blob/d9d0dcda713f47b674d37f93949c8c3895f4226b/swagger.yml#L5437-L5443
+const valid_id = (id: unknown): id is string => typeof id === 'string' && /^[A-Za-z0-9_-]+$/.test(id)
 const error_response = (status: number, message: string) => new Response(message, { status, headers: { 'Cache-Control': 'no-store' } })
 const from_base64_url = (text: string) => Uint8Array.fromBase64(text, { alphabet: 'base64url' })
 
